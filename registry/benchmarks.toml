@@ -1,0 +1,58 @@
+# 道具を確かめるための例題の台帳。
+#
+# source  定数と答えの出どころ(確かめた URL だけを書く)
+# has     答えとして使える公表の結果(無ければ道具どうしを突き合わせる)
+# status  未取得 / 取得済み / 再現済み
+#
+# 2026-11-07 に書いた。電気学会の資料は https://www.iee.jp/assets/pes/pdf/ele_systems/ex_model/ の目次と章で確かめた。
+
+[benchmarks."ieej.east10_ov"]
+title = "電気学会 EAST10 機-O/V 系統モデル"
+source = "https://www.iee.jp/assets/pes/pdf/ele_systems/ex_model/0.contents.pdf"
+has = "解析例(最適潮流・電圧安定性)"
+use = "50 Hz 側の物差し。Y法で扱える形のデータが前提の模型"
+status = "未取得"
+note = "電力系統標準モデルの普及・拡充調査専門委員会(2001-10)。前の委員会の EAST10 機系統モデルにデータを足したもの。利用の条件は未確認"
+
+[benchmarks."ieej.west10_ov"]
+title = "電気学会 WEST10 機-O/V 系統モデル"
+source = "https://www.iee.jp/assets/pes/pdf/ele_systems/ex_model/2.3.pdf"
+has = "解析例。2.3.1 に Y法で考慮できるデータの割当"
+use = "60 Hz 側の物差し。Y法の入力に寄せるときの手本"
+status = "未取得"
+note = "利用の条件は未確認"
+
+[benchmarks."ieej.1machine_v"]
+title = "電気学会 1 機 V 系統モデル(学生・初学者向け)"
+source = "https://www.iee.jp/assets/pes/pdf/ele_systems/ex_model/0.hajimeni.pdf"
+has = "未確認"
+use = "最初の 1 本。手計算と道具を突き合わせる"
+status = "未取得"
+
+[benchmarks."andes.kundur_full"]
+title = "Kundur の 2 エリア 4 機(ANDES の同梱)"
+source = "andes/cases/kundur/kundur_full.xlsx"
+has = "公表の答えは別(Kundur 1994 の例題)。ここでは道具が動くかだけ"
+use = "ajg-analysis smoke"
+status = "取得済み"
+
+[benchmarks."andes.ieee14_fault"]
+title = "IEEE 14 母線 5 機・3 相短絡と除去(ANDES の同梱)"
+source = "andes/cases/ieee14/ieee14_fault.xlsx"
+has = "公表の答えは無い。道具が動くかだけ"
+use = "ajg-analysis smoke"
+status = "取得済み"
+
+[benchmarks."wscc9"]
+title = "WSCC 3 機 9 母線(Anderson・Fouad)"
+source = "andes/cases/wscc9/"
+has = "教科書の値と突き合わせられる"
+use = "段 1。ANDES の同梱は潮流だけで動的の定数が無いので、教科書から足す"
+status = "未取得"
+
+[benchmarks."andes.ieee39"]
+title = "IEEE 39 母線(ANDES の同梱)"
+source = "andes/cases/ieee39/"
+has = "道具どうしの突き合わせ"
+use = "段 1 の 2 本目"
+status = "取得済み"

@@ -1,0 +1,198 @@
+# 解析の道具の台帳(AJG シリーズ全体)。
+#
+# repo   シリーズのフォルダ名(project_Hayashi/<repo>)。git のリポジトリなら ref の版で path の有無を確かめる
+# path   入口のファイル(repo の中)
+# kind   解析の種類(KINDS の 1 つ)
+# model  模型の細かさと定数の出どころ
+# status あり(使える)/ 試作(動くが検証の途中)/ これから(ここで作る)
+# private true = 非公開のリポジトリ(手元にあるときだけ入口を確かめる。無ければ食い違いにしない)
+#
+# 2026-11-07 に All-Japan-Grid(origin/main 09419e8c)とシリーズの各リポジトリの入口から書いた。
+# 非公開のリポジトリ(uc・flow-inverse・hazard・dist・load)の道具は、題と入口だけを書く(このリポジトリは公開)。
+
+# ── All-Japan-Grid(親。正典と、今ある動解析) ──────────────────────────
+[tools."ajg.powerflow_full"]
+title = "全規模の潮流計算(正典の 4 つの同期島)"
+repo = "All-Japan-Grid"
+path = "src/powerflow/full_from_built.py"
+kind = "潮流"
+model = "正典(built/all.json)から島ごとの pandapower の網。west はフル AC が不成立で DC"
+status = "あり"
+note = "解析の道具はみなこの網づくり(build_island_net・attach_generators・allocate_loads)から入る"
+
+[tools."ajg.transient_classical"]
+title = "過渡安定度(古典機・Kron 縮約)"
+repo = "All-Japan-Grid"
+path = "src/dynamics/analysis/transient.py"
+kind = "過渡安定度"
+model = "古典機。H・Xd' は燃料ごとの典型値"
+status = "試作"
+note = "事故と除去・CCT の二分探索・N-1/N-2 のふるい分け。安定の判定は相差角 π"
+
+[tools."ajg.dae"]
+title = "DAE の台形法と機器の模型(同期機 4 次・ST1A・PSS2A・ガバナ・GFL/GFM・ZIP 負荷)"
+repo = "All-Japan-Grid"
+path = "src/dynamics/simulation/dae_solver.py"
+kind = "過渡安定度"
+model = "src/dynamics/models/*.py。定数は典型値(出典の表は無い)"
+status = "試作"
+note = "scripts/run_dynamics_alljapan.py が全国 500+275 kV に当てた"
+
+[tools."ajg.small_signal"]
+title = "小信号安定度(固有値・参加係数)"
+repo = "All-Japan-Grid"
+path = "src/dynamics/analysis/small_signal.py"
+kind = "小信号"
+model = "DAE の線形化。機械は machine_agg の集約(G_DB の第一歩)"
+status = "試作"
+
+[tools."ajg.voltage_stability"]
+title = "電圧安定度(連続型潮流・PV/QV)"
+repo = "All-Japan-Grid"
+path = "src/dynamics/analysis/voltage_stability.py"
+kind = "電圧安定"
+model = "予測子・修正子の CPF"
+status = "試作"
+
+[tools."ajg.short_circuit"]
+title = "短絡容量と SCR(テブナン)"
+repo = "All-Japan-Grid"
+path = "src/powerflow/short_circuit.py"
+kind = "短絡"
+model = "xd'' は機械の集約から(09-02)。IBR の連系可能量にも使う"
+status = "あり"
+
+[tools."ajg.multimachine_agc"]
+title = "全島・全機の動揺と AGC・UFLS の共シミュレーション"
+repo = "All-Japan-Grid"
+path = "scripts/run_multimachine_national.py"
+kind = "周波数"
+model = "UC の断面の全プラント = 1 機。古典動揺 + AGC30 の機種ガバナ + LFC + UFLS"
+status = "試作"
+
+[tools."ajg.sso"]
+title = "SSO(インバータ起因、段 A〜C)"
+repo = "All-Japan-Grid"
+path = "src/dynamics/sso/scr_map.py"
+kind = "SSO"
+model = "GFL 1 台 + テブナン等価。公表の例題 REAL20HZ2022 を再現(段 B)"
+status = "あり"
+note = "報告 docs/reports/sso_ibr_stage_{a,b,b2,c}_*.md。同期機の軸ねじれ(第 1 段)はまだ"
+
+[tools."ajg.sensitivity"]
+title = "感度行列(PTDF・LODF)と N-1 のふるい分け"
+repo = "All-Japan-Grid"
+path = "scripts/sensitivity/n1_screening.py"
+kind = "感度"
+model = "DC の枠内で厳密"
+status = "あり"
+
+# ── 別のリポジトリ ─────────────────────────────────────────────────────
+[tools."uc.solver"]
+private = true
+title = "起動停止計画(大規模)"
+repo = "agj-uc"
+path = "README.md"
+kind = "起動停止"
+model = "非公開のリポジトリ(中身はそちらの README)"
+status = "あり"
+
+[tools."flow_inverse"]
+private = true
+title = "潮流の実績からの逆問題"
+repo = "ajg-flow-inverse"
+path = "ajg_flow_inverse/fingerprint.py"
+kind = "逆問題"
+model = "非公開のリポジトリ(中身はそちらの README)"
+status = "試作"
+
+[tools."dist.api"]
+private = true
+title = "推定の配電網と、外から呼ぶ口"
+repo = "ajg-dist"
+path = "ajg_dist/api.py"
+kind = "配電"
+model = "非公開のリポジトリ(中身はそちらの README)"
+status = "あり"
+
+[tools."dist.loss_check"]
+private = true
+title = "配電の損失の確かめ"
+repo = "ajg-dist"
+path = "scripts/23_std_loss_check.py"
+kind = "配電"
+model = "非公開のリポジトリ(中身はそちらの README)"
+status = "試作"
+
+[tools."dist.voltage"]
+private = true
+title = "配電の電圧の確かめ"
+repo = "ajg-dist"
+path = "scripts/35_vmin_distance.py"
+kind = "配電"
+model = "非公開のリポジトリ(中身はそちらの README)"
+status = "試作"
+
+[tools."dist.svc_svr"]
+private = true
+title = "配電の電圧の対策の試し"
+repo = "ajg-dist"
+path = "scripts/30_svc_check.py"
+kind = "配電"
+model = "非公開のリポジトリ(中身はそちらの README)"
+status = "試作"
+
+[tools."load.api"]
+private = true
+title = "需要家の負荷と機器の模型"
+repo = "ajg-load"
+path = "ajg_load/api.py"
+kind = "配電"
+model = "非公開のリポジトリ(中身はそちらの README)"
+status = "試作"
+
+[tools."hazard.dynamic"]
+private = true
+title = "地震の損傷から停電と復旧まで"
+repo = "agj-hazard"
+path = "hazard/nankai/scripts/run_dynamic.py"
+kind = "災害"
+model = "非公開のリポジトリ(中身はそちらの README)"
+status = "あり"
+
+# ── これから(ajg-analysis で作る) ──────────────────────────────────────
+[tools."analysis.bench_ieej"]
+title = "電気学会の標準モデル(EAST10・WEST10)の再現"
+repo = "ajg-analysis"
+path = "docs/PLAN.md"
+kind = "過渡安定度"
+model = "公表の定数のまま"
+status = "これから"
+note = "段 1。道具(ANDES・AJG の DAE・Y法)が同じ答えを出すかの物差し"
+
+[tools."analysis.ts_detailed"]
+title = "詳細機の過渡安定度(AJG の島)"
+repo = "ajg-analysis"
+path = "docs/PLAN.md"
+kind = "過渡安定度"
+model = "同期機の詳細模型・励磁・PSS・ガバナ。典型値は出典つきの 1 つの表"
+status = "これから"
+note = "段 2"
+
+[tools."analysis.cpat_bridge"]
+title = "電中研の CPAT(L法・Y法)との連携"
+repo = "ajg-analysis"
+path = "docs/PLAN.md"
+kind = "過渡安定度"
+model = "AJG の島を CPAT の入力に書き出し、結果を読み戻して公開の道具と突き合わせる"
+status = "これから"
+note = "段 3。CPAT の在り処・ライセンス・入力の形が分かってから"
+
+[tools."analysis.disaster_dynamic"]
+title = "災害の被害の場面 → 動解析"
+repo = "ajg-analysis"
+path = "docs/PLAN.md"
+kind = "災害"
+model = "被害の場面は ajg-hazard が持ち、ここは過渡安定度・周波数・電圧の道具を貸す"
+status = "これから"
+note = "段 4"

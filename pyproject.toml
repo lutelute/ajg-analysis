@@ -1,0 +1,20 @@
+[project]
+name = "ajg-analysis"
+version = "0.1.0"
+description = "AJG シリーズの解析の道具(過渡安定度・電中研の道具との連携・災害検討ほか)の台帳と道具"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+ajg-analysis = "ajg_analysis.cli:main"
+
+[project.optional-dependencies]
+dyn = ["andes>=2.0", "numpy"]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ajg_analysis*"]
