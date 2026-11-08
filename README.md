@@ -33,4 +33,4 @@ ajg-analysis check        # 台帳の食い違い
 - **親**: All-Japan-Grid。正典・網づくり・今ある動解析(`src/dynamics`)。ここからは読むだけ。場所は `AJG_ROOT`(旧名の `AGJ_ROOT` も読む)。既定は隣の `All-Japan-Grid`
 - **データ**: ajg-db(データの台帳、非公開。ここはデータを持たない)
 - **災害の場面**: agj-hazard(非公開。ajg-hazard に改名する予定)。被害の場面は hazard が持ち、ここは解く道具を貸す
-- **起動停止・逆問題・配電**: agj-uc・ajg-flow-inverse・ajg-dist・ajg-load(どれも非公開)。台帳に載せるだけ
+- **起動停止・逆問題・配電**: ajg-uc・ajg-flow-inverse・ajg-dist・ajg-load(どれも非公開)。台帳に載せるだけ
