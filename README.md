@@ -10,6 +10,7 @@ AJG シリーズの**解析の道具**を作るリポジトリ(公開、MIT)。�
 | 解析の道具の台帳(シリーズ全体。どこに何があり、どこまで確かめたか) | [registry/tools.toml](registry/tools.toml) |
 | 道具を確かめる例題の台帳 | [registry/benchmarks.toml](registry/benchmarks.toml) |
 | 作業の決まり | [CLAUDE.md](CLAUDE.md) |
+| 見せるページ(AJG Desk の「デモ」。過渡安定度の動く図・道具の台帳) | [docs/demos.json](docs/demos.json)・`docs/demos/*.html`(`python3 scripts/build_demo.py` で作り直す) |
 
 ## 使い方
 

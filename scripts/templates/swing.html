@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>過渡安定度の動く図</title>
+<style>
+:root{--bg:#08090b;--panel:#0f1215;--panel2:#14181d;--line:#262d35;--line2:#4b5561;--ink:#e7e9ec;--ink2:#b6bdc6;--ink3:#8a939e;--ok:#5cb88a;--warn:#e3a33b;--ng:#ef6b62}
+@media (prefers-color-scheme: light){:root{--bg:#eceef0;--panel:#fff;--panel2:#f5f6f7;--line:#d5dae0;--line2:#8b95a1;--ink:#171b21;--ink2:#414b57;--ink3:#5f6b78;--ok:#2d7a50;--warn:#a46600;--ng:#c0352f}}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{padding:12px 18px 2px}
+.k{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.04em;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1{margin:3px 0 0;font-size:22px;font-weight:600;letter-spacing:-.01em}
+#cap{margin:4px 0 0;font-size:12.5px;line-height:1.55;color:var(--ink2);min-height:3.1em}
+#cap b{color:var(--ink);font-weight:600;margin-right:.6em}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:6px 18px 8px}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);min-height:0;display:flex;flex-direction:column}
+.pl{font-size:11px;color:var(--ink3);padding:5px 8px 0;display:flex;justify-content:space-between;gap:8px;white-space:nowrap;overflow:hidden}
+.pl b{color:var(--ink2);font-weight:600}
+.box{flex:1;min-height:0;position:relative}
+.box svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+#strip .box{height:78px;flex:none;cursor:ew-resize;touch-action:none}
+#read{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;align-content:center;padding:7px 10px;font-size:12px;line-height:1.5}
+#read .v{font-variant-numeric:tabular-nums;color:var(--ink)}
+#read .h{color:var(--ink3);white-space:nowrap}
+#verdict{font-size:18px;font-weight:600;letter-spacing:.04em}
+#verdict.ok{color:var(--ok)}#verdict.ng{color:var(--ng)}
+.sw{display:inline-block;width:9px;height:9px;margin-right:4px;vertical-align:-1px}
+.sw.a1{background:var(--warn)}.sw.a2{background:var(--ok)}
+.chk{color:var(--ink3);font-size:11px}
+footer{padding:7px 18px 9px;border-top:1px solid var(--line);background:var(--panel2);display:flex;flex-direction:column;gap:6px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+button{font:inherit;font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--line2);padding:3px 10px;cursor:pointer}
+button:hover{color:var(--ink);border-color:var(--ink)}
+#scene{flex:1;min-width:120px}
+#sname{font-size:12px;color:var(--ink);min-width:9em}
+#clock{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink3);min-width:13em;text-align:right}
+.knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 18px}
+.knob{display:grid;grid-template-columns:auto minmax(50px,1fr) auto;align-items:center;gap:8px;font-size:12px}
+.knob label{color:var(--ink2);white-space:nowrap}
+.knob output{font-variant-numeric:tabular-nums;min-width:4.6em;text-align:right;color:var(--ink);white-space:nowrap}
+input[type=range]{width:100%;margin:0;accent-color:var(--ink2)}
+button:focus-visible,input:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+@media (max-width:1000px){.knobs{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:19px}#cap{font-size:12px}}
+@media (max-height:640px){header{padding-top:8px}h1{font-size:18px}#strip .box{height:64px}}
+svg text{font-size:10.5px;fill:var(--ink3);font-family:inherit;paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+svg text.hi{fill:var(--ink2)}
+svg text.ok{fill:var(--ok)}svg text.ng{fill:var(--ng)}svg text.wa{fill:var(--warn)}
+.ax{stroke:var(--line2);stroke-width:1}
+.gr{stroke:var(--line);stroke-width:1}
+.c-pre{fill:none;stroke:var(--ink3);stroke-width:1;stroke-dasharray:2 3}
+.c-flt{fill:none;stroke:var(--ink3);stroke-width:1.2;stroke-dasharray:6 4}
+.c-post{fill:none;stroke:var(--ink2);stroke-width:1.5}
+.pm{stroke:var(--ink);stroke-width:1;opacity:.8}
+.a1{fill:var(--warn);opacity:.4}
+.a2{fill:var(--ok);opacity:.13}
+.a2u{fill:var(--ok);opacity:.45}
+.a3{fill:var(--ng);opacity:.3}
+.mk{stroke:var(--line2);stroke-width:1;stroke-dasharray:2 2}
+.mk.du{stroke:var(--ng);opacity:.7}
+.band{fill:var(--ink3);opacity:.13}
+.full{fill:none;stroke:var(--ink3);stroke-width:1;opacity:.45}
+.tr{fill:none;stroke-width:2}
+.tr.ok,.gh.ok,.ln.ok{stroke:var(--ok)}.tr.ng,.gh.ng{stroke:var(--ng)}
+.gh{fill:none;stroke-width:1.2;stroke-dasharray:4 3;opacity:.75}
+.ln{fill:none;stroke-width:1.6}
+.bad{fill:var(--ng);opacity:.18}
+.cur{stroke:var(--ink);stroke-width:1;opacity:.55}
+.tcm{stroke:var(--ink);stroke-width:1.5}
+.cct{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 3}
+.dot{fill:var(--ink);stroke:var(--bg);stroke-width:1.5}
+</style></head>
+<body>
+<header>
+  <div class="k">ajg-analysis · 過渡安定度 · 1 機無限大母線(古典機)· 定数は仮 · <span id="built"></span></div>
+  <h1>除去が遅れると、脱調する。</h1>
+  <p id="cap"></p>
+</header>
+<main>
+  <section class="panel" id="pt" style="grid-area:1/1"><div class="pl"><b>相差角 δ(t)</b><span id="ptl"></span></div><div class="box"></div></section>
+  <section class="panel" id="strip" style="grid-area:2/1"><div class="pl"><b>除去の時間 → 最初の振れの最大の δ</b><span>帯を押すと除去の時間を選ぶ</span></div><div class="box"></div></section>
+  <section class="panel" id="pd" style="grid-area:1/2"><div class="pl"><b>電力と相差角(等面積法)</b><span>pu</span></div><div class="box"></div></section>
+  <section class="panel" id="read" style="grid-area:2/2">
+    <span id="verdict"></span><span class="v" id="vsub"></span>
+    <span class="h">除去・臨界</span><span class="v" id="vtc"></span>
+    <span class="h">面積</span><span class="v" id="varea"></span>
+    <span class="h">照合</span><span class="v chk" id="vchk"></span>
+  </section>
+</main>
+<footer>
+  <div class="row">
+    <button id="prev" title="前の場面(←)">◀</button><button id="play" title="再生・止める(Space)">再生</button><button id="next" title="次の場面(→)">▶</button>
+    <input id="scene" type="range" min="0" max="7" step="1" value="0" aria-label="場面">
+    <span id="sname"></span><span id="clock"></span>
+  </div>
+  <div class="knobs">
+    <div class="knob"><label for="k-tc">除去の時間</label><input id="k-tc" type="range" min="0" max="250" step="0.5"><output id="o-tc"></output></div>
+    <div class="knob"><label for="k-H">慣性 H</label><input id="k-H" type="range" min="1" max="8" step="0.05"><output id="o-H"></output></div>
+    <div class="knob"><label for="k-Pm">出力 Pm</label><input id="k-Pm" type="range" min="0.5" max="1.05" step="0.01"><output id="o-Pm"></output></div>
+    <div class="knob"><label for="k-m">事故点</label><input id="k-m" type="range" min="0" max="0.8" step="0.05"><output id="o-m"></output></div>
+  </div>
+</footer>
+<script>
+"use strict";
+const D = __DATA__;
+const S = D.sys, B = D.base;
+const WS = 2 * Math.PI * S.f, DT = 5e-4, T0 = -0.1, T1 = 2.0, DEG = 180 / Math.PI, NS = 'http://www.w3.org/2000/svg';
+const K = B.E * B.EB;
+const XPRE = S.xd + S.xt + S.x1 * S.x2 / (S.x1 + S.x2), XPOST = S.xd + S.xt + S.x1;
+const $ = id => document.getElementById(id);
+
+// ── 物理(ajg_analysis/smib.py と同じ式。照合の値は Python が埋め込む) ──
+function xf(m) { if (m <= 1e-12) return Infinity; const a = S.xd + S.xt, b = S.x1, c = m * S.x2; return (a * b + b * c + c * a) / c; }
+function curves(p) { const P1 = K / XPRE, P2 = K / xf(p.m), P3 = K / XPOST; return { P1, P2, P3, d0: Math.asin(p.Pm / P1), du: Math.PI - Math.asin(p.Pm / P3) }; }
+function rk4(p, pm, d, w, h) {
+  const a = x => WS / (2 * p.H) * (p.Pm - pm * Math.sin(x));
+  const k1d = w, k1w = a(d);
+  const k2d = w + h / 2 * k1w, k2w = a(d + h / 2 * k1d);
+  const k3d = w + h / 2 * k2w, k3w = a(d + h / 2 * k2d);
+  const k4d = w + h * k3w, k4w = a(d + h * k3d);
+  return [d + h / 6 * (k1d + 2 * k2d + 2 * k3d + k4d), w + h / 6 * (k1w + 2 * k2w + 2 * k3w + k4w)];
+}
+function atClear(p, q, tc) {
+  let d = q.d0, w = 0;
+  if (tc > 0) { const n = Math.max(1, Math.ceil(tc / DT)); for (let i = 0; i < n; i++) [d, w] = rk4(p, q.P2, d, w, tc / n); }
+  return [d, w];
+}
+function firstSwing(p, q, tc) {
+  let [d, w] = atClear(p, q, tc); const dc = d;
+  let pos = w > 0, dmax = d, t = 0;
+  while (t < 5) {
+    if (d > q.du) return { stable: false, dmax: d, dc };
+    const [d2, w2] = rk4(p, q.P3, d, w, DT);
+    if (pos && w2 <= 0) return { stable: true, dmax: Math.max(dmax, d2), dc };
+    pos = pos || w2 > 0; d = d2; w = w2; t += DT; if (d > dmax) dmax = d;
+  }
+  return { stable: true, dmax, dc };
+}
+function cctSim(p, q) {
+  let lo = 0, t = 0;
+  for (;;) {
+    if (t > 0.5 + 1e-12) return null;
+    if (!firstSwing(p, q, t).stable) break;
+    lo = t; t += 0.005;
+  }
+  let a = lo, b = t;
+  while (b - a > 1e-5) { const m = (a + b) / 2; if (firstSwing(p, q, m).stable) a = m; else b = m; }
+  return (a + b) / 2;
+}
+function eac(p, q) {
+  const c = (p.Pm * (q.du - q.d0) + q.P3 * Math.cos(q.du) - q.P2 * Math.cos(q.d0)) / (q.P3 - q.P2);
+  if (!(c >= -1 && c <= 1)) return { dcr: null, tcr: null };
+  const dcr = Math.acos(c);
+  if (q.P2 === 0) return { dcr, tcr: Math.sqrt(4 * p.H * (dcr - q.d0) / (WS * p.Pm)) };
+  let d = q.d0, w = 0, t = 0;
+  while (t < 2) {
+    const [d2, w2] = rk4(p, q.P2, d, w, DT);
+    if (d2 >= dcr) return { dcr, tcr: t + DT * (dcr - d) / (d2 - d) };
+    if (w2 <= 0 && t > 0) return { dcr, tcr: null };
+    d = d2; w = w2; t += DT;
+  }
+  return { dcr, tcr: null };
+}
+function areas(p, q, dc) {
+  return { A1: p.Pm * (dc - q.d0) + q.P2 * (Math.cos(dc) - Math.cos(q.d0)),
+           A2: q.P3 * (Math.cos(dc) - Math.cos(q.du)) - p.Pm * (q.du - dc) };
+}
+// 見せる模擬: 事故の前(T0〜0)→ 事故中(0〜tc)→ 除去の後(〜T1、δ が 250° を越えたら止める)
+function simulate(p, q) {
+  const r = { t: [T0], d: [q.d0], pe: [p.Pm], ph: [0] };
+  const push = (t, d, pe, ph) => { r.t.push(t); r.d.push(d); r.pe.push(pe); r.ph.push(ph); };
+  push(0, q.d0, p.Pm, 0);
+  let d = q.d0, w = 0, t = 0;
+  if (p.tc > 0) {
+    push(0, d, q.P2 * Math.sin(d), 1);
+    const n = Math.max(1, Math.ceil(p.tc / DT)), h = p.tc / n;
+    for (let i = 0; i < n; i++) { [d, w] = rk4(p, q.P2, d, w, h); t += h; push(t, d, q.P2 * Math.sin(d), 1); }
+  }
+  push(t, d, q.P3 * Math.sin(d), 2);
+  r.dc = d; r.end = T1;
+  while (t < T1 - 1e-9) {
+    [d, w] = rk4(p, q.P3, d, w, DT); t += DT; push(t, d, q.P3 * Math.sin(d), 2);
+    if (d > 250 / DEG) { r.end = t; break; }
+  }
+  return r;
+}
+function at(r, tau) {   // tau の所の値(線形に補う)
+  const T = r.t; let lo = 0, hi = T.length - 1;
+  if (tau <= T[0]) return { d: r.d[0], pe: r.pe[0], ph: 0, i: 0 };
+  if (tau >= T[hi]) return { d: r.d[hi], pe: r.pe[hi], ph: r.ph[hi], i: hi };
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m] <= tau) lo = m; else hi = m; }
+  const f = T[hi] > T[lo] ? (tau - T[lo]) / (T[hi] - T[lo]) : 1;
+  return { d: r.d[lo] + f * (r.d[hi] - r.d[lo]), pe: r.pe[lo] + f * (r.pe[hi] - r.pe[lo]), ph: r.ph[hi], i: hi };
+}
+
+// ── 場面 ──
+const BASE = { tc: 0.07, H: S.H, Pm: S.P, m: 0 };
+const SC = [
+  { id: 'pre', name: '事故の前', p: { ...BASE }, from: T0, to: 0, hold: 3.2,
+    cap: q => `発電機は Pm = ${f2(BASE.Pm)} pu を無限大母線へ送る。相差角は δ0 = ${f1(q.d0 * DEG)}°。入力と出力が釣り合い、回転子は同期の速さで回る。` },
+  { id: 'fault', name: '3 相短絡', p: { ...BASE }, from: T0, to: 0.07, hold: 2.6,
+    cap: () => '回線 2 の送り端で 3 相短絡。電気の出力は 0 に落ち、入力の余りで回転子が進む。橙の面積 A1 が溜まった加速のエネルギー。' },
+  { id: 'stable', name: '70 ms で除去', p: { ...BASE }, from: 0.07, to: T1, hold: 2.2,
+    cap: () => '70 ms で回線 2 を外す。出力は「除去の後」の曲線に移り、緑の面積 A2 で減速する。A2 が A1 を吸い切り、δ は δu の手前で戻る(安定)。' },
+  { id: 'late', name: '100 ms で除去', p: { ...BASE, tc: 0.1 }, from: T0, to: T1, hold: 2.2,
+    cap: () => '100 ms まで待つと、A1 が減速に使える A2 を超える。δ は δu を越え、出力が入力を下回ったまま回り続ける(脱調)。' },
+  { id: 'cct', name: '臨界除去時間', p: { ...BASE, tc: 'cct' }, from: T0, to: T1, hold: 2.6, ghosts: true,
+    cap: (q, c) => `境は ${ms(c)}(A1 = A2)。点線は 2 ms 早い除去(戻る)と 2 ms 遅い除去(脱調)。下の帯は除去の時間ごとの最初の振れの最大。` },
+  { id: 'inertia', name: '慣性が半分', p: { ...BASE, H: S.H / 2 }, from: T0, to: T1, hold: 2.6,
+    cap: (q, c) => `慣性 H を ${f2(S.H)} → ${f2(S.H / 2)} s にすると、事故中の加速が 2 倍になり、臨界除去時間は 1/√2 の ${ms(c)}。同じ 70 ms の除去でも脱調する。` },
+  { id: 'far', name: '事故点が中ほど', p: { ...BASE, m: 0.5, tc: 0.1 }, from: T0, to: T1, hold: 2.6,
+    cap: (q, c) => `事故点が回線 2 の中ほどなら、事故中も最大 ${f2(q.P2)} pu を送れる。A1 が小さく、100 ms の除去でも戻る(臨界 ${ms(c)})。` },
+  { id: 'free', name: '自分で動かす', p: null, from: T0, to: T1, hold: 0,
+    cap: () => 'つまみで除去の時間・慣性・出力・事故点を変える。下の帯を押しても除去の時間を選べる。Space で頭から再生。' },
+];
+const f1 = x => x.toFixed(1), f2 = x => x.toFixed(2), f3 = x => x.toFixed(3);
+const ms = t => t == null ? '—' : (t * 1000).toFixed(1) + ' ms';
+
+const st = { i: 0, p: { ...BASE }, tau: T0, playing: false, auto: false, hold: 0, key: '', q: null, run: null, swing: null, cct: null, e: null, strip: null, ghosts: null };
+function slow(tau) { return tau < st.p.tc + 0.06 ? 0.1 : 1 / 3; }
+
+function recompute() {
+  const p = st.p, q = curves(p); st.q = q;
+  const key = [p.H, p.Pm, p.m].join('|');
+  if (key !== st.key) {
+    st.key = key; st.cct = cctSim(p, q); st.e = eac(p, q);
+    const pts = [];
+    for (let k = 0; k <= 100; k++) { const tc = k * 0.0025, s = firstSwing(p, q, tc); pts.push({ tc, dmax: s.dmax, stable: s.stable }); }
+    st.strip = pts;
+  }
+  st.run = simulate(p, q);
+  st.swing = firstSwing(p, q, p.tc);
+  const sc = SC[st.i];
+  st.ghosts = sc.ghosts && st.cct != null ? [-0.002, 0.002].map(dt => ({ dt, r: simulate({ ...p, tc: st.cct + dt }, q), s: firstSwing({ ...p, tc: st.cct + dt }, q, st.cct + dt) })) : null;
+}
+
+// ── 描く ──
+function el(tag, a, parent, text) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+function frameOf(id, pad, xd, yd) {
+  const box = document.querySelector('#' + id + ' .box');
+  const W = Math.max(120, box.clientWidth), H = Math.max(60, box.clientHeight);
+  box.textContent = '';
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' }, box);
+  const x = v => pad.l + (v - xd[0]) / (xd[1] - xd[0]) * (W - pad.l - pad.r);
+  const y = v => H - pad.b - (v - yd[0]) / (yd[1] - yd[0]) * (H - pad.t - pad.b);
+  const cid = id + '-clip';
+  const defs = el('defs', {}, svg), cp = el('clipPath', { id: cid }, defs);
+  el('rect', { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b }, cp);
+  return { svg, W, H, x, y, pad, xd, yd, clip: `url(#${cid})`, inv: px => xd[0] + (px - pad.l) / (W - pad.l - pad.r) * (xd[1] - xd[0]) };
+}
+const path = (xs, ys) => xs.map((v, i) => (i ? 'L' : 'M') + v.toFixed(1) + ',' + ys[i].toFixed(1)).join('');
+function thin(r, upto) {  // 描く点を減らす(2 ms おき + 位相の境)
+  const xs = [], ys = [], pes = []; let last = -1;
+  for (let i = 0; i < r.t.length; i++) {
+    if (r.t[i] > upto) break;
+    if (i === 0 || r.t[i] - last >= 0.002 || r.ph[i] !== r.ph[i - 1] || i === r.t.length - 1) { xs.push(r.t[i]); ys.push(r.d[i]); pes.push(r.pe[i]); last = r.t[i]; }
+  }
+  return { xs, ys, pes };
+}
+const G = {};
+function drawStatic() {
+  const p = st.p, q = st.q, r = st.run, ok = st.swing.stable ? 'ok' : 'ng';
+  // δ(t)
+  {
+    const f = frameOf('pt', { l: 34, r: 10, t: 8, b: 20 }, [T0, T1], [0, 200]); G.pt = f;
+    for (const v of [0, 45, 90, 135, 180]) { el('line', { x1: f.pad.l, x2: f.W - f.pad.r, y1: f.y(v), y2: f.y(v), class: 'gr' }, f.svg); el('text', { x: f.pad.l - 5, y: f.y(v) + 3.5, 'text-anchor': 'end' }, f.svg, v + '°'); }
+    for (const v of [0, 0.5, 1, 1.5, 2]) el('text', { x: f.x(v), y: f.H - 6, 'text-anchor': 'middle' }, f.svg, v === 2 ? '2 s' : String(v));
+    el('rect', { x: f.x(0), y: f.pad.t, width: Math.max(1, f.x(p.tc) - f.x(0)), height: f.H - f.pad.t - f.pad.b, class: 'band' }, f.svg);
+    el('text', { x: f.x(0) + 3, y: f.pad.t + 11 }, f.svg, '事故');
+    el('line', { x1: f.pad.l, x2: f.W - f.pad.r, y1: f.y(q.du * DEG), y2: f.y(q.du * DEG), class: 'mk du' }, f.svg);
+    el('text', { x: f.W - f.pad.r - 3, y: f.y(q.du * DEG) - 4, 'text-anchor': 'end', class: 'ng' }, f.svg, `δu ${f1(q.du * DEG)}° を越えると脱調`);
+    const all = thin(r, T1);
+    el('path', { d: path(all.xs.map(f.x), all.ys.map(v => f.y(v * DEG))), class: 'full', 'clip-path': f.clip }, f.svg);
+    if (st.ghosts) for (const g of st.ghosts) {
+      const a = thin(g.r, T1), k = g.s.stable ? 'ok' : 'ng';
+      el('path', { d: path(a.xs.map(f.x), a.ys.map(v => f.y(v * DEG))), class: 'gh ' + k, 'clip-path': f.clip }, f.svg);
+      const j = g.s.stable ? a.ys.indexOf(Math.max(...a.ys)) : a.ys.findIndex(v => v * DEG > 185);
+      if (j >= 0) el('text', { x: f.x(a.xs[j]) + 6, y: f.y(Math.min(185, a.ys[j] * DEG)) + (g.s.stable ? 16 : 12), class: k }, f.svg, g.dt > 0 ? '+2 ms(脱調)' : '−2 ms(戻る)');
+    }
+    G.ptDyn = el('g', {}, f.svg);
+    $('ptl').textContent = `δ0 ${f1(q.d0 * DEG)}° · 除去 ${ms(p.tc)}`;
+  }
+  // 除去の時間 → 最初の振れの最大
+  {
+    const lo = Math.max(0, Math.floor(q.d0 * DEG / 10) * 10 - 10);
+    const f = frameOf('strip', { l: 34, r: 10, t: 6, b: 16 }, [0, 0.25], [lo, 185]); G.strip = f;
+    for (const v of [0, 0.05, 0.1, 0.15, 0.2, 0.25]) el('text', { x: f.x(v), y: f.H - 4, 'text-anchor': v === 0 ? 'start' : v === 0.25 ? 'end' : 'middle' }, f.svg, v === 0.25 ? '250 ms' : String(Math.round(v * 1000)));
+    el('line', { x1: f.pad.l, x2: f.W - f.pad.r, y1: f.y(q.du * DEG), y2: f.y(q.du * DEG), class: 'mk du' }, f.svg);
+    el('text', { x: f.pad.l - 5, y: f.y(q.du * DEG) + 3.5, 'text-anchor': 'end', class: 'ng' }, f.svg, 'δu');
+    el('text', { x: f.pad.l - 5, y: f.y(lo) + 1, 'text-anchor': 'end' }, f.svg, lo + '°');
+    const pts = st.strip, firstBad = pts.findIndex(s => !s.stable);
+    if (firstBad >= 0) {
+      const x0 = st.cct != null && st.cct <= 0.25 ? f.x(st.cct) : f.x(pts[firstBad].tc);
+      el('rect', { x: x0, y: f.pad.t, width: f.W - f.pad.r - x0, height: f.H - f.pad.t - f.pad.b, class: 'bad' }, f.svg);
+      el('text', { x: f.W - f.pad.r - 4, y: f.pad.t + 11, 'text-anchor': 'end', class: 'ng' }, f.svg, '脱調');
+    }
+    const good = pts.filter(s => s.stable);
+    if (good.length) el('path', { d: path(good.map(s => f.x(s.tc)), good.map(s => f.y(Math.min(185, s.dmax * DEG)))), class: 'ln ok' }, f.svg);
+    if (st.cct != null && st.cct <= 0.25) {
+      const right = st.cct < 0.17;   // 字は線の右(脱調の帯の中)。右の端に近いときは左
+      el('line', { x1: f.x(st.cct), x2: f.x(st.cct), y1: f.pad.t, y2: f.H - f.pad.b, class: 'cct' }, f.svg);
+      el('text', { x: f.x(st.cct) + (right ? 5 : -5), y: f.pad.t + 11, 'text-anchor': right ? 'start' : 'end', class: 'hi' }, f.svg, '臨界 ' + ms(st.cct));
+    }
+    const xt = f.x(Math.min(0.25, p.tc));
+    el('line', { x1: xt, x2: xt, y1: f.pad.t, y2: f.H - f.pad.b, class: 'tcm' }, f.svg);
+    const s = st.swing;
+    if (p.tc <= 0.25) el('rect', { x: xt - 3, y: f.y(Math.min(185, s.stable ? s.dmax * DEG : 185)) - 3, width: 6, height: 6, class: 'dot' }, f.svg);
+  }
+  // P-δ
+  {
+    const f = frameOf('pd', { l: 34, r: 12, t: 10, b: 30 }, [0, 180], [0, 1.5]); G.pd = f;
+    for (const v of [0, 0.5, 1, 1.5]) { el('line', { x1: f.pad.l, x2: f.W - f.pad.r, y1: f.y(v), y2: f.y(v), class: 'gr' }, f.svg); el('text', { x: f.pad.l - 5, y: f.y(v) + 3.5, 'text-anchor': 'end' }, f.svg, v.toFixed(1)); }
+    for (const v of [0, 45, 90, 135, 180]) el('text', { x: f.x(v), y: f.H - 18, 'text-anchor': v === 0 ? 'start' : v === 180 ? 'end' : 'middle' }, f.svg, v + '°');
+    const D2 = [...Array(181).keys()];
+    const curve = (pm, cls) => el('path', { d: path(D2.map(f.x), D2.map(v => f.y(pm * Math.sin(v / DEG)))), class: cls }, f.svg);
+    const dc = r.dc, du = q.du;
+    const poly = (a, b, top, bot, cls) => {   // a〜b(rad)の間で top(δ) と bot(δ) に挟まれた所
+      if (!(b > a)) return null;
+      const n = 60, xs = [], ys = [];
+      for (let k = 0; k <= n; k++) { const v = a + (b - a) * k / n; xs.push(f.x(v * DEG)); ys.push(f.y(top(v))); }
+      for (let k = n; k >= 0; k--) { const v = a + (b - a) * k / n; xs.push(f.x(v * DEG)); ys.push(f.y(bot(v))); }
+      return el('path', { d: path(xs, ys) + 'Z', class: cls, 'clip-path': f.clip }, f.svg);
+    };
+    G.pdA = { poly, dc, du };
+    poly(dc, du, v => q.P3 * Math.sin(v), () => p.Pm, 'a2');
+    G.pdAreas = el('g', {}, f.svg);
+    curve(q.P1, 'c-pre'); curve(q.P3, 'c-post');
+    if (q.P2 > 0) curve(q.P2, 'c-flt'); else el('line', { x1: f.x(0), x2: f.x(180), y1: f.y(0) - 1, y2: f.y(0) - 1, class: 'c-flt' }, f.svg);
+    el('line', { x1: f.pad.l, x2: f.W - f.pad.r, y1: f.y(p.Pm), y2: f.y(p.Pm), class: 'pm' }, f.svg);
+    el('text', { x: f.W - f.pad.r - 2, y: f.y(p.Pm) - 4, 'text-anchor': 'end', class: 'hi' }, f.svg, `Pm ${f2(p.Pm)}`);
+    el('text', { x: f.x(90), y: f.y(q.P1) - 5, 'text-anchor': 'middle' }, f.svg, `事故の前 ${f2(q.P1)}`);
+    el('text', { x: f.x(90), y: f.y(q.P3) + 13, 'text-anchor': 'middle', class: 'hi' }, f.svg, `除去の後 ${f2(q.P3)}`);
+    el('text', { x: f.x(90), y: q.P2 > 0 ? f.y(q.P2) + 13 : f.y(0) - 5, 'text-anchor': 'middle' }, f.svg, `事故中 ${f2(q.P2)}`);
+    const mark = (v, lab, cls, dx) => {
+      el('line', { x1: f.x(v * DEG), x2: f.x(v * DEG), y1: f.pad.t, y2: f.H - f.pad.b, class: 'mk' + (cls ? ' ' + cls : '') }, f.svg);
+      el('text', { x: f.x(v * DEG) + dx, y: f.H - 4, 'text-anchor': 'middle', class: cls === 'du' ? 'ng' : 'hi' }, f.svg, lab);
+    };
+    const near = (dc - q.d0) * DEG < 8;   // δ0 と δc が近いときは字を左右に分ける
+    mark(q.d0, 'δ0', '', near ? -7 : 0);
+    mark(dc, 'δc', '', near ? 7 : 0);
+    mark(du, 'δu', 'du', 0);
+    G.pdDyn = el('g', {}, f.svg);
+  }
+}
+function drawDyn() {
+  const p = st.p, q = st.q, r = st.run, tau = st.tau, now = at(r, tau), ok = st.swing.stable ? 'ok' : 'ng';
+  { // δ(t)
+    const f = G.pt, g = G.ptDyn; g.textContent = '';
+    const a = thin(r, tau);
+    a.xs.push(Math.min(tau, r.end)); a.ys.push(now.d);
+    el('path', { d: path(a.xs.map(f.x), a.ys.map(v => f.y(v * DEG))), class: 'tr ' + ok, 'clip-path': f.clip }, g);
+    const xt = f.x(Math.min(tau, r.end));
+    el('line', { x1: xt, x2: xt, y1: f.pad.t, y2: f.H - f.pad.b, class: 'cur' }, g);
+    if (now.d * DEG <= 200) el('circle', { cx: xt, cy: f.y(now.d * DEG), r: 4, class: 'dot' }, g);
+    else el('text', { x: xt - 4, y: f.pad.t + 24, 'text-anchor': 'end', class: 'ng' }, g, '↑ 脱調');
+  }
+  { // P-δ
+    const f = G.pd, g = G.pdDyn, A = G.pdAreas; g.textContent = ''; A.textContent = '';
+    const { dc, du } = G.pdA;
+    const poly = (a, b, top, bot, cls) => { const e = G.pdA.poly(a, b, top, bot, cls); if (e) A.appendChild(e); };
+    if (tau > 0) {
+      const d1 = tau < p.tc ? now.d : dc;
+      poly(q.d0, d1, () => p.Pm, v => q.P2 * Math.sin(v), 'a1');
+      if (tau >= p.tc) {
+        let dm = q.d0; for (let i = 0; i < now.i; i++) if (r.d[i] > dm) dm = r.d[i];
+        dm = Math.max(dm, now.d);
+        poly(dc, Math.min(dm, du), v => q.P3 * Math.sin(v), () => p.Pm, 'a2u');
+        if (dm > du) poly(du, Math.min(dm, Math.PI), () => p.Pm, v => q.P3 * Math.sin(v), 'a3');
+      }
+    }
+    const dd = now.d * DEG;
+    if (dd <= 180) el('circle', { cx: f.x(dd), cy: f.y(now.pe), r: 4.5, class: 'dot' }, g);
+    else el('text', { x: f.W - f.pad.r - 4, y: f.pad.t + 26, 'text-anchor': 'end', class: 'ng' }, g, 'δ が 180° を越えた → 脱調');
+  }
+  const phase = tau < 0 ? '事故の前' : tau < p.tc ? '事故中' : '除去の後';
+  $('clock').textContent = `t = ${tau.toFixed(3)} s · ${phase} · ${st.playing && !st.hold ? (slow(tau) < 0.2 ? '1/10' : '1/3') + ' の速さ' : '止まっている'}`;
+}
+function readout() {
+  const p = st.p, q = st.q, s = st.swing, e = st.e, c = st.cct;
+  const v = $('verdict'); v.textContent = s.stable ? '安定' : '脱調'; v.className = s.stable ? 'ok' : 'ng';
+  $('vsub').textContent = s.stable ? `最初の振れの最大 ${f1(s.dmax * DEG)}°(δu ${f1(q.du * DEG)}° の手前で戻る)` : `δ が δu ${f1(q.du * DEG)}° を越える`;
+  $('vtc').textContent = `除去 ${ms(p.tc)} · 臨界 ${c == null ? '0.5 s まで脱調しない' : ms(c)}`;
+  const a = areas(p, q, s.dc);
+  $('varea').innerHTML = `<i class="sw a1"></i>A1 ${f3(a.A1)} ${a.A1 <= a.A2 ? '≦' : '>'} <i class="sw a2"></i>A2 ${f3(Math.max(0, a.A2))} pu·rad(A1 ≦ A2 なら戻る)`;
+  const ref = D.ref.find(x => Math.abs(x.case.H - p.H) < 1e-9 && Math.abs(x.case.Pm - p.Pm) < 1e-9 && Math.abs(x.case.m - p.m) < 1e-9);
+  const two = (a, b) => a == null && b == null ? '脱調しない' : `模擬 ${ms(a)} / 等面積法 ${ms(b)}`;
+  $('vchk').textContent = `臨界除去時間 — ページの JS: ${two(c, e.tcr)}` + (ref ? ` · Python(smib.py): ${two(ref.cct_rk4, ref.cct_eac)}` : ' · Python の値は場面の条件だけ');
+}
+function setKnobs() {
+  const p = st.p;
+  $('k-tc').value = (p.tc * 1000).toFixed(1); $('o-tc').textContent = ms(p.tc);
+  $('k-H').value = p.H; $('o-H').textContent = f2(p.H) + ' s';
+  $('k-Pm').value = p.Pm; $('o-Pm').textContent = f2(p.Pm) + ' pu';
+  $('k-m').value = p.m; $('o-m').textContent = p.m === 0 ? '送り端' : `送り端から ${Math.round(p.m * 100)}%`;
+}
+function render() { recompute(); drawStatic(); drawDyn(); readout(); setKnobs(); }
+
+function go(i, play) {
+  st.i = Math.max(0, Math.min(SC.length - 1, i));
+  const sc = SC[st.i];
+  if (sc.p) {
+    const p = { ...sc.p };
+    if (p.tc === 'cct') { const q = curves(p); const c = cctSim({ ...p, tc: 0 }, q); p.tc = c == null ? 0.1 : Math.floor((c - 5e-5) * 1e5) / 1e5; }
+    st.p = p;
+  }
+  render();
+  st.tau = sc.id === 'free' && !play ? st.run.end : sc.from;
+  st.hold = 0; st.playing = !!play;
+  $('scene').value = st.i; $('sname').textContent = `${st.i + 1}/${SC.length} ${sc.name}`;
+  $('cap').innerHTML = `<b>${sc.name}</b>` + sc.cap(st.q, st.cct);
+  $('play').textContent = st.playing ? '止める' : '再生';
+  drawDyn();
+}
+function togglePlay() {
+  const sc = SC[st.i];
+  if (st.playing) { st.playing = false; st.auto = false; }
+  else {
+    st.auto = sc.id !== 'free';
+    const end = Math.min(sc.to, st.run.end);
+    if (st.tau >= end - 1e-9) st.tau = sc.from;
+    st.playing = true; st.hold = 0;
+  }
+  $('play').textContent = st.playing ? '止める' : '再生';
+  drawDyn();
+}
+let last = 0;
+function step() {
+  const now = performance.now(), dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+  if (st.playing) {
+    const sc = SC[st.i];
+    if (st.hold > 0) {
+      st.hold -= dt;
+      if (st.hold <= 0) {
+        st.hold = 0;
+        if (st.auto && st.i < SC.length - 2) go(st.i + 1, true);
+        else { st.playing = false; st.auto = false; $('play').textContent = '再生'; }
+      }
+    } else {
+      const end = Math.min(sc.to, st.run.end);
+      st.tau = Math.min(end, st.tau + dt * slow(st.tau));
+      if (st.tau >= end) st.hold = sc.hold || 0.01;
+    }
+    drawDyn();
+  }
+}
+function frame() { step(); requestAnimationFrame(frame); }
+// 絵を描く拍が来ない所(画面の外で撮るときなど)でも進むように、拍が 120 ms 来なければ時計で 1 歩進める
+setInterval(() => { if (performance.now() - last > 120) step(); }, 50);
+function toFree(patch) {
+  st.p = { ...st.p, ...patch }; st.i = SC.length - 1;
+  const sc = SC[st.i];
+  recompute(); drawStatic(); readout(); setKnobs();
+  st.tau = st.run.end; st.playing = false; st.auto = false; st.hold = 0;
+  $('scene').value = st.i; $('sname').textContent = `${st.i + 1}/${SC.length} ${sc.name}`;
+  $('cap').innerHTML = `<b>${sc.name}</b>` + sc.cap(st.q, st.cct); $('play').textContent = '再生';
+  drawDyn();
+}
+
+$('built').textContent = '写し ' + D.built;
+$('prev').onclick = () => go(st.i - 1, st.playing);
+$('next').onclick = () => go(st.i + 1, st.playing);
+$('play').onclick = togglePlay;
+$('scene').oninput = e => go(+e.target.value, false);
+$('k-tc').oninput = e => toFree({ tc: +e.target.value / 1000 });
+$('k-H').oninput = e => toFree({ H: +e.target.value });
+$('k-Pm').oninput = e => toFree({ Pm: +e.target.value });
+$('k-m').oninput = e => toFree({ m: +e.target.value });
+{ // 帯を押して除去の時間を選ぶ
+  const box = document.querySelector('#strip .box');
+  const pick = e => { const f = G.strip; if (!f) return; const r = box.getBoundingClientRect(); const t = Math.max(0, Math.min(0.25, f.inv((e.clientX - r.left) * f.W / r.width))); toFree({ tc: Math.round(t * 2000) / 2000 }); };
+  box.addEventListener('pointerdown', e => { box.setPointerCapture(e.pointerId); pick(e); });
+  box.addEventListener('pointermove', e => { if (box.hasPointerCapture(e.pointerId)) pick(e); });
+}
+document.addEventListener('keydown', e => {
+  if (e.target instanceof HTMLInputElement && e.target.type === 'range' && e.target.id !== 'scene') return;
+  if (e.key === ' ') { e.preventDefault(); if (SC[st.i].id === 'free' && !st.playing) { st.tau = T0; st.playing = true; st.hold = 0; $('play').textContent = '止める'; } else togglePlay(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); go(st.i + 1, st.playing); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); go(st.i - 1, st.playing); }
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); const d = (e.shiftKey ? 10 : 1) * (e.key === 'ArrowUp' ? 1 : -1) / 1000; toFree({ tc: Math.max(0, Math.min(0.25, Math.round((st.p.tc + d) * 2000) / 2000)) }); }
+});
+let rz = 0;
+new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { drawStatic(); drawDyn(); }); }).observe(document.querySelector('main'));
+
+// 始め: ?scene=<id> か #<id> でその場面から(無ければはじめから再生)。
+// ?tc=<ms>&H=<s>&Pm=<pu>&m=<割合> はつまみの値で「自分で動かす」、&t=<s> はその時刻で止めて見せる
+const Q = new URLSearchParams(location.search);
+const want = (Q.get('scene') || location.hash.slice(1) || '').toLowerCase();
+const wi = SC.findIndex(s => s.id === want);
+const num = (k, lo, hi, f = 1) => { const v = parseFloat(Q.get(k)); return Number.isFinite(v) ? Math.max(lo, Math.min(hi, v * f)) : null; };
+const knob = { tc: num('tc', 0, 0.25, 1 / 1000), H: num('H', 1, 8), Pm: num('Pm', 0.5, 1.05), m: num('m', 0, 0.8) };
+const tAt = num('t', T0, T1);
+if (Object.values(knob).some(v => v != null)) toFree(Object.fromEntries(Object.entries(knob).filter(([, v]) => v != null)));
+else if (wi >= 0 && SC[wi].id === 'free') go(wi, false);
+else { go(wi >= 0 ? wi : 0, tAt == null); st.auto = tAt == null; }
+if (tAt != null) { st.tau = Math.min(tAt, st.run.end); st.playing = false; st.auto = false; $('play').textContent = '再生'; drawDyn(); }
+requestAnimationFrame(frame);
+</script>
+</body></html>

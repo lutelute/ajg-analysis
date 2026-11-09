@@ -1,0 +1,67 @@
+{
+  "about": "ajg-analysis の見せるページ(デモ)の一覧。AJG Desk の「デモ」のボードがこれを読んで開く(形は ajg-dist・ajg-hub の docs/demos.json と同じ)。ページは scripts/build_demo.py が書く 1 枚の HTML で、データはページに埋め込む。fetch・XHR・新しい窓・外の読み込みは使わない。query はページの道の後ろにそのまま付ける(?scene= は場面。swing は ?tc=<ms>&H=&Pm=&m= でつまみ、&t=<秒> でその時刻に止める)。",
+  "series": [
+    {
+      "id": "transient",
+      "title": "過渡安定度(1 機無限大母線・等面積法)",
+      "pages": [
+        {
+          "id": "swing",
+          "label": "過渡安定度の動く図",
+          "title": "除去の時間で、安定と脱調が分かれる",
+          "headline": "除去が遅れると、脱調する。",
+          "desc": "1 機無限大母線(古典機)の動揺方程式をページの JS でその場で解く。回線 2 の 3 相短絡を除去する時間をつまみで動かすと、相差角の振れと等面積法の面積(加速の A1・減速の A2)が変わり、臨界除去時間(基の条件で 86.8 ms)を境に安定と脱調が分かれる。慣性・出力・事故点も動かせる。臨界除去時間は模擬の二分探索と等面積法の 2 つの道で出し、Python(ajg_analysis/smib.py)の値と並べる",
+          "path": "docs/demos/swing.html",
+          "variants": [
+            {"id": "play", "label": "はじめから", "query": ""},
+            {"id": "cct", "label": "臨界除去時間", "query": "?scene=cct"},
+            {"id": "inertia", "label": "慣性が半分", "query": "?scene=inertia"},
+            {"id": "far", "label": "事故点が中ほど", "query": "?scene=far"},
+            {"id": "free", "label": "自分で動かす", "query": "?scene=free"}
+          ],
+          "keys": "Space で再生・止める、← → で場面、↑ ↓ で除去の時間(Shift で 10 ms)。つまみと下の帯でも除去の時間を選ぶ",
+          "estimated": true,
+          "badge": "仮の定数",
+          "caveat": "定数は Kundur(1994)の例 13.1 の系に倣った仮の値で、本の値と答えとは照合していない。古典機・減衰なし・抵抗なしの 1 機の模型で、AJG の網の結果ではない",
+          "tiles": false,
+          "script_hosts": [],
+          "tile_hosts": [],
+          "font_hosts": [],
+          "script": "scripts/build_demo.py",
+          "rebuild": "python3 scripts/build_demo.py swing",
+          "needs": "ajg-analysis だけ(標準ライブラリ。定数は ajg_analysis/smib.py の 1 か所)"
+        }
+      ]
+    },
+    {
+      "id": "registry",
+      "title": "解析の道具の台帳と例題(ajg-analysis tools・benchmarks)",
+      "pages": [
+        {
+          "id": "ledger",
+          "label": "道具の台帳",
+          "title": "解析の道具の台帳と例題",
+          "headline": "どの解析が、どこまで使えるか。",
+          "desc": "シリーズ全体の解析の道具を種類 × 状態(あり・試作・これから)の表に並べ、入口のファイルの有無と非公開のリポジトリかを印で見せる。右は道具を確かめる例題と状態(未取得・取得済み・再現済み)。場面で親の動解析・非公開・これから・例題・過渡安定度を順に目立たせる。カードを押すと模型・入口・メモ",
+          "path": "docs/demos/ledger.html",
+          "variants": [
+            {"id": "play", "label": "はじめから", "query": ""},
+            {"id": "todo", "label": "これから", "query": "?scene=todo"},
+            {"id": "bench", "label": "例題", "query": "?scene=bench"}
+          ],
+          "keys": "Space で再生・止める、← → で場面。カードと例題を押すと中身、Esc で閉じる",
+          "estimated": false,
+          "badge": "写し",
+          "caveat": "作ったときの ajg-analysis tools・benchmarks の写し。入口の有無は作った手元で確かめたもの(非公開のリポジトリの道具は題と入口だけ)。いまの台帳は ajg-analysis tools",
+          "tiles": false,
+          "script_hosts": [],
+          "tile_hosts": [],
+          "font_hosts": [],
+          "script": "scripts/build_demo.py",
+          "rebuild": "python3 scripts/build_demo.py ledger",
+          "needs": "ajg-analysis と、入口を確かめるシリーズのリポジトリ(手元に無いものは「手元に無い」と出る)"
+        }
+      ]
+    }
+  ]
+}

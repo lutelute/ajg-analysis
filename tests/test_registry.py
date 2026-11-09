@@ -66,6 +66,6 @@ def test_no_lab_details_in_public_files():
         if f.startswith("tests/"):
             continue
         p = ROOT / f
-        if p.suffix in (".md", ".toml", ".py", ".txt", ".yml", ".yaml", ".json") and p.exists():
+        if p.suffix in (".md", ".toml", ".py", ".txt", ".yml", ".yaml", ".json", ".html", ".js") and p.exists():
             hits += [f"{f}: {m.group(0)}" for m in bad.finditer(p.read_text(encoding="utf-8"))]
     assert hits == []
