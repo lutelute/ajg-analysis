@@ -5,6 +5,9 @@
     ajg-analysis canon                親(All-Japan-Grid)の正典の版と大きさ
     ajg-analysis smoke [事例...]      ANDES が手元で動くか(kundur・ieee14)
     ajg-analysis check                台帳の食い違い
+    ajg-analysis cct                  臨界故障除去時間(CCT)の、証明済みの切り替わりの表
+    ajg-analysis cct --prove 事故 秒...  除去時間の安定・脱調をその場で証明する(事故は wscc9:7:5-7 の形)
+    ajg-analysis claims               主な数字と、確かめた道の一覧
 
     --json を付けると JSON で出す
 """
@@ -17,7 +20,7 @@ import sys
 import unicodedata
 
 from . import canon, smoke
-from .registry import entry_exists, load, problems, repo_dir
+from .registry import REGISTRY, ROOT, entry_exists, load, problems, repo_dir
 
 MARK = {"あり": "●", "試作": "◐", "これから": "○"}
 
@@ -109,6 +112,55 @@ def cmd_check(a) -> int:
     return 1 if p else 0
 
 
+def cmd_cct(a) -> int:
+    f = REGISTRY / "cct_certified.json"
+    if a.prove:
+        try:
+            from .cert import prove as P
+        except ImportError as e:
+            print(f"✕ 証明の道具が要る: python3 -m pip install -e '.[cert]'({e})", file=sys.stderr)
+            return 1
+        try:
+            net, bus, tr = a.prove.split(":")
+            trip = tuple(int(x) for x in tr.split("-")) if tr not in ("", "none") else None
+            p = P.problem(net, int(bus), trip, a.damp)
+        except (ValueError, StopIteration, FileNotFoundError, KeyError) as e:
+            print(f"✕ 事故の書き方は wscc9:7:5-7(系:母線:外す線)。系は wscc9・ne39({e})", file=sys.stderr)
+            return 2
+        rows = [{"id": p.id, "damp": a.damp, **P.prove(p, t)} for t in a.times]
+        if a.json:
+            print(json.dumps(rows, ensure_ascii=False, indent=1))
+        else:
+            print(_table([[r["id"], a.damp, f"{r['tc']:.6f}", r["verdict"], f"{r['t_after']:.2f}", f"{r['seconds']:.1f}"] for r in rows],
+                         ["事故", "D/M", "除去時間 s", "判定", "決まった時刻 s", "計算 s"]))
+        return 0 if all(r["verdict"] != "未決" for r in rows) else 1
+    d = json.loads(f.read_text()) if f.exists() else {"points": [], "covers": [], "windows": []}
+    if a.json:
+        print(json.dumps(d, ensure_ascii=False, indent=1))
+        return 0
+    rows = []
+    for r in d["points"]:
+        for k, t in enumerate(r["transitions"]):
+            rows.append([r["id"] if k == 0 else "", r["damp"] if k == 0 else "", f"{t['before']['tc']:.6f} {t['before']['verdict']}",
+                         f"{t['after']['tc']:.6f} {t['after']['verdict']}", f"{(t['after']['tc'] - t['before']['tc']) * 1e6:.0f}"])
+    print(_table(rows, ["事故(系:母線:外す線)", "D/M", "手前 s", "先 s", "間 µs"]))
+    print(f"\n全範囲を覆った証明 {len(d['covers'])} 件・脱調の窓を区間で覆った証明 {len(d['windows'])} 件(--json で中身)。模型と示し方は docs/CERT.md")
+    return 0
+
+
+def cmd_claims(a) -> int:
+    d = json.loads((ROOT / "docs" / "claims.json").read_text())
+    if a.json:
+        print(json.dumps(d, ensure_ascii=False, indent=1))
+        return 0
+    mark = {"確かめた": "✓", "条件つき": "△", "未確認": "？"}
+    for c in d["claims"]:
+        print(f"{mark[c['state']]} {c['state']}  {c['id']}\n    {c['text']}")
+        for x in c["paths"]:
+            print(f"    ・{x}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="ajg-analysis", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -121,11 +173,18 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("smoke")
     s.add_argument("cases", nargs="*", help=f"{', '.join(smoke.CASES)}(省くと全部)")
     sub.add_parser("check")
+    c = sub.add_parser("cct")
+    c.add_argument("times", nargs="*", type=float, help="除去時間(秒)")
+    c.add_argument("--prove", metavar="事故", help="wscc9:7:5-7 のように、系:事故の母線:外す線")
+    c.add_argument("--damp", default="0.5", help="一様な減衰 D/M(1/s、10 進)")
+    sub.add_parser("claims")
     a = ap.parse_args(argv)
+    if a.cmd == "cct" and bool(a.prove) != bool(a.times):
+        ap.error("証明するときは --prove 事故 と除去時間(秒)の両方を書く")
     if a.cmd == "smoke" and (bad := [c for c in a.cases if c not in smoke.CASES]):
         ap.error(f"smoke の事例は {', '.join(smoke.CASES)} のどれか(違う: {', '.join(bad)})")
     return {"tools": cmd_tools, "benchmarks": cmd_benchmarks, "canon": cmd_canon,
-            "smoke": cmd_smoke, "check": cmd_check}[a.cmd](a)
+            "smoke": cmd_smoke, "check": cmd_check, "cct": cmd_cct, "claims": cmd_claims}[a.cmd](a)
 
 
 if __name__ == "__main__":

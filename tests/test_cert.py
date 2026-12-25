@@ -1,0 +1,166 @@
+"""除去時間の安定・脱調の証明(ajg_analysis/cert)の確かめ。包みが本当に包んでいるか、別に作った検査器と合うかを見る。"""
+import json
+import math
+import tomllib
+
+import pytest
+
+np = pytest.importorskip("numpy")
+
+from ajg_analysis import classical as C  # noqa: E402
+from ajg_analysis import smib  # noqa: E402
+from ajg_analysis.registry import ROOT  # noqa: E402
+
+PUB = tomllib.loads((ROOT / "registry" / "cct_published.toml").read_text())["table"]
+
+
+def first_boundary(case, t_end, lo=0.05, hi=0.6, step=1e-3, limit=2 * math.pi):
+    g = np.arange(lo, hi, step)
+    k = np.flatnonzero(np.isfinite(C.scan(case, g, t_end=t_end, h=0.01, limit=limit)["slip"]))
+    return g[k[0] - 1], g[k[0]]
+
+
+@pytest.mark.parametrize("row", PUB["wang2018.wscc9"]["rows"], ids=lambda r: f"{r[0]}:{r[1][0]}-{r[1][1]}")
+def test_wscc9_reproduces_published_cct(row):
+    """WSCC 9 母線の公表の CCT 12 件(減衰あり)と、模擬の境が 1.5 ms 以内で合う(表は 1 ms の桁)。"""
+    fb, tr, cct = row
+    a, b = first_boundary(C.make_case(C.load_net("wscc9"), fb, tuple(tr), 0.5), 5.0)
+    assert a - 1.5e-3 < cct < b + 1.5e-3
+
+
+def test_kundur_example_13_1():
+    """本の時間領域の答え 0.0865 ± 0.0005 s に、等面積法と模擬の両方が入る。"""
+    c = smib.Case()
+    for t in (smib.eac(c)["tcr"], smib.cct_rk4(c)):
+        assert abs(t - PUB["kundur.ex13_1"]["rows"][0][2]) < 5e-4
+
+
+def test_power_flow_and_reduction_match_textbook():
+    """初期角と縮約行列(線 5-7 を充電ごと外す)が、Sauer・Pai の例 9.5 の値と印刷の桁で合う。"""
+    net = C.load_net("wscc9")
+    V = C.power_flow(net)
+    E, _ = C.internal(net, V)
+    Y = C._reduced(net, V, E, skip=C.branch_index(net, (5, 7)))
+    book = {(0, 0): 1.1386 - 2.2966j, (0, 1): 0.1290 + 0.7064j, (0, 2): 0.1824 + 1.0637j,
+            (1, 1): 0.3744 - 2.0151j, (1, 2): 0.1921 + 1.2067j, (2, 2): 0.2691 - 2.3516j}
+    for (i, j), v in book.items():
+        assert abs(Y[i, j] - v) < 1.5e-3
+
+
+# ---- ここから先は証明の道具(numba・scipy・python-flint が要る)
+flint = pytest.importorskip("flint")
+pytest.importorskip("numba")
+pytest.importorskip("scipy")
+
+from ajg_analysis.cert import cells, enclose, kernel, prove, recheck, roa  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def p757():
+    return prove.problem("wscc9", 7, (5, 7), "0.5")
+
+
+def test_cossin_ball_contains_true_value():
+    rng = np.random.default_rng(1)
+    flint.ctx.prec = 200
+    for x, r in zip(rng.uniform(-60, 60, 400), 10.0 ** rng.uniform(-16, -1, 400)):
+        c, cr, s, sr = kernel.cossin(x, r)
+        for k in (-1, 0, 1):
+            t = flint.arb(float(x)) + k * flint.arb(float(r))     # x ± r は丸めずに作る
+            assert abs(float((t.cos() - flint.arb(c)).mid())) <= cr and abs(float((t.sin() - flint.arb(s)).mid())) <= sr
+
+
+@pytest.mark.parametrize("net,fb,tr", [("wscc9", 7, (5, 7)), ("ne39", 22, (21, 22))])
+def test_constants_from_two_derivations(net, fb, tr):
+    """縮約後の定数: 核の包みが、別に作った検査器の 300 bit の値を全部含む。釣り合いも 1e-60 で合う。"""
+    flint.ctx.prec = 300
+    x = enclose.enclose_case(C.load_net(net), fb, tr, "0.1")
+    s = recheck.System(net, fb, tr, "0.1")
+    a = [abs(e) for e in s.E0]
+    has = lambda m, r, v: flint.arb(float(m), float(r)).contains(flint.arb(v.mid()))  # noqa: E731
+    for which in ("fault", "post"):
+        Km, Kr, Lm, Lr, im, ir, _, _, Pm, Pr = x.par(which)
+        for i in range(s.n):
+            assert has(im[i], ir[i], 1 / s.M[i])
+            assert has(Pm[i], Pr[i], s.Pm[i] - s.Y[which][i][i].real * a[i] ** 2)
+            for j in range(s.n):
+                if i != j:
+                    y = s.Y[which][i][j] * a[i] * a[j]
+                    assert has(Km[i, j], Kr[i, j], y.real) and has(Lm[i, j], Lr[i, j], y.imag)
+    z = recheck.equilibrium(s)
+    th, om = enclose.equilibrium(x, roa.sep_float(x))
+    assert all(float(abs(th[i] - th[-1] - z[i]).upper()) < 1e-60 for i in range(s.n - 1))
+    assert float(abs(om - z[-1]).upper()) < 1e-60
+
+
+def test_point_proofs_both_sides(p757):
+    """境(0.17965 s)の両側 0.05 ms を証明でき、脱調の時刻が模擬と合う。"""
+    a, b = prove.prove(p757, 0.1796), prove.prove(p757, 0.1797)
+    assert (a["verdict"], b["verdict"]) == ("安定", "脱調")
+    t = float(C.scan(p757.case, np.array([b["tc"]]), t_end=5, h=0.001, limit=2 * math.pi)["slip"][0])
+    assert abs(t - b["t_after"]) < 0.25                     # 模擬は事故の前から、証明は釣り合いからの開き
+
+
+def test_no_stable_verdict_without_damping():
+    p = prove.problem("wscc9", 7, (5, 7), "0")
+    assert prove.prove(p, 0.1, tmax=2.0)["verdict"] == "未決"     # 減衰 0 では釣り合いに戻るとは言えない
+    assert prove.prove(p, 0.2)["verdict"] == "脱調"
+
+
+def test_cover_has_no_wrong_or_missing_part(p757):
+    """境をまたいで覆うと、手前は安定、先は脱調、境の周りは未決になる。抜けも逆の判定も無い。"""
+    r = cells.cover(p757, 0.1785, 0.1808, wmin=2e-5, w0=2e-4)
+    assert r["runs"][0]["from"] == r["range"][0] and r["runs"][-1]["to"] == r["range"][1]
+    assert all(x["to"] == y["from"] for x, y in zip(r["runs"], r["runs"][1:]))
+    for x in r["runs"]:
+        if x["verdict"] == "安定":
+            assert x["to"] < 0.17967
+        if x["verdict"] == "脱調":
+            assert x["from"] > 0.17963
+
+
+def test_poly_set_contains_simulated_states(p757):
+    """除去時間の幅のある集合を 40 歩運ぶと、中の除去時間 13 点を細かい刻みで模擬した角と速度が、全部その集合に入る。"""
+    p, K, hw, c = p757, 6, 1e-4, p757.case
+    s = np.cos(np.linspace(0, np.pi, 13))
+    T = (0.15 + hw * s)[:, None]
+    d, w = np.tile(c.d0, (13, 1)), np.zeros((13, 3))
+    for _ in range(400):
+        d, w = C.rk4(c.fault, c.M, c.D, d, w, T / 400)
+    x = np.hstack([d, w])
+    # 除去の瞬間の状態を s の多項式に当てはめる(当てはめの誤差は 1e-12 より小さい)
+    P = np.zeros((6, K + 3))
+    P[:, :K + 1] = np.polynomial.polynomial.polyfit(s, x, K).T
+    B, R, r, t = np.eye(6), np.eye(6), np.full(6, 1e-10), 0.0
+    pw = s[:, None] ** np.arange(K + 1)
+    assert np.abs(x - pw @ P[:, :K + 1].T).max() < 1e-12
+    for _ in range(40):
+        ok, h, P, B, R, r, _, _ = cells._step(p.par[1], P, B, R, r, *p.frame, K, 20, 1e-14, 0.1)
+        assert ok
+        t += h
+    for _ in range(8000):
+        d, w = C.rk4(c.post, c.M, c.D, d, w, t / 8000)
+    dev = np.abs(np.hstack([d, w]) - pw @ P[:, :K + 1].T)
+    assert t > 1 and (dev <= np.abs(B) @ r + 1e-9).all()
+    assert (np.abs(B) @ r).max() < 1e-4                      # 包みが大きすぎて何でも入る、ということも無い
+
+
+def test_independent_checker_agrees():
+    """式も剰余の押さえ方も別の検査器(Arb・複素の内部電圧)で、同じ点の脱調を示せる。"""
+    p = prove.problem("wscc9", 7, (5, 7), "0.5")
+    a = prove.prove(p, 0.3)
+    r = recheck.check("wscc9", 7, (5, 7), "0.5", a["tc_ticks"], "脱調", bits=260, order=50, tmax=1.0)
+    assert a["verdict"] == "脱調" and r["ok"] and abs(r["t_after"] - a["t_after"]) < 0.06
+    assert not recheck.check("wscc9", 7, (5, 7), "0.5", a["tc_ticks"], "安定", bits=260, order=50, tmax=0.4)["ok"]
+
+
+def test_certified_results_file():
+    f = ROOT / "registry" / "cct_certified.json"
+    if not f.exists():
+        pytest.skip("結果の表がまだ無い")
+    d = json.loads(f.read_text())
+    for r in d["points"]:
+        assert r["data_sha256"] == prove.data_hash(r["net"])             # 定数が変わったら証明はやり直し
+        for t in r["transitions"]:
+            assert {t["before"]["verdict"], t["after"]["verdict"]} == {"安定", "脱調"}
+            assert t["before"]["tc"] < t["after"]["tc"]

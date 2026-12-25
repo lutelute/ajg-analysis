@@ -39,7 +39,7 @@ branch = [
 ]
 
 [machine]
-source = "仮: 出典の確かめ中"
+source = "P. W. Sauer, M. A. Pai, Power System Dynamics and Stability(著者の 2007-01 版の原稿), Table 7.3。縮約行列が Example 9.5 と印刷の桁で合うことを試験で見ている"
 # bus, H(s、100 MVA の基準), X'd(pu、100 MVA の基準)
 table = [
   [1, 23.64, 0.0608],

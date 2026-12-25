@@ -42,6 +42,8 @@ def sep_float(x: Exact) -> np.ndarray:
     """事故の前の角から始めたニュートン法(刻みの制限つき)の釣り合い。無ければ RuntimeError。"""
     K, L, P, im, D, d0 = _floats(x)
     n = x.n
+    if not D.any():
+        D = 1 / im                          # 減衰 0: ω∞ の代わりに共通の加速度
     v = np.r_[d0[:-1] - d0[-1], 0.0]
     for _ in range(200):
         t = np.r_[v[:-1], 0.0]

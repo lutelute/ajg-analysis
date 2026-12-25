@@ -1,0 +1,48 @@
+{
+  "repo": "ajg-analysis",
+  "updated": "2026-12-25T23:45:00+09:00",
+  "status": "作業中",
+  "base_commit": "d85db56",
+  "head_commit": "6085210",
+  "headline": null,
+  "level": {
+    "scale": ["動く", "試験がある", "原理の違う道で確かめた", "公表の答え・先行研究と同じ土俵で比べた", "先行例の無いことを、第三者が再現できる証拠つきで示した"],
+    "before": 1,
+    "after": null,
+    "before_why": "試験は 19 件通る。1 機無限大は 2 つの道(数値積分と等面積法)で合わせていたが、例題の台帳 7 件のうち公表の答えと突き合わせたものは 0 件",
+    "after_why": null
+  },
+  "items": [
+    {
+      "title": "公表の答えと突き合わせた臨界故障除去時間(CCT)の数",
+      "before": {"value": 0, "text": "0 件", "image": null},
+      "after": {"value": null, "text": null, "image": null},
+      "better": "high",
+      "condition": "例題の台帳(registry/benchmarks.toml)に載る系統の、線路の 3 相短絡事故",
+      "verified": [],
+      "source": "registry/benchmarks.toml"
+    },
+    {
+      "title": "二分探索の CCT が、最初に脱調する除去時間より長く出た幅の最大(New England 39 母線)",
+      "before": {"value": 8.7, "text": "8.7 ms", "image": null},
+      "after": {"value": null, "text": null, "image": null},
+      "better": "low",
+      "condition": "古典機、D/M = 0.1 /s、境が 1 つでない 10 件の線路事故。二分探索は範囲 0.01〜1.0 s・幅 1 ms・模擬 5 s・相差角 180°(シリーズの過渡安定度の道具と同じ決め方)",
+      "verified": [],
+      "source": "ajg_analysis/classical.py の bisect_cct"
+    },
+    {
+      "title": "試験の数",
+      "before": {"value": 19, "text": "19 件", "image": null},
+      "after": {"value": null, "text": null, "image": null},
+      "better": "high",
+      "condition": "pytest(前は d85db56)",
+      "verified": [],
+      "source": "tests/"
+    }
+  ],
+  "prior_art": {"searched": null, "finding": null},
+  "review": null,
+  "failures": [],
+  "remaining": []
+}

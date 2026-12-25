@@ -5,8 +5,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import time
+import tomllib
 from dataclasses import dataclass
 
 import numpy as np
@@ -25,8 +27,10 @@ def snap(t: float) -> float:
 
 
 def data_hash(name: str) -> str:
-    """例題の定数のファイルの指紋。証明がどの定数に対するものかを固定する。"""
-    return hashlib.sha256((classical.DATA / f"{name}.toml").read_bytes()).hexdigest()[:16]
+    """例題の定数の指紋(出典などの文は除き、値だけ)。証明がどの定数に対するものかを固定する。"""
+    d = tomllib.loads((classical.DATA / f"{name}.toml").read_text(), parse_float=str)
+    v = {k: d[k] for k in ("base_mva", "freq_hz", "slack", "load", "gen", "branch")} | {"machine": d["machine"]["table"]}
+    return hashlib.sha256(json.dumps(v, sort_keys=True).encode()).hexdigest()[:16]
 
 
 @dataclass
@@ -77,6 +81,8 @@ def prove(p: Problem, ta: float, tb: float | None = None, tmax: float = 200.0, *
     v, t, k, dev, gz = kernel.prove_cell(*p.par, a, b, sep, G, rho, *p.frame, o["N"], o["Np"], o["tol"], o["hmax"], tmax, o["wide"])
     out = {"tc": a, "tc_ticks": int(a * GRID), "verdict": VERDICT[v], "t_after": round(t, 3), "steps": k,
            "max_sep_deg": round(math.degrees(dev), 2), "seconds": round(time.time() - t0, 1)}
+    if v == kernel.UNDECIDED and dev < 2 * math.pi:
+        out["no_slip_until"] = round(t, 3)        # 釣り合いに戻るとは言えないが、ここまでは滑っていないことは示してある
     if tb is not None:
         out["tc_to"], out["tc_to_ticks"] = b, int(b * GRID)
     if v == kernel.STABLE:
@@ -84,7 +90,7 @@ def prove(p: Problem, ta: float, tb: float | None = None, tmax: float = 200.0, *
     return out
 
 
-def transitions(c: classical.Case, tmax_tc: float = 0.8, step: float = 0.001, t_end: float = 40.0, h: float = 0.01,
+def transitions(c: classical.Case, tmax_tc: float = 0.8, step: float = 0.001, t_end: float = 40.0, h: float = 0.005,
                 width: float = 2e-6, t_from: float = 0.0) -> list[dict]:
     """浮動小数点の模擬で、安定と脱調が入れ替わる除去時間を探す(step 刻みで見て、入れ替わった所を width まで絞る)。"""
     def slipped(t):
@@ -103,9 +109,12 @@ def transitions(c: classical.Case, tmax_tc: float = 0.8, step: float = 0.001, t_
     return out
 
 
-def certify(net: str, fault_bus: int, trip: tuple | None, damp: str = "0.1", margin: float = 2e-5, tries: int = 4,
-            log=None, **scan) -> dict:
-    """切り替わりを探し、それぞれの両側 margin の点を証明する。証明できなければ margin を 2 倍にして tries 回まで試す。"""
+def certify(net: str, fault_bus: int, trip: tuple | None, damp: str = "0.1", margin: float = 2e-5, tries: int = 5,
+            tmax: float = 200.0, log=None, **scan) -> dict:
+    """切り替わりを探し、それぞれの両側 margin の点を証明する。
+
+    証明できないか、模擬と判定が食い違ったら、margin を 2 倍にして tries 回まで試す(食い違った点は float_was_wrong に残す)。
+    """
     t0 = time.time()
     p = problem(net, fault_bus, trip, damp)
     tr = transitions(p.case, **scan)
@@ -113,20 +122,22 @@ def certify(net: str, fault_bus: int, trip: tuple | None, damp: str = "0.1", mar
     for k, s in enumerate(tr):
         side = {}
         for sign, want in ((-1, "脱調" if s["to"] == "安定" else "安定"), (1, s["to"])):
-            m = margin
+            m, seen = margin, []
             for _ in range(tries):
                 near = tr[k + sign]["tc"] if 0 <= k + sign < len(tr) else math.inf
                 if abs(near - s["tc"]) < 2 * m:           # 隣の切り替わりをまたがない
                     m = abs(near - s["tc"]) / 2
-                r = prove(p, s["tc"] + sign * m)
+                r = prove(p, s["tc"] + sign * m, tmax=tmax)
                 if log:
                     log(f"{p.id} D/M={damp} {r['tc']:.6f} {r['verdict']} ({r['seconds']} s)")
-                if r["verdict"] != "未決":
+                if r["verdict"] == want:
                     break
+                if r["verdict"] != "未決":                # 模擬の切り替わりの位置がずれている。証明の判定のほうを残す
+                    seen.append(r)
                 m *= 2
             side["before" if sign < 0 else "after"] = r
-            if r["verdict"] not in (want, "未決"):
-                side["note"] = "浮動小数点の模擬と証明の判定が違う"
+            if seen:
+                side["float_was_wrong"] = side.get("float_was_wrong", []) + seen
         rows.append({"float_tc": s["tc"], "to": s["to"], **side})
     return {"id": p.id, "net": net, "data_sha256": data_hash(net), "fault_bus": fault_bus,
             "trip": list(trip) if trip else None, "damp": damp, "rho": p.basin.rho if p.basin else None,

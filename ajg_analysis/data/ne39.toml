@@ -101,7 +101,8 @@ branch = [
 ]
 
 [machine]
-source = "仮: 出典の確かめ中"
+source = "M. Kethavath, 博士論文, University of Auckland, 2015, Table A.2(H と X'd の 10 機すべてが一致。番号は論文の 1 → 母線 39、10 → 母線 30、ほかは k → 母線 29+k)。元は Pai 1989 とされるが、原本では確かめていない"
+note = "同じ名前の系でも版が違う: 4 番の H を 38.6 とする論文、5 番の X'd を 0.066・50 Hz とする論文がある。CCT を比べるときは混ぜない"
 # bus, H(s、100 MVA の基準), X'd(pu、100 MVA の基準)
 table = [
   [30, 42.0, 0.031],

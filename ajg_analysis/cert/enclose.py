@@ -250,8 +250,12 @@ def enclose_case(net: Net, fault_bus: int, trip, damp: str | None = None, D: lis
 
 
 def equilibrium(x: Exact, start: np.ndarray) -> tuple[list, arb]:
-    """除去の後の釣り合い (δ*_i(δ_n は事故の前の値に固定)、ω∞)。start は浮動小数点の近似(相差角 n−1 個と ω∞)。"""
+    """除去の後の釣り合い (δ*_i(δ_n は事故の前の値に固定)、ω∞)。start は浮動小数点の近似(相差角 n−1 個と ω∞)。
+
+    減衰が 0 のときは速度がそろったまま増え続けるので、ω∞ の代わりに共通の加速度(1/s²)を返す(角は同じ式で決まる)。
+    """
     n = x.n
+    D = x.D if any(bool(d > 0) for d in x.D) else [1 / v for v in x.im]
 
     def full(v):
         return [v[i] for i in range(n - 1)] + [arb(0)]
@@ -260,7 +264,7 @@ def equilibrium(x: Exact, start: np.ndarray) -> tuple[list, arb]:
         t = full(v)
         out = []
         for i in range(n):
-            s = x.Pp[i] - x.D[i] * v[n - 1]
+            s = x.Pp[i] - D[i] * v[n - 1]
             for j in range(n):
                 if j != i:
                     a = t[i] - t[j]
@@ -281,7 +285,7 @@ def equilibrium(x: Exact, start: np.ndarray) -> tuple[list, arb]:
                     M[i][i] -= g
                 if j < n - 1:
                     M[i][j] += g
-            M[i][n - 1] = -x.D[i]
+            M[i][n - 1] = -D[i]
         return M
 
     v = krawczyk(F, J, [arb(float(s)) for s in start], width=1e-45)

@@ -10,6 +10,7 @@ ajg-analysis = "ajg_analysis.cli:main"
 
 [project.optional-dependencies]
 dyn = ["andes>=2.0", "numpy"]
+cert = ["numpy", "numba", "scipy", "python-flint>=0.7"]
 dev = ["pytest"]
 
 [build-system]
@@ -18,3 +19,6 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["ajg_analysis*"]
+
+[tool.setuptools.package-data]
+ajg_analysis = ["data/*.toml"]

@@ -247,5 +247,30 @@ def scan(c: Case, tcs: np.ndarray, t_end: float = 20.0, h: float = 0.005, limit:
     return {"tc": tcs, "slip": slip, "spread": spread, "d": d, "w": w}
 
 
+def bisect_cct(c: Case, lo: float = 0.01, hi: float = 1.0, t_end: float = 4.9, h: float = 0.005, limit: float = math.pi,
+               tol: float = 1e-3) -> dict:
+    """よくある二分探索の臨界故障除去時間(CCT)。安定と脱調の境が 1 つだけだと決めてかかる(比べるための道具)。
+
+    既定は AJG の過渡安定度の道具(find_cct)と同じ決め方: 対の相差角が limit を越えたら脱調、[lo, hi] を幅 tol まで半分にして中点を返す。
+    """
+    tried = []
+    while hi - lo >= tol:
+        m = 0.5 * (lo + hi)
+        d, w = c.d0.copy(), np.zeros(len(c.M))
+        k = max(1, math.ceil(m / 1e-3))
+        for _ in range(k):
+            d, w = rk4(c.fault, c.M, c.D, d, w, m / k)
+        ok = True
+        for _ in range(int(round((t_end - m) / h))):
+            if d.max() - d.min() >= limit:
+                ok = False
+                break
+            d, w = rk4(c.post, c.M, c.D, d, w, h)
+        ok = ok and d.max() - d.min() < limit
+        tried.append((m, ok))
+        lo, hi = (m, hi) if ok else (lo, m)
+    return {"cct": 0.5 * (lo + hi), "lo": lo, "hi": hi, "tried": tried}
+
+
 def with_damping(c: Case, damp: float) -> Case:
     return replace(c, D=damp * c.M)
