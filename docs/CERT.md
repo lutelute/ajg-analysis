@@ -27,6 +27,12 @@ $$ M_i\dot\omega_i = P_{m,i} - E_i^2G_{ii} - D_i\omega_i - \sum_{j\ne i}E_iE_j\l
 
 **点の証明**(`prove.prove`)は除去時間 1 つ、**区間の証明**(`cells.cover`)は $[a,b]$ の全部の除去時間について示す。判定の付いた区間の中には、見落とした窓は無い。境のまわりには「未決」の細い区間が残り(幅は表に書いてある)、その中のことは言えない。したがって言えるのは「未決の区間を除けば、安定から脱調へ 1 回だけ変わる」までである。
 
+## 切り替わりの探し方と、見落とし
+
+点の証明は、どの除去時間を調べるかを浮動小数点の模擬で決める(`prove.transitions`)。模擬は証明の正しさには効かないが、**見落とし**には効く。1 ms 刻みの走査は、幅 数十 µs の安定の帯を見落とす(39 母線の母線 22 の事故で確かめた)。そのため、境のまわりを 50 µs、入れ替わりが 2 回以上あるものは 10 µs の刻みで探し直している(`certify_all.py fine`)。10 µs より細い帯は、まだ見落としている可能性がある。
+
+見落としが無いと言えるのは、区間の証明で覆った所だけである。
+
 ## 示し方
 
 1. **定数**(`enclose.py`)。潮流と除去後の釣り合いの解を、Krawczyk の方法で「この箱の中にただ 1 つある」と示す。縮約は 256 bit の球(Arb)で行う。
@@ -66,5 +72,6 @@ $$ M_i\dot\omega_i = P_{m,i} - E_i^2G_{ii} - D_i\omega_i - \sum_{j\ne i}E_iE_j\l
 python3 -m pip install -e '.[cert]'
 ajg-analysis cct --prove wscc9:7:5-7 --damp 0.5 0.1796 0.1797     # 点の証明(両側)
 ajg-analysis cct                                                  # 証明済みの表
+python3 scripts/certify_all.py verify 20                          # 表から 20 個を抜き取り、手元で証明し直す
 python3 -m pytest -q tests/test_cert.py
 ```
