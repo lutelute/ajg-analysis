@@ -223,3 +223,16 @@ def test_checker_spread_covers_the_whole_step():
             seen = max(seen, e.max() - e.min())
         assert seen <= up
         w, dl = w1, d1
+
+
+def test_verify_finds_a_wrong_verdict(monkeypatch):
+    """抜き取りの確かめ直しは、合う表では 0、判定を入れ替えた表では食い違いを数える。"""
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    import certify_all
+    run = {"verdict": "脱調", "from": 0.25, "to": 0.3, "cells": 1}
+    d = {"points": [{"id": "wscc9:7:5-7", "net": "wscc9", "damp": "0.5", "data_sha256": prove.data_hash("wscc9"),
+                     "transitions": [{"before": {"verdict": "脱調", "tc_ticks": int(0.2 * 2 ** 40)}, "after": {"verdict": "脱調", "tc_ticks": int(0.21 * 2 ** 40)}}]}],
+         "covers": [{"id": "wscc9:7:5-7", "damp": "0.5", "runs": [run]}], "windows": []}
+    assert certify_all.verify(4, 1, d) == 0
+    run["verdict"] = "安定"
+    assert certify_all.verify(4, 1, d) == 2

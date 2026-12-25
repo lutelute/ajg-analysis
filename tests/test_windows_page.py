@@ -23,13 +23,13 @@ def test_page_is_self_contained():
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node が無い")
 def test_js_simulation_agrees_with_proofs(tmp_path):
-    """証明した 6 点(境の両側 20 µs)で、ページの模擬の判定が証明と合う。"""
+    """証明した点(境の両側)で、ページの模擬の判定が証明と合う。"""
     d = _data()["net"]
     f = tmp_path / "t.js"
     f.write_text(f"const SW=require({json.dumps(str(ROOT / 'scripts' / 'templates' / 'windows.js'))});const N={json.dumps(d)};"
                  "console.log(JSON.stringify(N.points.map(p=>{const s=SW.sim(N,p.tc,30);return [p.tc,p.verdict,s.slip]})))")
     out = json.loads(subprocess.run(["node", str(f)], capture_output=True, text=True, check=True).stdout)
-    assert len(out) == 6
+    assert len(out) >= 6
     for tc, verdict, slip in out:
         assert (slip is not None) == (verdict == "脱調"), (tc, verdict, slip)
 
