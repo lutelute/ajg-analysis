@@ -1,0 +1,86 @@
+{
+ "about": "主な数字と主張を、どの道で確かめたかと並べる(ajg-analysis claims)。確かめた = 原理の違う道 2 つ以上で合った / 条件つき = 道が 1 つ、または仮定に依る / 未確認 = 走らせていない",
+ "updated": "2026-12-26",
+ "claims": [
+  {
+   "id": "wscc9_published",
+   "text": "WSCC 9 母線の線路事故 12 件の CCT は、公表の表(arXiv:1811.00592 Table II)と 1.0 ms 以内で合う(古典機、D/M = 0.5 /s)",
+   "state": "確かめた",
+   "paths": [
+    "公表の表(別の人の計算)",
+    "RK4 の模擬(classical.scan)",
+    "境の両側の点の証明(cert/prove)と、式の違う検査器(cert/recheck)"
+   ],
+   "tests": [
+    "tests/test_cert.py::test_wscc9_reproduces_published_cct"
+   ],
+   "sources": [
+    "registry/cct_published.toml"
+   ],
+   "note": "減衰の定義は原文があいまいで、D/M = 0.5 /s はこちらの読み方"
+  },
+  {
+   "id": "wscc9_cover",
+   "text": "WSCC 9 母線の線路事故 12 件(D/M = 0.5 /s)は、除去時間 0〜0.6 s の中で安定と脱調の境が 1 つだけ。境のまわりの未決の幅を除く全部の除去時間について証明した",
+   "state": "条件つき",
+   "paths": [
+    "除去時間の区間ごとの証明(cert/cells)",
+    "境の両側の点だけは、式の違う検査器でも証明(cert/recheck)"
+   ],
+   "tests": [
+    "tests/test_cert.py::test_cover_has_no_wrong_or_missing_part"
+   ],
+   "sources": [
+    "registry/cct_certified.json の covers"
+   ],
+   "note": "区間の証明そのものは道が 1 つ。未決の幅は表に残してある"
+  },
+  {
+   "id": "ne39_windows",
+   "text": "New England 39 母線(D/M = 0.1 /s)の線路事故 66 件のうち 10 件は、除去時間を延ばすと 安定 → 脱調 → 安定 → 脱調 と入れ替わる",
+   "state": "確かめた",
+   "paths": [
+    "境の両側の点の証明(cert/prove)",
+    "ANDES(縮約なし・台形法)で 42 点のうち 41 点の判定が一致",
+    "脱調の側の点は、式の違う検査器でも証明(cert/recheck。安定の側は 100 s を超えて桁が足りず、していない)"
+   ],
+   "tests": [
+    "tests/test_cert.py::test_certified_results_file"
+   ],
+   "sources": [
+    "registry/cct_certified.json の points・andes"
+   ],
+   "note": "10 件という数は 1 ms 刻みの模擬で探した数。1 ms より細い窓は見落としている可能性がある"
+  },
+  {
+   "id": "bisect_bias",
+   "text": "二分探索の CCT は、境が 1 つでない 10 件のうち 7 件で、最初に脱調する除去時間より長く出る(最大 8.7 ms)",
+   "state": "条件つき",
+   "paths": [
+    "二分探索(範囲 0.01〜1.0 s・幅 1 ms・模擬 5 s・相差角 180°)の答えと、証明した境の差"
+   ],
+   "tests": [],
+   "sources": [
+    "ajg_analysis/classical.py の bisect_cct"
+   ],
+   "note": "シリーズの過渡安定度の道具(find_cct)と同じ決め方をこちらで書いたもの。親の道具そのものを走らせてはいない。二分探索の範囲や模擬の長さで値は変わる"
+  },
+  {
+   "id": "kundur_13_1",
+   "text": "Kundur 例 13.1 の CCT は 0.0868 s で、本の 0.0865 ± 0.0005 s の中",
+   "state": "確かめた",
+   "paths": [
+    "等面積法の閉じた式",
+    "RK4 の模擬",
+    "本の値"
+   ],
+   "tests": [
+    "tests/test_cert.py::test_kundur_example_13_1"
+   ],
+   "sources": [
+    "registry/cct_published.toml"
+   ],
+   "note": "本の値は、講義資料に載る本のページの画像で読んだ"
+  }
+ ]
+}

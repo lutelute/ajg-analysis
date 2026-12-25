@@ -44,11 +44,28 @@ use = "ajg-analysis smoke"
 status = "取得済み"
 
 [benchmarks."wscc9"]
-title = "WSCC 3 機 9 母線(Anderson・Fouad)"
-source = "andes/cases/wscc9/"
-has = "教科書の値と突き合わせられる"
-use = "段 1。ANDES の同梱は潮流だけで動的の定数が無いので、教科書から足す"
-status = "未取得"
+title = "WSCC 3 機 9 母線(Anderson・Fouad、Sauer・Pai)"
+source = "https://arxiv.org/abs/1811.00592"
+has = "線路事故 12 件の CCT(古典機、減衰あり。Table II)。Sauer・Pai の原稿の縮約行列"
+use = "段 1。ajg_analysis/data/wscc9.toml"
+status = "再現済み"
+note = "12 件とも 1.0 ms 以内(表は 1 ms の桁)。減衰は D/M = 0.5 /s と読んだときに合う(原文の書き方があいまい)。減衰なしの別の表とは、模擬の長さのそろえ方で最大 55 ms ずれる。ANDES の同梱は 3 本の線の x が違うので混ぜない"
+
+[benchmarks."kundur.ex13_1"]
+title = "Kundur 例 13.1(1 機無限大母線)"
+source = "https://web.eecs.utk.edu/~kaisun/Backup/ECE422-522_Spring2014/ECE522_7-TransientStability.pdf"
+has = "CCT 0.0865 ± 0.0005 s(時間領域)、等面積法の臨界角 52.29°"
+use = "docs/demos/swing.html の系(ajg_analysis/smib.py)"
+status = "再現済み"
+note = "等面積法と模擬がどちらも 0.0868 s で、本の幅の中。臨界角は 52.24°(本は 52.29°。丸めた入力から出した値の差)"
+
+[benchmarks."ne39"]
+title = "New England 39 母線 10 機(古典機)"
+source = "https://github.com/MATPOWER/matpower/blob/master/data/case39.m"
+has = "文献の CCT は、機械の定数の版・周波数・減衰がそろっていない(同じ事故で 2 倍以上違う)"
+use = "除去時間の窓(境が 1 つでない事故)の証明と、ANDES との突き合わせ"
+status = "取得済み"
+note = "文献の 25 件の CCT とは条件が書かれていないため再現できていない。ANDES(GENCLS)とは 10 件 42 点のうち 41 点で判定が一致し、残り 1 点は ANDES が途中で止まった"
 
 [benchmarks."andes.ieee39"]
 title = "IEEE 39 母線(ANDES の同梱)"

@@ -1,0 +1,42 @@
+/* kaizen-1225 の共通の見た目。各ページの <style> に写して使う(外から読まない) */
+:root{color-scheme:light dark;
+ --page:light-dark(#ffffff,#0b1726);--surface:light-dark(#ffffff,#13243a);--soft:light-dark(#eef7fc,#102034);
+ --band:light-dark(#4fb3e8,#123b5c);--band-ink:light-dark(#10223a,#eaf4fb);
+ --ink:light-dark(#10223a,#e8eef5);--sub:light-dark(#54647a,#9fb0c3);--line:light-dark(#d5dee8,#2a3f59);
+ --before:light-dark(#8693a3,#8494a8);--after:light-dark(#e8590c,#f0742c);--ref:light-dark(#1b64be,#4a9ae6);
+ --good:light-dark(#006c10,#5fd075);--bad:light-dark(#b02a2b,#ff9a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+.top{background:var(--band);color:var(--band-ink)}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.25;margin:0 0 14px;font-weight:700;text-wrap:balance;word-break:auto-phrase}
+h2{font-size:clamp(21px,2.4vw,29px);line-height:1.35;margin:0 0 6px;text-wrap:balance;word-break:auto-phrase}
+h3{font-size:17px;margin:0 0 4px}
+p{max-width:44em;margin:0 0 14px}a{color:inherit;text-underline-offset:3px}
+img,svg,canvas{max-width:100%;display:block}
+.figs{display:flex;flex-wrap:wrap;gap:12px 44px;margin-top:20px}.fig b{display:block;font-size:clamp(34px,4.4vw,58px);line-height:1.1;font-weight:700}
+.fig span{font-size:14px}.fig s{text-decoration:none;opacity:.75;font-size:.55em;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 44px}
+.k{margin:0}.k figcaption{font-weight:700;font-size:17px;line-height:1.5}.k .cap{color:var(--sub);font-size:14px;margin:2px 0 8px}
+.k-bar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:6px 0 8px;font-size:14px}
+.k-leg{display:flex;flex-wrap:wrap;gap:4px 16px}.k-leg span{display:inline-flex;align-items:center;gap:6px}
+.k-leg i{width:18px;height:3px;border-radius:2px;background:var(--c)}.k-leg i.d{width:11px;height:11px;border-radius:50%}
+.k-seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:auto}
+.k-seg button{font:inherit;font-size:14px;min-height:36px;padding:0 14px;border:0;background:none;color:var(--ink);cursor:pointer}
+.k-seg button[aria-pressed=true]{background:var(--ink);color:var(--page);font-weight:700}
+button:focus-visible,input:focus-visible,a:focus-visible,.k-plot:focus-visible{outline:3px solid var(--ref);outline-offset:2px}
+.k-plot{position:relative}.k-plot svg{width:100%;overflow:visible}.k-plot text{fill:var(--sub);font-size:13px}.k-plot text.s{fill:var(--ink);font-weight:700}
+.k-tip{position:absolute;z-index:5;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px #0003;padding:8px 12px;font-size:13px;line-height:1.55;white-space:nowrap;top:0;left:0;visibility:hidden}
+.k-tip div{display:flex;gap:8px;align-items:center}.k-tip i{width:14px;height:3px;background:var(--c)}.k-tip b{font-variant-numeric:tabular-nums}
+.k details{font-size:13px;margin-top:6px}.k summary{cursor:pointer;color:var(--sub);width:max-content}.k .scroll{overflow:auto;max-height:280px}
+table{border-collapse:collapse}td,th{padding:4px 14px 4px 0;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}
+.k-cmp{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);--p:50%}.k-cmp img{width:100%}
+.k-cmp img+img{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--p))}
+.k-cmp>i{position:absolute;inset:0 auto 0 var(--p);width:3px;margin-left:-1.5px;background:var(--after)}
+.k-cmp>i::after{content:"";position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:var(--after);box-shadow:0 0 0 3px var(--surface)}
+.k-cmp b{position:absolute;top:10px;padding:0 10px;border-radius:6px;font-size:14px;background:var(--surface)}.k-cmp b:nth-of-type(1){left:10px}.k-cmp b:nth-of-type(2){right:10px}
+.k-cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.est{display:inline-block;border:1px solid currentColor;border-radius:4px;font-size:13px;padding:0 6px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

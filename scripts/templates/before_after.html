@@ -1,0 +1,23 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ajg-analysis の前と後(2026-12-25)</title><!--KIT-->
+<style>.sec{padding-block:clamp(22px,3vw,40px)}.sec>*+*{margin-top:18px}.full{max-width:1240px;margin-inline:auto}.tbl{overflow-x:auto}.tbl table{width:100%;min-width:820px;font-size:15px}.tbl td,.tbl th{text-align:left;vertical-align:top;white-space:normal;padding:8px 18px 8px 0}
+.lv{display:grid;gap:6px;counter-reset:l -1;padding:0;margin:14px 0 0;list-style:none;max-width:860px}.lv li{counter-increment:l;display:flex;gap:12px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:9px;color:var(--sub)}.lv li::before{content:counter(l);font-weight:700;font-size:20px;width:22px}.lv b{margin-left:auto;padding:1px 12px;border-radius:7px;color:var(--page);white-space:nowrap}.lv .b{border-color:var(--before)}.lv .b b{background:var(--before)}.lv .a{border-color:var(--after);color:var(--ink);font-weight:700}.lv .a b{background:var(--after)}
+#w1 svg path:nth-of-type(2),#w2 svg path:nth-of-type(2){stroke-dasharray:8 8;stroke-width:3}.note{font-size:15px;color:var(--sub)}ul.p{padding-left:1.2em;max-width:52em;margin:0}ul.p li{margin:0 0 8px}</style></head><body>
+<header class="band top"><div><h1 id="hl"></h1><div class="figs" id="figs"></div></div></header>
+<main>
+<section class="band sec"><div class="full"><h2>母線 22 の事故: 0.135 秒で除去すると脱調し、0.1411 秒で除去すると安定に戻る</h2><p class="note">New England 39 母線・10 機。母線 22 の 3 相短絡を、線 21-22 を外して除去する。つまみと 4 つのボタンで除去時間を変えられる。網の配置は模式。</p></div><div class="full" id="swing"></div></section>
+<section class="band sec"><figure class="full" id="map"></figure></section>
+<section class="band sec"><figure class="full" id="cover"></figure></section>
+<section class="band sec"><div class="cols"><figure id="w1"></figure><figure id="w2"></figure></div></section>
+<section class="band sec"><div class="full"><h2>前と後の数字</h2><div class="tbl" id="items"></div></div></section>
+<section class="band sec"><div class="full"><h2>質の段階</h2><ol class="lv" id="lv"></ol></div></section>
+<section class="band sec"><div class="full"><h2>先行研究と、調べた範囲</h2><p id="pa1"></p><p id="pa2"></p><h2>批評で出た指摘と直し</h2><p id="rv"></p><h2>うまくいかなかったこと</h2><ul class="p" id="fl"></ul><h2>残り</h2><ul class="p" id="rm"></ul></div></section>
+</main>
+<script>{const D=__DATA__,B=D.ba,$=i=>document.getElementById(i),E=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n};
+$('hl').textContent=B.headline||'作業中';
+(B.big||[]).forEach(q=>{const d=E('div',null,'fig'),b=E('b'),s=E('s',q.before+' → ');b.append(s,q.after);d.append(b,E('span',q.label));$('figs').append(d)});
+SW.swing('#swing',D.net);SW.windowsMap('#map',D.map);SW.coverMap('#cover',D.cover);
+D.andes.forEach((w,i)=>{K.lines(i?'#w2':'#w1',{title:w.title,cap:w.cap,x:w.t,xl:'秒',yl:'度',unit:'度',xt:v=>String(+v.toFixed(2)),h:280,series:[{role:'after',name:'ajg-analysis',y:w.own},{role:'ref',name:'ANDES',y:w.andes}]})});
+const T=E('table'),h=E('tr');['項目','前','後','そろえた条件','確かめた道'].forEach(x=>h.append(E('th',x)));T.append(h);B.items.forEach(i=>{const r=E('tr');[i.title,i.before.text??'—',i.after.text??'—',i.condition,(i.verified||[]).join('、')||'—'].forEach((x,k)=>{const c=E('td',x);if(k===2)c.style.fontWeight=700;r.append(c)});T.append(r)});$('items').append(T);
+B.level.scale.forEach((x,i)=>{const l=E('li',x);if(i===B.level.before){l.className='b';l.append(E('b','前'))}if(i===B.level.after){l.className='a';l.append(E('b','後'))}$('lv').append(l)});
+[['pa1',B.prior_art.searched],['pa2',B.prior_art.finding],['rv',B.review]].forEach(([i,x])=>$(i).textContent=x||'(まだ)');[['fl',B.failures],['rm',B.remaining]].forEach(([i,x])=>x.forEach(q=>$(i).append(E('li',q))));
+}</script></body></html>

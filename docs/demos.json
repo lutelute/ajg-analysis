@@ -3,7 +3,7 @@
   "series": [
     {
       "id": "transient",
-      "title": "過渡安定度(1 機無限大母線・等面積法)",
+      "title": "過渡安定度(1 機無限大母線・10 機 39 母線)",
       "pages": [
         {
           "id": "swing",
@@ -13,11 +13,31 @@
           "desc": "1 機無限大母線(古典機)の動揺方程式をページの JS でその場で解く。回線 2 の 3 相短絡を除去する時間をつまみで動かすと、相差角の振れと等面積法の面積(加速の A1・減速の A2)が変わり、臨界除去時間(基の条件で 86.8 ms)を境に安定と脱調が分かれる。慣性・出力・事故点も動かせる。臨界除去時間は模擬の二分探索と等面積法の 2 つの道で出し、Python(ajg_analysis/smib.py)の値と並べる",
           "path": "docs/demos/swing.html",
           "variants": [
-            {"id": "play", "label": "はじめから", "query": ""},
-            {"id": "cct", "label": "臨界除去時間", "query": "?scene=cct"},
-            {"id": "inertia", "label": "慣性が半分", "query": "?scene=inertia"},
-            {"id": "far", "label": "事故点が中ほど", "query": "?scene=far"},
-            {"id": "free", "label": "自分で動かす", "query": "?scene=free"}
+            {
+              "id": "play",
+              "label": "はじめから",
+              "query": ""
+            },
+            {
+              "id": "cct",
+              "label": "臨界除去時間",
+              "query": "?scene=cct"
+            },
+            {
+              "id": "inertia",
+              "label": "慣性が半分",
+              "query": "?scene=inertia"
+            },
+            {
+              "id": "far",
+              "label": "事故点が中ほど",
+              "query": "?scene=far"
+            },
+            {
+              "id": "free",
+              "label": "自分で動かす",
+              "query": "?scene=free"
+            }
           ],
           "keys": "Space で再生・止める、← → で場面、↑ ↓ で除去の時間(Shift で 10 ms)。つまみと下の帯でも除去の時間を選ぶ",
           "estimated": true,
@@ -30,6 +50,42 @@
           "script": "scripts/build_demo.py",
           "rebuild": "python3 scripts/build_demo.py swing",
           "needs": "ajg-analysis だけ(標準ライブラリ。定数は ajg_analysis/smib.py の 1 か所)"
+        },
+        {
+          "id": "windows",
+          "label": "除去時間の窓",
+          "title": "除去を遅らせると脱調し、さらに遅らせると安定に戻る",
+          "headline": "0.135 秒で脱調、0.1411 秒で安定。",
+          "desc": "New England 39 母線・10 機の古典機の動揺を、ページの JS でその場で解く。母線 22 の 3 相短絡を線 21-22 の開放で除去する時間をつまみで動かすと、発電機の角・母線の電圧・脱調する組が変わる。帯は、丸めの誤差まで含めて証明した除去時間。下の図は、境が 1 つでない 10 件の事故と、二分探索の答えの外れ",
+          "path": "docs/demos/windows.html",
+          "variants": [
+            {
+              "id": "play",
+              "label": "0.135 秒(脱調)",
+              "query": ""
+            },
+            {
+              "id": "back",
+              "label": "0.1411 秒(また安定)",
+              "query": "?tc=0.1411"
+            },
+            {
+              "id": "early",
+              "label": "0.128 秒(安定)",
+              "query": "?tc=0.128"
+            }
+          ],
+          "keys": "つまみと 4 つのボタンで除去時間、下のつまみで時刻を選ぶ",
+          "estimated": false,
+          "badge": "例題の系",
+          "caveat": "古典機・定インピーダンス負荷・減衰 D/M = 0.1 /s の例題の系で、AJG の網の結果ではない。励磁系・調速機・保護リレーは入っていない。網の配置は模式",
+          "tiles": false,
+          "script_hosts": [],
+          "tile_hosts": [],
+          "font_hosts": [],
+          "script": "scripts/build_windows.py",
+          "rebuild": "python3 scripts/build_windows.py",
+          "needs": "ajg-analysis と numpy(証明の表 registry/cct_certified.json を読むだけで、証明はやり直さない)"
         }
       ]
     },
@@ -45,9 +101,21 @@
           "desc": "シリーズ全体の解析の道具を種類 × 状態(あり・試作・これから)の表に並べ、入口のファイルの有無と非公開のリポジトリかを印で見せる。右は道具を確かめる例題と状態(未取得・取得済み・再現済み)。場面で親の動解析・非公開・これから・例題・過渡安定度を順に目立たせる。カードを押すと模型・入口・メモ",
           "path": "docs/demos/ledger.html",
           "variants": [
-            {"id": "play", "label": "はじめから", "query": ""},
-            {"id": "todo", "label": "これから", "query": "?scene=todo"},
-            {"id": "bench", "label": "例題", "query": "?scene=bench"}
+            {
+              "id": "play",
+              "label": "はじめから",
+              "query": ""
+            },
+            {
+              "id": "todo",
+              "label": "これから",
+              "query": "?scene=todo"
+            },
+            {
+              "id": "bench",
+              "label": "例題",
+              "query": "?scene=bench"
+            }
           ],
           "keys": "Space で再生・止める、← → で場面。カードと例題を押すと中身、Esc で閉じる",
           "estimated": false,

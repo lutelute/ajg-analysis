@@ -10,7 +10,7 @@ AJG シリーズの**解析の道具**を作るリポジトリ(公開、MIT)。�
 | 解析の道具の台帳(シリーズ全体。どこに何があり、どこまで確かめたか) | [registry/tools.toml](registry/tools.toml) |
 | 道具を確かめる例題の台帳 | [registry/benchmarks.toml](registry/benchmarks.toml) |
 | 作業の決まり | [CLAUDE.md](CLAUDE.md) |
-| 見せるページ(AJG Desk の「デモ」。過渡安定度の動く図・道具の台帳) | [docs/demos.json](docs/demos.json)・`docs/demos/*.html`(`python3 scripts/build_demo.py` で作り直す) |
+| 見せるページ(AJG Desk の「デモ」。過渡安定度の動く図・除去時間の窓・道具の台帳) | [docs/demos.json](docs/demos.json)・`docs/demos/*.html`(`python3 scripts/build_demo.py`・`scripts/build_windows.py` で作り直す) |
 
 ## 使い方
 
@@ -21,9 +21,26 @@ ajg-analysis benchmarks   # 例題の台帳
 ajg-analysis canon        # 親の正典の版と大きさ(origin/main を読むだけ)
 ajg-analysis smoke        # ANDES が手元で動くか(kundur 4 機・ieee14 5 機、合わせて 1 秒ほど)
 ajg-analysis check        # 台帳の食い違い
+ajg-analysis cct          # 証明済みの、除去時間の安定・脱調の境(WSCC 9 母線・New England 39 母線)
+ajg-analysis claims       # 主な数字と、確かめた道
 ```
 
 `--json` を付けると JSON で出す。
+
+## 除去時間の安定・脱調の証明
+
+古典機の多機の系で、事故の除去時間ごとの安定・脱調を、丸めと打ち切りの誤差まで含めて証明する([docs/CERT.md](docs/CERT.md))。
+
+```bash
+python3 -m pip install -e '.[cert]'
+ajg-analysis cct --prove ne39:22:21-22 --damp 0.1 0.135 0.1411   # 0.135 s は脱調、もっと遅い 0.1411 s は安定(20 秒ほど)
+```
+
+- 除去時間を延ばすと「安定 → 脱調 → 安定 → 脱調」と入れ替わる事故がある(New England 39 母線・減衰 D/M = 0.1 /s の線路事故 66 件のうち 10 件)。境が 1 つだと決めてかかる二分探索は、このうち 7 件で、最初に脱調する除去時間より長い答えを返す(最大 8.7 ms)
+- WSCC 9 母線(D/M = 0.5 /s)の線路事故 12 件は、除去時間 0〜0.6 s の全部を覆って、境が 1 つだけと証明した。公表の CCT 12 件とは 1.0 ms 以内で合う
+- 動く図: [docs/demos/windows.html](docs/demos/windows.html)。前と後: [docs/reports/kaizen-1225/before_after.html](docs/reports/kaizen-1225/before_after.html)
+
+模型は古典機・定インピーダンス負荷だけで、励磁系・調速機・保護リレーは入っていない。
 
 ## 公開の範囲
 
@@ -33,5 +50,5 @@ ajg-analysis check        # 台帳の食い違い
 
 - **親**: All-Japan-Grid。正典・網づくり・今ある動解析(`src/dynamics`)。ここからは読むだけ。場所は `AJG_ROOT`(旧名の `AGJ_ROOT` も読む)。既定は隣の `All-Japan-Grid`
 - **データ**: ajg-db(データの台帳、非公開。ここはデータを持たない)
-- **災害の場面**: agj-hazard(非公開。ajg-hazard に改名する予定)。被害の場面は hazard が持ち、ここは解く道具を貸す
+- **災害の場面**: ajg-hazard(非公開)。被害の場面は hazard が持ち、ここは解く道具を貸す
 - **起動停止・逆問題・配電**: ajg-uc・ajg-flow-inverse・ajg-dist・ajg-load(どれも非公開)。台帳に載せるだけ

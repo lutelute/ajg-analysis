@@ -16,9 +16,18 @@ title = "全規模の潮流計算(正典の 4 つの同期島)"
 repo = "All-Japan-Grid"
 path = "src/powerflow/full_from_built.py"
 kind = "潮流"
-model = "正典(built/all.json)から島ごとの pandapower の網。west はフル AC が不成立で DC"
+model = "正典(built/all.json)から島ごとの pandapower の網。収束の様子と検査は ajg-power-flow(pf.standard)で見る"
 status = "あり"
 note = "解析の道具はみなこの網づくり(build_island_net・attach_generators・allocate_loads)から入る"
+
+[tools."pf.standard"]
+title = "標準の潮流計算(送電と配電を同じ形で解く。検査・検算・切り分け・DC の感度)"
+repo = "ajg-power-flow"
+path = "ajg_power_flow/pf.py"
+kind = "潮流"
+model = "非公開のリポジトリ(中身はそちらの README)"
+status = "あり"
+private = true
 
 [tools."ajg.transient_classical"]
 title = "過渡安定度(古典機・Kron 縮約)"
@@ -27,7 +36,7 @@ path = "src/dynamics/analysis/transient.py"
 kind = "過渡安定度"
 model = "古典機。H・Xd' は燃料ごとの典型値"
 status = "試作"
-note = "事故と除去・CCT の二分探索・N-1/N-2 のふるい分け。安定の判定は相差角 π"
+note = "事故と除去・CCT の二分探索・N-1/N-2 のふるい分け。安定の判定は相差角 π。二分探索の CCT は、境が 1 つでない事故では最初に脱調する除去時間より長く出ることがある(analysis.cct_certified で見る)"
 
 [tools."ajg.dae"]
 title = "DAE の台形法と機器の模型(同期機 4 次・ST1A・PSS2A・ガバナ・GFL/GFM・ZIP 負荷)"
@@ -154,11 +163,29 @@ status = "試作"
 [tools."hazard.dynamic"]
 private = true
 title = "地震の損傷から停電と復旧まで"
-repo = "agj-hazard"
+repo = "ajg-hazard"
 path = "hazard/nankai/scripts/run_dynamic.py"
 kind = "災害"
 model = "非公開のリポジトリ(中身はそちらの README)"
 status = "あり"
+
+[tools."lfc.state"]
+title = "運転の状態からの LFC の余裕・発電所の受け持ち・周波数の応答"
+repo = "ajg-lfc"
+path = "ajg_lfc/api.py"
+kind = "周波数"
+model = "非公開のリポジトリ(中身はそちらの README)"
+status = "試作"
+private = true
+
+[tools."lfc.similar_days"]
+title = "似た日の検索(LFC の結果の引き当て)"
+repo = "ajg-lfc"
+path = "ajg_lfc/rag.py"
+kind = "周波数"
+model = "非公開のリポジトリ(中身はそちらの README)"
+status = "試作"
+private = true
 
 # ── ajg-analysis(ここで作ったもの) ──────────────────────────────────────
 [tools."analysis.smib"]
@@ -179,6 +206,15 @@ kind = "過渡安定度"
 model = "公表の定数のまま"
 status = "これから"
 note = "段 1。道具(ANDES・AJG の DAE・Y法)が同じ答えを出すかの物差し"
+
+[tools."analysis.cct_certified"]
+title = "除去時間の安定・脱調の証明(古典機。丸めの誤差まで含む)"
+repo = "ajg-analysis"
+path = "ajg_analysis/cert/prove.py"
+kind = "過渡安定度"
+model = "多機の古典機・定アドミタンス負荷・伝達コンダクタンスあり。例題は WSCC 9 母線と New England 39 母線"
+status = "あり"
+note = "点の証明(ajg-analysis cct --prove)と、除去時間の区間を丸ごと覆う証明(cert/cells.py)。意味と前提は docs/CERT.md。AJG の島にはまだ当てていない"
 
 [tools."analysis.ts_detailed"]
 title = "詳細機の過渡安定度(AJG の島)"
