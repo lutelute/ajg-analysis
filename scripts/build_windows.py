@@ -91,21 +91,41 @@ def map_data(cert: dict) -> dict:
             "cap": "New England 39 母線、D/M = 0.1 /s。縦の黒い線が、最初に脱調する除去時間(両側 20 µs の点を証明)。丸が線より右にあれば、その CCT より短い除去時間の中に脱調するものがある"}
 
 
-def cover_data(cert: dict) -> dict:
-    pub = tomllib.loads((ROOT / "registry" / "cct_published.toml").read_text())["table"]["wang2018.wscc9"]["rows"]
-    pub = {f"wscc9:{b}:{t[0]}-{t[1]}": v for b, t, v in pub}
+def _cover_rows(cert: dict, net: str, pub: dict) -> list[dict]:
     rows = []
     for c in cert["covers"]:
-        ok = [r for r in c["runs"] if r["verdict"] != "未決"]
-        st, sl = [r for r in ok if r["verdict"] == "安定"], [r for r in ok if r["verdict"] == "脱調"]
-        assert max(r["to"] for r in st) <= min(r["from"] for r in sl), c["id"]
-        # 端から続く部分だけを数える(途中の未決より先は、覆えた区間に入れない)
-        rows.append({"name": "母線" + c["id"].split(":", 1)[1].replace(":", "・線"), "stable": c["runs"][0]["to"], "slip": c["runs"][-1]["from"],
-                     "pub": pub[c["id"]], "cells": sum(r["cells"] for r in c["runs"])})
-    rows.sort(key=lambda r: r["stable"])
+        if not c["id"].startswith(net + ":"):
+            continue
+        runs = [[{"安定": 1, "脱調": 2}[r["verdict"]], r["from"], r["to"]] for r in c["runs"] if r["verdict"] != "未決"]
+        flat = [runs[0][0]] + [y[0] for x, y in zip(runs, runs[1:]) if x[0] != y[0]]              # 判定の入れ替わり
+        gap = [r for r in c["runs"] if r["verdict"] == "未決"]
+        # 端から続く部分: 最初の未決の手前までと、最後の未決の先から
+        rows.append({"name": "母線" + c["id"].split(":", 1)[1].replace(":", "・線"), "runs": runs, "flips": len(flat) - 1, "range": c["range"],
+                     "stable": gap[0]["from"] if gap else c["range"][1], "slip": gap[-1]["to"] if gap else c["range"][1],
+                     "open_us": 1e6 * sum(r["to"] - r["from"] for r in gap), "pub": pub.get(c["id"]), "cells": sum(r["cells"] for r in c["runs"])})
+    return sorted(rows, key=lambda r: (r["stable"], r["name"]))
+
+
+def cover_data(cert: dict) -> dict:
+    pub = tomllib.loads((ROOT / "registry" / "cct_published.toml").read_text())["table"]["wang2018.wscc9"]["rows"]
+    rows = _cover_rows(cert, "wscc9", {f"wscc9:{b}:{t[0]}-{t[1]}": v for b, t, v in pub})
+    assert all(r["flips"] == 1 for r in rows)
     gap = max(r["slip"] - r["stable"] for r in rows) * 1e3
-    return {"rows": rows, "title": f"WSCC 9 母線の線路事故 {len(rows)} 件は、除去時間 0〜0.6 秒の中で、安定から脱調へ 1 回だけ変わる(境のまわりの未決の区間は幅 {gap:.2f} ms まで)",
+    return {"rows": rows, "max": 0.6, "title": f"WSCC 9 母線の線路事故 {len(rows)} 件は、除去時間 0〜0.6 秒の中で、安定から脱調へ 1 回だけ変わる(境のまわりの未決の区間は幅 {gap:.2f} ms まで)",
             "cap": "D/M = 0.5 /s。除去時間を細かい区間に分け、区間の中の全部の除去時間について判定を示した。青い線は公表の CCT(arXiv:1811.00592 Table II)で、12 件とも 1.0 ms 以内"}
+
+
+def cover39_data(cert: dict) -> dict | None:
+    rows = _cover_rows(cert, "ne39", {})
+    if not rows:
+        return None
+    one, many = [r for r in rows if r["flips"] == 1], [r for r in rows if r["flips"] > 1]
+    none = len(rows) - len(one) - len(many)
+    gap = max(r["slip"] - r["stable"] for r in one) * 1e3
+    t = f"New England 39 母線の線路事故 {len(rows)} 件の除去時間 0〜0.5 秒を覆うと、{len(one)} 件は安定から脱調へ 1 回だけ変わる"
+    t += f"、{len(many)} 件は 2 回以上入れ替わる" if many else ""
+    t += f"、{none} 件は 0.5 秒まで安定" if none else ""
+    return {"rows": rows, "max": 0.5, "thin": True, "title": t, "cap": f"D/M = 0.5 /s、10 機。斜線は脱調。1 回だけ変わる事故の、境のまわりの未決の区間は幅 {gap:.2f} ms まで"}
 
 
 def _page(name: str, data: dict) -> str:
@@ -121,7 +141,7 @@ def main() -> int:
     d = {"net": net_data(cert), "map": map_data(cert)}
     (ROOT / "docs" / "demos" / "windows.html").write_text(_page("windows.html", d))
     if (T / "before_after.html").exists():
-        d["cover"] = cover_data(cert)
+        d["cover"], d["cover39"] = cover_data(cert), cover39_data(cert)
         d["andes"] = json.loads((T / "andes_waves.json").read_text())
         d["ba"] = json.loads((REPORT / "before_after.json").read_text())
         (REPORT / "before_after.html").write_text(_page("before_after.html", d))

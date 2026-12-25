@@ -29,7 +29,7 @@ ajg-analysis claims       # 主な数字と、確かめた道
 
 ## 除去時間の安定・脱調の証明
 
-古典機の多機の系で、事故の除去時間ごとの安定・脱調を、丸めと打ち切りの誤差まで含めて証明する([docs/CERT.md](docs/CERT.md))。
+古典機の多機の系で、事故の除去時間ごとの安定・脱調を、丸めと打ち切りの誤差まで含めて証明する([docs/CERT.md](docs/CERT.md)、先行研究は [docs/PRIOR_ART.md](docs/PRIOR_ART.md))。
 
 ```bash
 python3 -m pip install -e '.[cert]'

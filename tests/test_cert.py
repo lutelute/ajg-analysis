@@ -161,10 +161,21 @@ def test_certified_results_file():
         pytest.skip("結果の表がまだ無い")
     d = json.loads(f.read_text())
     for r in d["points"]:
-        assert r["data_sha256"] == prove.data_hash(r["net"])             # 定数が変わったら証明はやり直し
+        assert r["data_sha256"] == prove.data_hash(r["net"]), r["id"]    # 定数が変わったら証明はやり直し
         for t in r["transitions"]:
-            assert {t["before"]["verdict"], t["after"]["verdict"]} == {"安定", "脱調"}
+            assert {t["before"]["verdict"], t["after"]["verdict"]} == {"安定", "脱調"}, r["id"]
             assert t["before"]["tc"] < t["after"]["tc"]
+    for r in d["covers"] + d["windows"]:                                 # 端から端まで抜けが無く、安定と脱調が端を共有しない
+        assert r["data"] == prove.data_hash(r["id"].split(":")[0]), r["id"]
+        assert r["runs"][0]["from"] == r["range"][0] and r["runs"][-1]["to"] == r["range"][1]
+        for x, y in zip(r["runs"], r["runs"][1:]):
+            assert x["to"] == y["from"] and {x["verdict"], y["verdict"]} != {"安定", "脱調"}, r["id"]
+    for r in d["points"]:                                                # 点の証明と、同じ事故の区間の証明が食い違わない
+        for c in d["covers"] + d["windows"]:
+            if (c["id"], c["damp"]) == (r["id"], r["damp"]):
+                for p in (t[s] for t in r["transitions"] for s in ("before", "after")):
+                    for x in c["runs"]:
+                        assert not x["from"] <= p["tc"] <= x["to"] or x["verdict"] in ("未決", p["verdict"]), (r["id"], p["tc"])
 
 
 def test_compiled_cache_follows_all_kernel_files():

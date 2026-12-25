@@ -51,7 +51,12 @@ def points(net, damp, out, k, m):
     for fb, tr in _faults(net, k, m):
         f = out / "points" / f"{_key(f'{net}:{fb}:{tr[0]}-{tr[1]}', damp)}.json"
         if not f.exists():
-            _write(f, {**P.certify(net, fb, tr, damp, log=_say), "code": P.code_hash()})
+            r = P.certify(net, fb, tr, damp, log=_say)
+            if any({t["before"]["verdict"], t["after"]["verdict"]} != {"安定", "脱調"} for t in r["transitions"]):
+                # 模擬(40 秒まで)の切り替わりが証明と食い違った。戻るまでに 100 秒を超える事故があるので、長く細かく探し直す
+                first = [[t["float_tc"], t["before"]["verdict"], t["after"]["verdict"]] for t in r["transitions"]]
+                r = {**P.certify(net, fb, tr, damp, log=_say, t_end=100.0, step=0.0005), "short_scan": first}
+            _write(f, {**r, "code": P.code_hash()})
 
 
 COVER = {"wscc9": (0.6, dict(w0=4e-4, wmin=2e-6, K=6)), "ne39": (0.5, dict(w0=2e-4, wmin=2e-6, K=5))}      # 覆う上端(秒)と刻み
