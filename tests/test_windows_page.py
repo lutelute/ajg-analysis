@@ -48,3 +48,15 @@ def test_prefault_voltage_is_recovered():
     U = np.array(B._bus_voltage(net, V, E))
     v = (U[:, ::2] + 1j * U[:, 1::2]) @ np.exp(1j * np.angle(E))
     assert np.abs(v - V).max() < 1e-4
+
+
+def test_partial_covers_are_not_counted():
+    """途中までしか覆えていない事故は、件数にも図にも入れない。"""
+    pytest.importorskip("numpy")
+    from scripts import build_windows as B
+    run = lambda v, a, b: {"verdict": v, "from": a, "to": b, "cells": 1}
+    full = {"id": "ne39:1:1-2", "range": [0.0, 0.5], "runs": [run("安定", 0.0, 0.2), run("未決", 0.2, 0.2001), run("脱調", 0.2001, 0.5)]}
+    part = {"id": "ne39:2:1-2", "range": [0.1, 0.5], "runs": [run("脱調", 0.1, 0.5)]}
+    d = B.cover39_data({"covers": [full, part]})
+    assert [r["name"] for r in d["rows"]] == ["母線1・線1-2"]
+    assert "線路事故 1 件" in d["title"] and "0.5 秒まで安定" not in d["title"]

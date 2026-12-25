@@ -49,7 +49,7 @@ source = "https://arxiv.org/abs/1811.00592"
 has = "線路事故 12 件の CCT(古典機、減衰あり。Table II)。Sauer・Pai の原稿の縮約行列"
 use = "段 1。ajg_analysis/data/wscc9.toml"
 status = "再現済み"
-note = "12 件とも 1.0 ms 以内(表は 1 ms の桁)。減衰は D/M = 0.5 /s と読んだときに合う(原文の書き方があいまい)。減衰なしの別の表とは、模擬の長さのそろえ方で最大 55 ms ずれる。ANDES の同梱は 3 本の線の x が違うので混ぜない"
+note = "12 件とも 1.1 ms 以内(12 件ともこちらが長い。表は 1 ms の桁)。減衰は D/M = 0.5 /s と読んだときに合う(原文の書き方があいまい)。減衰なしの別の表とは、模擬の長さのそろえ方で最大 55 ms ずれる。ANDES の同梱は 3 本の線の x が違うので混ぜない"
 
 [benchmarks."kundur.ex13_1"]
 title = "Kundur 例 13.1(1 機無限大母線)"
@@ -65,7 +65,7 @@ source = "https://github.com/MATPOWER/matpower/blob/master/data/case39.m"
 has = "文献の CCT は、機械の定数の版・周波数・減衰がそろっていない(同じ事故で 2 倍以上違う)"
 use = "除去時間の窓(境が 1 つでない事故)の証明と、ANDES との突き合わせ"
 status = "取得済み"
-note = "文献の 25 件の CCT とは条件が書かれていないため再現できていない。ANDES(GENCLS)とは 10 件 42 点のうち 41 点で判定が一致し、残り 1 点は ANDES が途中で止まった"
+note = "文献の 25 件の CCT とは条件が書かれていないため再現できていない。ANDES(GENCLS)とは、前の版の表の 10 件 42 点のうち 41 点で判定が一致し、残り 1 点は ANDES が途中で止まった(いまの版の 18 件は計算中)"
 
 [benchmarks."andes.ieee39"]
 title = "IEEE 39 母線(ANDES の同梱)"

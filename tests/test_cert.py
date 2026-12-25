@@ -155,16 +155,95 @@ def test_independent_checker_agrees():
     assert not recheck.check("wscc9", 7, (5, 7), "0.5", a["tc_ticks"], "安定", bits=260, order=50, tmax=0.4)["ok"]
 
 
-def test_certified_results_file():
+def _alternations(r):
+    """証明した点だけで数えた、判定の入れ替わりの回数。"""
+    p = sorted((t[s]["tc_ticks"], t[s]["verdict"]) for t in r["transitions"] for s in ("before", "after"))
+    return sum(a[1] != b[1] for a, b in zip(p, p[1:]))
+
+
+def check_table(d):
+    """表の中のつじつまと、文書に書いた件数を確かめる。1 つでも合わなければ AssertionError。"""
+    from ajg_analysis import cert
+    assert d["code"] == cert.code_hash()                                 # 表は、いまの証明のコードで作ったもの
+    assert {(r["code"]) for k in ("points", "covers", "windows") for r in d[k]} <= {d["code"]}
+    keys = [(r["id"], r["damp"]) for r in d["points"]]
+    assert len(set(keys)) == len(keys)
+    assert (sum(k[0].startswith("wscc9:") for k in keys), sum(k[0].startswith("ne39:") for k in keys)) == (12, 66)
+    for r in d["points"]:
+        assert r["data_sha256"] == prove.data_hash(r["net"]), r["id"]    # 定数が変わったら証明はやり直し
+        ps = [t[s] for t in r["transitions"] for s in ("before", "after")]
+        for p in ps:
+            assert abs(p["tc"] - p["tc_ticks"] / 2**40) < 1e-12, (r["id"], p["tc"])
+            assert "recheck" not in p or p["recheck"]["ok"] is True, (r["id"], p["tc"])
+        for a, b in zip(ps, ps[1:]):
+            assert a["tc_ticks"] < b["tc_ticks"] or a["tc_ticks"] == b["tc_ticks"] and a["verdict"] == b["verdict"], r["id"]
+        real = [t for t in r["transitions"] if t["before"]["verdict"] != t["after"]["verdict"]]      # 両側が同じ判定の組は、模擬だけが見つけた帯
+        for x, y in zip(real, real[1:]):                                 # 境と境のあいだは同じ判定で、向きは交互
+            assert x["after"]["verdict"] == y["before"]["verdict"], r["id"]
+        assert len(real) == _alternations(r), r["id"]
+        for t in r["transitions"]:                                       # to は模擬の予想。証明と違うなら、食い違いの記録が要る
+            assert (t["before"]["verdict"] != t["after"]["verdict"] == t["to"]) or t.get("float_was_wrong"), (r["id"], t["float_tc"])
+    n = [k for k in map(_alternations, (r for r in d["points"] if r["net"] == "ne39")) if k > 1]
+    want = f"少なくとも {len(n)} 件"
+    for f in ("README.md", "docs/claims.json"):                          # 文書の件数と回数は、表から数えた値と同じ
+        assert want in (ROOT / f).read_text() and f"{min(n)}〜{max(n)} 回" in (ROOT / f).read_text(), (f, want, min(n), max(n))
+
+
+def _table():
     f = ROOT / "registry" / "cct_certified.json"
     if not f.exists():
         pytest.skip("結果の表がまだ無い")
-    d = json.loads(f.read_text())
+    return json.loads(f.read_text())
+
+
+def test_broken_tables_are_caught():
+    """壊した表を渡すと、必ず落ちる(判定・時刻・件数・検査器の結果・コードの版)。"""
+    import copy
+    d = _table()
+    k = next(i for i, r in enumerate(d["points"]) if _alternations(r) == 3)
+    one = next(i for i, r in enumerate(d["points"]) if r["net"] == "ne39" and _alternations(r) == 1)
+
+    def swap(x):
+        t = x["points"][k]["transitions"][1]
+        t["before"]["verdict"], t["after"]["verdict"] = t["after"]["verdict"], t["before"]["verdict"]
+
+    def extra(x):                                                        # 無い安定の窓を足す
+        T = x["points"][one]["transitions"]
+        for to in ("安定", "脱調"):
+            a, b = copy.deepcopy(T[-1]["after"]), copy.deepcopy(T[-1]["after"])
+            for q, p in enumerate((a, b), 1):
+                p["tc_ticks"] += q * 2**24
+                p["tc"] = p["tc_ticks"] / 2**40
+            b["verdict"] = to
+            T.append({"float_tc": a["tc"], "to": to, "before": a, "after": b})
+
+    def shift(x):
+        x["points"][k]["transitions"][0]["before"]["tc"] += 0.05
+
+    def bad_recheck(x):
+        x["points"][k]["transitions"][0]["after"]["recheck"] = {"ok": False}
+
+    breaks = [swap, extra, shift, bad_recheck, lambda x: x["points"].clear(), lambda x: x["points"].pop(), lambda x: x.update(code="0" * 16)]
+    check_table(d)
+    for f in breaks:
+        x = copy.deepcopy(d)
+        f(x)
+        with pytest.raises(AssertionError):
+            check_table(x)
+
+
+def test_certified_results_file():
+    d = _table()
+    check_table(d)
     for r in d["points"]:
-        assert r["data_sha256"] == prove.data_hash(r["net"]), r["id"]    # 定数が変わったら証明はやり直し
-        for t in r["transitions"]:
-            assert {t["before"]["verdict"], t["after"]["verdict"]} == {"安定", "脱調"}, r["id"]
+        T = r["transitions"]
+        assert not T or (T[0]["before"]["verdict"], T[0]["after"]["verdict"]) == ("安定", "脱調"), r["id"]      # 最初の境は必ず両側を証明
+        for k, t in enumerate(T):
             assert t["before"]["tc"] < t["after"]["tc"]
+            assert {t["before"]["verdict"], t["after"]["verdict"]} <= {"安定", "脱調"}, r["id"]                # 未決は残さない
+            if t["before"]["verdict"] == t["after"]["verdict"]:          # 模擬だけが見つけた帯。粗い走査の刻み(50 µs)より細いものに限る
+                near = [abs(T[j]["float_tc"] - t["float_tc"]) for j in (k - 1, k + 1) if 0 <= j < len(T)]
+                assert min(near) < 5e-5, (r["id"], t["float_tc"], near)
     for r in d["covers"] + d["windows"]:                                 # 端から端まで抜けが無く、安定と脱調が端を共有しない
         assert r["data"] == prove.data_hash(r["id"].split(":")[0]), r["id"]
         assert r["runs"][0]["from"] == r["range"][0] and r["runs"][-1]["to"] == r["range"][1]
@@ -236,3 +315,13 @@ def test_verify_finds_a_wrong_verdict(monkeypatch):
     assert certify_all.verify(4, 1, d) == 0
     run["verdict"] = "安定"
     assert certify_all.verify(4, 1, d) == 2
+
+
+def test_bisect_numbers_in_documents():
+    """文書の「二分探索が長く出る件数」は、記録(registry/bisect_bias.json)と同じで、記録はいまの表から作ったもの。"""
+    b, d = json.loads((ROOT / "registry" / "bisect_bias.json").read_text()), _table()
+    first = {r["id"]: min(t[s]["tc"] for t in r["transitions"] for s in ("before", "after") if t[s]["verdict"] == "脱調") for r in d["points"] if r["net"] == "ne39"}
+    assert {r["id"]: r["first_slip"] for r in b["rows"]} == first
+    want = f"5 秒なら {b['over_many']['5']} 件、30 秒でも {b['over_many']['30']} 件"
+    for f in ("README.md", "docs/claims.json"):
+        assert want in (ROOT / f).read_text() and f"最大 {b['worst_ms']['5']:.1f} ms" in (ROOT / f).read_text(), f

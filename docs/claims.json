@@ -4,12 +4,12 @@
  "claims": [
   {
    "id": "wscc9_published",
-   "text": "WSCC 9 母線の線路事故 12 件の CCT は、公表の表(arXiv:1811.00592 Table II)と 1.0 ms 以内で合う(古典機、D/M = 0.5 /s)",
+   "text": "WSCC 9 母線の線路事故 12 件の CCT は、公表の表(arXiv:1811.00592 Table II)と 1.1 ms 以内で合う(古典機、D/M = 0.5 /s。12 件ともこちらが長い)",
    "state": "確かめた",
    "paths": [
     "公表の表(別の人の計算)",
     "RK4 の模擬(classical.scan)",
-    "境の両側の点の証明(cert/prove)と、式の違う検査器(cert/recheck)"
+    "境の両側の点の証明(cert/prove)。脱調の側の 12 点は、式の違う検査器でも証明(cert/recheck)"
    ],
    "tests": [
     "tests/test_cert.py::test_wscc9_reproduces_published_cct"
@@ -17,7 +17,7 @@
    "sources": [
     "registry/cct_published.toml"
    ],
-   "note": "減衰の定義は原文があいまいで、D/M = 0.5 /s はこちらの読み方"
+   "note": "減衰の定義は原文があいまいで、D/M = 0.5 /s はこちらの読み方(0.1・1.0 では合わず、0.5 で 12 件が合うので選んだ)。差は証明した点で 0.05〜1.04 ms、表は 1 ms の桁"
   },
   {
    "id": "wscc9_cover",
@@ -25,7 +25,7 @@
    "state": "条件つき",
    "paths": [
     "除去時間の区間ごとの証明(cert/cells)",
-    "境の両側の点だけは、式の違う検査器でも証明(cert/recheck)"
+    "境の先(脱調の側)の 12 点は、式の違う検査器でも証明(cert/recheck)"
    ],
    "tests": [
     "tests/test_cert.py::test_cover_has_no_wrong_or_missing_part"
@@ -37,12 +37,12 @@
   },
   {
    "id": "ne39_windows",
-   "text": "New England 39 母線(D/M = 0.1 /s)の線路事故 66 件のうち 10 件は、除去時間を延ばすと 安定 → 脱調 → 安定 → 脱調 と入れ替わる",
+   "text": "New England 39 母線(D/M = 0.1 /s)の線路事故 66 件のうち少なくとも 18 件は、除去時間を延ばすと 安定 → 脱調 → 安定 → 脱調 と入れ替わる。入れ替わりは、証明した点だけで数えて 1 件あたり少なくとも 3〜19 回",
    "state": "確かめた",
    "paths": [
     "境の両側の点の証明(cert/prove)",
-    "ANDES(縮約なし・台形法)で 42 点のうち 41 点の判定が一致",
-    "脱調の側の点は、式の違う検査器でも証明(cert/recheck。安定の側は 100 s を超えて桁が足りず、していない)"
+    "RK4 の模擬(classical.scan)の切り替わりと合う(合わなかったのは 4 件の事故の、幅 数 µs の帯だけ)",
+    "別の計算機(ARM)で、表から 100 個(点と区間)を抜き取って証明し直し、一致 92・未決 8・逆の判定 0(scripts/certify_all.py verify)"
    ],
    "tests": [
     "tests/test_cert.py::test_certified_results_file"
@@ -50,20 +50,21 @@
    "sources": [
     "registry/cct_certified.json の points・andes"
    ],
-   "note": "10 件という数は 1 ms 刻みの模擬で探した数。1 ms より細い窓は見落としている可能性がある"
+   "note": "どの除去時間を調べるかは模擬で決めた(1 ms 刻みのあと、境のまわりを 50 µs、入れ替わりが 2 回以上あれば 10 µs 刻み)。もっと細い帯が残っているので、件数も回数も下限"
   },
   {
    "id": "bisect_bias",
-   "text": "二分探索の CCT は、境が 1 つでない 10 件のうち 7 件で、最初に脱調する除去時間より長く出る(最大 8.7 ms)",
+   "text": "境が 1 つでない 18 件で二分探索をすると、模擬の長さが 5 秒なら 12 件、30 秒でも 3 件で、証明した脱調の点より長い CCT が返る(最大 8.7 ms)",
    "state": "条件つき",
    "paths": [
-    "二分探索(範囲 0.01〜1.0 s・幅 1 ms・模擬 5 s・相差角 180°)の答えと、証明した境の差"
+    "二分探索(範囲 0.01〜1.0 s・幅 1 ms・相差角 180°)が安定と答えた下端と、証明した脱調の点の比べ。模擬の長さ 5・10・20・30 秒(scripts/bisect_bias.py)"
    ],
    "tests": [],
    "sources": [
+    "registry/bisect_bias.json",
     "ajg_analysis/classical.py の bisect_cct"
    ],
-   "note": "二分探索はこちらで書いたもの(classical.bisect_cct)。範囲・刻みの幅・相差角の判定は AJG の過渡安定度の道具(find_cct)の説明にある値に合わせた。find_cct そのものは既定の引数では値を返さない(parent_find_cct)ので、その答えとは比べていない。二分探索の範囲や模擬の長さで値は変わる"
+   "note": "二分探索はこちらで書いたもの(classical.bisect_cct)。範囲・刻みの幅・相差角の判定は AJG の過渡安定度の道具(find_cct)の説明にある値に合わせた。find_cct そのものは既定の引数では値を返さない(parent_find_cct)ので、その答えとは比べていない。長く出る原因は、境が 1 つでないことと、遅れて滑る事故を短い模擬が安定と見なすことの 2 つ。件数は探索の範囲・角度・模擬の長さで変わる"
   },
   {
    "id": "kundur_13_1",

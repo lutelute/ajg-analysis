@@ -55,7 +55,9 @@ def _sw(s) -> dict:
 
 
 def edges(r: dict) -> list[float]:
-    return [0.5 * (t["before"]["tc"] + t["after"]["tc"]) for t in r["transitions"]]
+    """証明した点だけで数えた境。判定の違う隣どうしの点の真ん中(模擬だけが見つけた細い帯は入れない)。"""
+    p = sorted((t[s]["tc"], t[s]["verdict"]) for t in r["transitions"] for s in ("before", "after") if t[s]["verdict"] != "未決")
+    return [0.5 * (a[0] + b[0]) for a, b in zip(p, p[1:]) if a[1] != b[1]]
 
 
 def net_data(cert: dict, fault_bus: int = 22, trip=(21, 22), damp: str = "0.1") -> dict:
@@ -77,24 +79,26 @@ def net_data(cert: dict, fault_bus: int = 22, trip=(21, 22), damp: str = "0.1") 
 
 
 def map_data(cert: dict) -> dict:
-    net = C.load_net("ne39")
-    rows = []
+    b = json.loads((ROOT / "registry" / "bisect_bias.json").read_text())
+    bias, rows, skipped = {r["id"]: r for r in b["rows"]}, [], 0
     for r in cert["points"]:
-        if r["net"] != "ne39" or len(r["transitions"]) < 2:
+        if r["net"] != "ne39" or len(edges(r)) < 2:
             continue
-        c = C.make_case(net, r["fault_bus"], tuple(r["trip"]), float(r["damp"]))
-        rows.append({"name": f"母線{r['fault_bus']}・線{r['trip'][0]}-{r['trip'][1]}", "edges": edges(r), "bisect": C.bisect_cct(c)["cct"]})
+        rows.append({"name": f"母線{r['fault_bus']}・線{r['trip'][0]}-{r['trip'][1]}", "edges": edges(r), "bisect": bias[r["id"]]["cct"]["5"],
+                     "proven": [[x["from"], x["to"]] for w in cert["windows"] if (w["id"], w["damp"]) == (r["id"], r["damp"]) for x in w["runs"] if x["verdict"] == "脱調"]})
+        skipped += len(r["transitions"]) - len(edges(r))
     rows.sort(key=lambda x: x["edges"][0] - x["bisect"])
-    n = sum(x["bisect"] > x["edges"][0] for x in rows)
-    top = max(x["bisect"] - x["edges"][0] for x in rows) * 1e3
-    return {"rows": rows, "title": f"境が 1 つでない {len(rows)} 件の事故のうち {n} 件で、二分探索の CCT は最初の境より長い(最大 {top:.1f} ms)",
-            "cap": "New England 39 母線、D/M = 0.1 /s。縦の黒い線が、最初に脱調する除去時間(両側 20 µs の点を証明)。丸が線より右にあれば、その CCT より短い除去時間の中に脱調するものがある"}
+    assert b["many"] == len(rows), "bisect_bias.json が表と合わない。scripts/bisect_bias.py を走らせ直す"
+    over = b["over_many"]
+    return {"rows": rows, "title": f"境が 1 つでない {len(rows)} 件の事故のうち {over['5']} 件で、模擬 5 秒の二分探索は、証明した脱調の点より長い CCT を返す(最大 {b['worst_ms']['5']:.1f} ms)",
+            "cap": f"New England 39 母線、D/M = 0.1 /s。縦の太い線が、見つけた中で最初の境(両側の点を証明)。薄い色は模擬の判定。境は 10 µs 刻みで探して証明できた分だけで、証明と合わなかった切り替わり {skipped} 個は描いていない。丸が線より右にあれば、その CCT より短い除去時間の中に脱調するものがある。模擬を 30 秒に延ばすと、長い答えは {over['30']} 件に減る"}
 
 
-def _cover_rows(cert: dict, net: str, pub: dict) -> list[dict]:
+def _cover_rows(cert: dict, net: str, pub: dict, end: float) -> list[dict]:
+    """0 秒から end 秒まで覆えた事故だけ(途中までしか覆えていない事故は、図にも件数にも入れない)。"""
     rows = []
     for c in cert["covers"]:
-        if not c["id"].startswith(net + ":"):
+        if not c["id"].startswith(net + ":") or c["range"][0] > 0 or c["range"][1] < end - 1e-9:
             continue
         runs = [[{"安定": 1, "脱調": 2}[r["verdict"]], r["from"], r["to"]] for r in c["runs"] if r["verdict"] != "未決"]
         flat = [runs[0][0]] + [y[0] for x, y in zip(runs, runs[1:]) if x[0] != y[0]]              # 判定の入れ替わり
@@ -108,20 +112,21 @@ def _cover_rows(cert: dict, net: str, pub: dict) -> list[dict]:
 
 def cover_data(cert: dict) -> dict:
     pub = tomllib.loads((ROOT / "registry" / "cct_published.toml").read_text())["table"]["wang2018.wscc9"]["rows"]
-    rows = _cover_rows(cert, "wscc9", {f"wscc9:{b}:{t[0]}-{t[1]}": v for b, t, v in pub})
+    rows = _cover_rows(cert, "wscc9", {f"wscc9:{b}:{t[0]}-{t[1]}": v for b, t, v in pub}, 0.6)
     assert all(r["flips"] == 1 for r in rows)
     gap = max(r["slip"] - r["stable"] for r in rows) * 1e3
     return {"rows": rows, "max": 0.6, "title": f"WSCC 9 母線の線路事故 {len(rows)} 件は、除去時間 0〜0.6 秒の中で、安定から脱調へ 1 回だけ変わる(境のまわりの未決の区間は幅 {gap:.2f} ms まで)",
-            "cap": "D/M = 0.5 /s。除去時間を細かい区間に分け、区間の中の全部の除去時間について判定を示した。青い線は公表の CCT(arXiv:1811.00592 Table II)で、12 件とも 1.0 ms 以内"}
+            "cap": "D/M = 0.5 /s。除去時間を細かい区間に分け、区間の中の全部の除去時間について判定を示した。青い線は公表の CCT(arXiv:1811.00592 Table II)で、差は 12 件とも 1.1 ms 以内(どれもこちらが長い)"}
 
 
 def cover39_data(cert: dict) -> dict | None:
-    rows = _cover_rows(cert, "ne39", {})
+    rows = _cover_rows(cert, "ne39", {}, 0.5)
     if not rows:
         return None
     one, many = [r for r in rows if r["flips"] == 1], [r for r in rows if r["flips"] > 1]
     none = len(rows) - len(one) - len(many)
-    gap = max(r["slip"] - r["stable"] for r in one) * 1e3
+    assert all(r["runs"][0][0] == 1 for r in rows)                       # 0 秒の除去は安定。脱調だけの行は無い
+    gap = max((r["slip"] - r["stable"] for r in one), default=0.0) * 1e3
     t = f"New England 39 母線の線路事故 {len(rows)} 件の除去時間 0〜0.5 秒を覆うと、{len(one)} 件は安定から脱調へ 1 回だけ変わる"
     t += f"、{len(many)} 件は 2 回以上入れ替わる" if many else ""
     t += f"、{none} 件は 0.5 秒まで安定" if none else ""
