@@ -63,7 +63,7 @@
    "sources": [
     "ajg_analysis/classical.py の bisect_cct"
    ],
-   "note": "シリーズの過渡安定度の道具(find_cct)と同じ決め方をこちらで書いたもの。親の道具そのものを走らせてはいない。二分探索の範囲や模擬の長さで値は変わる"
+   "note": "二分探索はこちらで書いたもの(classical.bisect_cct)。範囲・刻みの幅・相差角の判定は AJG の過渡安定度の道具(find_cct)の説明にある値に合わせた。find_cct そのものは既定の引数では値を返さない(parent_find_cct)ので、その答えとは比べていない。二分探索の範囲や模擬の長さで値は変わる"
   },
   {
    "id": "kundur_13_1",
@@ -81,6 +81,21 @@
     "registry/cct_published.toml"
    ],
    "note": "本の値は、講義資料に載る本のページの画像で読んだ"
+  },
+  {
+   "id": "parent_find_cct",
+   "text": "AJG の過渡安定度の道具(All-Japan-Grid 2c03901d の src/dynamics/analysis/transient.py)の find_cct は、既定の引数では必ず NaN を返す。dt を 0.1 s より大きくすると値は返るが、事故の長さより事故の開始の 0.1 s だけ大きい。系を作り直して使う run_scenario の判定は、等面積法の CCT 0.1373 s の ±1 ms で正しく分かれる",
+   "state": "確かめた",
+   "paths": [
+    "等面積法の閉じた式(1 機無限大母線)",
+    "親の道具をその系に当てた結果(scripts/check_parent_cct.py)",
+    "コードの読み(事故の開始が 0.1 s 固定で、除去の時刻を絶対時刻のまま渡している)"
+   ],
+   "tests": [],
+   "sources": [
+    "scripts/check_parent_cct.py"
+   ],
+   "note": "親は書き換えず、指示の箱で頼んだ(2026-12-26)"
   }
  ]
 }

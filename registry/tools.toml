@@ -36,7 +36,7 @@ path = "src/dynamics/analysis/transient.py"
 kind = "過渡安定度"
 model = "古典機。H・Xd' は燃料ごとの典型値"
 status = "試作"
-note = "事故と除去・CCT の二分探索・N-1/N-2 のふるい分け。安定の判定は相差角 π。二分探索の CCT は、境が 1 つでない事故では最初に脱調する除去時間より長く出ることがある(analysis.cct_certified で見る)"
+note = "事故と除去・CCT の二分探索・N-1/N-2 のふるい分け。安定の判定は相差角 π。find_cct は既定の引数では NaN を返す(2026-12-26 に確かめて持ち主に頼んだ。scripts/check_parent_cct.py)。run_scenario の判定は 1 機無限大母線の等面積法と合う"
 
 [tools."ajg.dae"]
 title = "DAE の台形法と機器の模型(同期機 4 次・ST1A・PSS2A・ガバナ・GFL/GFM・ZIP 負荷)"

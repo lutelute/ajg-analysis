@@ -251,7 +251,7 @@ def bisect_cct(c: Case, lo: float = 0.01, hi: float = 1.0, t_end: float = 4.9, h
                tol: float = 1e-3) -> dict:
     """よくある二分探索の臨界故障除去時間(CCT)。安定と脱調の境が 1 つだけだと決めてかかる(比べるための道具)。
 
-    既定は AJG の過渡安定度の道具(find_cct)と同じ決め方: 対の相差角が limit を越えたら脱調、[lo, hi] を幅 tol まで半分にして中点を返す。
+    範囲・幅・判定は AJG の過渡安定度の道具(find_cct)の説明にある値に合わせた(find_cct そのものは既定の引数では NaN。scripts/check_parent_cct.py): 対の相差角が limit を越えたら脱調、[lo, hi] を幅 tol まで半分にして中点を返す。
     """
     tried = []
     while hi - lo >= tol:
