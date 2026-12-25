@@ -325,3 +325,12 @@ def test_bisect_numbers_in_documents():
     want = f"5 秒なら {b['over_many']['5']} 件、30 秒でも {b['over_many']['30']} 件"
     for f in ("README.md", "docs/claims.json"):
         assert want in (ROOT / f).read_text() and f"最大 {b['worst_ms']['5']:.1f} ms" in (ROOT / f).read_text(), f
+
+
+@pytest.mark.parametrize("tc, slips", [(0.175115, False), (0.179115, True)])
+def test_andes_leaves_the_zero_voltage_solution(tc, slips):
+    """除去のあと、ANDES が「電圧 0 のまま」の偽の解に落ちない(母線 6 の事故。出発点を与えないと、安定の側でも滑る)。"""
+    pytest.importorskip("andes")
+    from ajg_analysis import andes_check
+    q = andes_check.run(classical.load_net("ne39"), 6, (6, 7), tc, 0.1, t_end=4.0)
+    assert q["v_err"] < 1e-5 and (q["slip"] is not None) == slips

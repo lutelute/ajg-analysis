@@ -167,7 +167,9 @@ def recheck(net, damp, out, k, m):
 
 
 def andes(net, damp, out, k, m):
+    """切り替わりの間の点を、うちの証明と ANDES の両方で判定する。ANDES の電圧が線形の式と合わない走行は、判定に使わない。"""
     from ajg_analysis import andes_check as A
+    from ajg_analysis.cert import prove as P
     n = C.load_net(net)
     for r in list(_points(net, damp, out))[k::m]:
         f = out / "andes" / f"{_key(r['id'], damp)}.json"
@@ -176,13 +178,15 @@ def andes(net, damp, out, k, m):
         _, fb, tr = _split(r["id"])
         t = r["transitions"]
         tc = [0.5 * (x["before"]["tc"] + x["after"]["tc"]) for x in t]
-        pts = [(tc[0] - .002, t[0]["before"]["verdict"])] + [(.5 * (a + b), x["to"]) for a, b, x in zip(tc, tc[1:], t)] + [(tc[-1] + .002, t[-1]["to"])]
-        rows = []
-        for x, want in pts:
-            q = A.run(n, fb, tr, x, float(damp), t_end=20.0)
-            got = "脱調" if q["slip"] is not None else "安定" if q["t_end"] >= 20 else "途中で止まった"
-            rows.append({"tc": x, "proof": want, "andes": got, "slip": q["slip"], "max_deg": q["max_deg"], "t_end": q["t_end"]})
-        _write(f, {"id": r["id"], "damp": damp, "points": rows})
+        pts = [(tc[0] - .002, None)] + [(.5 * (a + b), 1e3 * (b - a)) for a, b in zip(tc, tc[1:])] + [(tc[-1] + .002, None)]
+        p, rows = P.problem(net, fb, tr, damp), []
+        for x, width in pts:
+            w = P.prove(p, x, tmax=600.0)
+            T = max(20.0, 1.5 * w["t_after"]) if w["verdict"] == "脱調" else 40.0          # 証明した滑りの時刻より長く追う
+            q = A.run(n, fb, tr, w["tc"], float(damp), t_end=T)
+            got = "電圧が合わない" if q["v_err"] is None or q["v_err"] > 1e-3 else "脱調" if q["slip"] is not None else "安定" if q["t_end"] >= T - 1e-6 else "途中で止まった"
+            rows.append({"tc": w["tc"], "band_ms": width, "proof": w["verdict"], "proof_t": w["t_after"], "andes": got, "slip": q["slip"], "max_deg": q["max_deg"], "t_end": q["t_end"], "v_err": q["v_err"]})
+        _write(f, {"id": r["id"], "damp": damp, "points": rows, "code": P.code_hash()})
 
 
 def _join(parts: list[dict]) -> list[dict]:
