@@ -52,6 +52,7 @@ flint = pytest.importorskip("flint")
 pytest.importorskip("numba")
 pytest.importorskip("scipy")
 
+from ajg_analysis import classical  # noqa: E402
 from ajg_analysis.cert import cells, enclose, kernel, prove, recheck, roa  # noqa: E402
 
 
@@ -164,3 +165,50 @@ def test_certified_results_file():
         for t in r["transitions"]:
             assert {t["before"]["verdict"], t["after"]["verdict"]} == {"安定", "脱調"}
             assert t["before"]["tc"] < t["after"]["tc"]
+
+
+def test_compiled_cache_follows_all_kernel_files():
+    """numba のコンパイル済みの置き場は、dd・kernel・cells のどれを直しても変わる(古い下請けの関数を使わない)。"""
+    import numba
+
+    from ajg_analysis import cert
+    want = "nb-" + cert.code_hash("dd", "kernel", "cells")
+    for f in (cells.prove_range, kernel.advance, kernel.prove_cell):
+        assert want in str(f._cache.cache_path)
+    assert cert.code_hash("dd") != cert.code_hash("kernel")
+    assert numba.config.CACHE_DIR == "" or want not in numba.config.CACHE_DIR      # よその numba の置き場は変えない
+
+
+def test_constants_follow_the_net_not_its_name():
+    """同じ名前で定数だけ変えた網に、前の網の潮流の解を渡さない。"""
+    from dataclasses import replace
+    net = classical.load_net("wscc9")
+    a = enclose.enclose_case(net, 7, (5, 7), "0.5")
+    big = replace(net, load=tuple((b, p * 1.05, q) for b, p, q in net.load))
+    b = enclose.enclose_case(big, 7, (5, 7), "0.5")
+    f = classical.make_case(big, 7, (5, 7), 0.5)
+    assert np.allclose([float(x.mid()) for x in b.d0], f.d0, atol=1e-9)
+    assert abs(float(a.d0[0].mid()) - float(b.d0[0].mid())) > 1e-3
+
+
+def test_upper_bounds_are_rounded_up():
+    assert prove.up(1.231, 2) == 1.24 and prove.up(1.23, 2) >= 1.23
+
+
+def test_checker_spread_covers_the_whole_step():
+    """検査器の、1 歩の間の相差角の開きの上限は、模擬の途中の値より小さくならない。"""
+    s = recheck.System("wscc9", 7, (5, 7), "0.5")
+    z = recheck.equilibrium(s)
+    sep = list(z[:s.n - 1]) + [recheck.arb(0)]
+    E, w, dl = list(s.E0), [recheck.arb(0)] * s.n, [e.arg() for e in s.E0]
+    c = classical.make_case(classical.load_net("wscc9"), 7, (5, 7), 0.5)
+    d, v, th = c.d0.copy(), np.zeros(3), np.array([float(x.mid()) for x in sep])
+    for _ in range(5):
+        h, E, w1, d1, q = recheck.step(s, s.Y["fault"], E, w, dl, 30)
+        up, seen = float(recheck.spread(dl, w, sep, h, q)), 0.0
+        for _ in range(8):
+            d, v = classical.rk4(c.fault, c.M, c.D, d, v, float(h) / 8)
+            e = d - th
+            seen = max(seen, e.max() - e.min())
+        assert seen <= up
+        w, dl = w1, d1

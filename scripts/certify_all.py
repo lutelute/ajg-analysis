@@ -3,13 +3,13 @@
 
     python3 scripts/certify_all.py points  wscc9 0.5 OUT [k m]     # 切り替わりの両側の点を証明(全部の線路事故)
     python3 scripts/certify_all.py points  ne39  0.1 OUT [k m]
-    python3 scripts/certify_all.py covers  wscc9 0.5 OUT [k m]     # 0〜0.6 s の除去時間を全部覆う
+    python3 scripts/certify_all.py covers  wscc9 0.5 OUT [k m]     # 除去時間を端から全部覆う(WSCC 9 は 0〜0.6 s、NE39 は 0〜0.5 s)
     python3 scripts/certify_all.py windows ne39  0.1 OUT [k m]     # points で見つけた脱調の窓の中を区間のまま覆う
     python3 scripts/certify_all.py recheck wscc9 0.5 OUT [k m]     # 独立の検査器(NE39 は脱調の点だけ。安定の点は 100 s を超え、桁が足りない)
     python3 scripts/certify_all.py andes   ne39  0.1 OUT [k m]     # ANDES で、切り替わりの間の点を解く
     python3 scripts/certify_all.py collect OUT                     # 集めて registry に書く
 
-出力は 1 件 1 ファイルで、あるものは飛ばす。目安(1 コア): points は WSCC 9 で 5 秒・NE39 で 1〜3 分、covers は 10〜60 分、
+出力は 1 件 1 ファイルで、あるものは飛ばす。目安(1 コア): points は WSCC 9 で 5 秒・NE39 で 1〜3 分、covers は 1 件の合計で 10〜60 分、
 windows は 10 分〜2 時間、recheck は 10 秒〜1 時間。
 """
 from __future__ import annotations
@@ -51,17 +51,27 @@ def points(net, damp, out, k, m):
     for fb, tr in _faults(net, k, m):
         f = out / "points" / f"{_key(f'{net}:{fb}:{tr[0]}-{tr[1]}', damp)}.json"
         if not f.exists():
-            _write(f, P.certify(net, fb, tr, damp, log=_say))
+            _write(f, {**P.certify(net, fb, tr, damp, log=_say), "code": P.code_hash()})
 
 
-def covers(net, damp, out, k, m, a=0.0, b=0.6):
+COVER = {"wscc9": (0.6, dict(w0=4e-4, wmin=2e-6, K=6)), "ne39": (0.5, dict(w0=2e-4, wmin=2e-6, K=5))}      # 覆う上端(秒)と刻み
+
+
+def _todo_covers(net):
+    """(事故, 0.05 秒ごとの小分け)。小分けにしておけば、止まっても済んだ分は残る。"""
+    n = round(COVER[net][0] / 0.05)
+    return [(fb, tr, j) for fb, tr in _faults(net, 0, 1) for j in range(n)]
+
+
+def covers(net, damp, out, k, m):
     from ajg_analysis.cert import cells as Z
     from ajg_analysis.cert import prove as P
-    for fb, tr in _faults(net, k, m):
-        p = P.problem(net, fb, tr, damp)
-        f = out / "covers" / f"{_key(p.id, damp)}.json"
+    for fb, tr, j in _todo_covers(net)[k::m]:
+        f = out / "covers" / f"{_key(f'{net}:{fb}:{tr[0]}-{tr[1]}', damp)}_{j:02d}.json"
         if not f.exists():
-            _write(f, Z.refine(p, Z.cover(p, a, b, log=_say), wmin=1e-7, log=_say))
+            p, o = P.problem(net, fb, tr, damp), COVER[net][1]
+            r = Z.refine(p, Z.cover(p, 0.05 * j, 0.05 * (j + 1), log=_say, **o), wmin=1e-7, log=_say, K=o["K"])
+            _write(f, {**r, "part": j})
 
 
 def _points(net, damp, out):
@@ -139,11 +149,11 @@ def andes(net, damp, out, k, m):
 
 
 def _join(parts: list[dict]) -> list[dict]:
-    """小分けにした窓をつなぐ。端が続いていない所はつながない。"""
+    """小分けにした区間をつなぐ。端が続いていない所はつながない。"""
     out: list[dict] = []
     for r in sorted(parts, key=lambda r: (r["id"], r["range"][0])):
         w = out[-1] if out else None
-        if w and w["id"] == r["id"] and w["damp"] == r["damp"] and w["data"] == r["data"] and w["range"][1] == r["range"][0]:
+        if w and w["id"] == r["id"] and w["damp"] == r["damp"] and w["data"] == r["data"] and w.get("code") == r.get("code") and w["range"][1] == r["range"][0]:
             w["range"][1] = r["range"][1]
             w["cells_tried"] += r["cells_tried"]
             w["seconds"] = round(w["seconds"] + r["seconds"], 1)
@@ -151,8 +161,9 @@ def _join(parts: list[dict]) -> list[dict]:
                 y = w["runs"][-1]
                 if y["verdict"] == x["verdict"] and y["to"] == x["from"]:
                     y["to"], y["cells"] = x["to"], y["cells"] + x["cells"]
-                    if "t_after_max" in x:
-                        y["t_after_max"] = max(y["t_after_max"], x["t_after_max"])
+                    for c in ("t_after_max", "max_sep_deg"):
+                        if c in x:
+                            y[c] = max(y[c], x[c])
                 else:
                     w["runs"].append(dict(x))
         else:
@@ -164,6 +175,13 @@ def collect(out: Path) -> dict:
     """1 件ずつの結果を集める。証明の判定の無い組は入れない。"""
     def read(kind):
         return [json.loads(f.read_text()) for f in sorted((out / kind).glob("*.json"))]
+    codes = {r.get("code") for kind in ("points", "covers", "windows") for r in read(kind)}
+    if len(codes) > 1:                              # 途中で証明のコードを直したら、全部を計算し直す
+        raise SystemExit(f"証明のコードの版が混ざっている: {codes}")
+    for r in _join(read("covers")) + _join(read("windows")):
+        for x, y in zip(r["runs"], r["runs"][1:]):
+            if x["to"] != y["from"] or {x["verdict"], y["verdict"]} == {"安定", "脱調"}:      # 端の点が両方に入るので矛盾
+                raise SystemExit(f"{r['id']}: 区間のつながりがおかしい {x} {y}")
     rc = {(r["id"], r["damp"], r["tc_ticks"]): r for r in read("recheck")}
     pts = []
     for r in read("points"):
@@ -174,11 +192,13 @@ def collect(out: Path) -> dict:
                 q = rc.get((r["id"], r["damp"], p.get("tc_ticks")))
                 if q:
                     p["recheck"] = {"ok": q["ok"] and q["want"] == p["verdict"], "t_after": q.get("t_after"), "bits": q.get("bits")}
-            t.pop("float_was_wrong", None)
+            if "float_was_wrong" in t:              # 模擬の切り替わりの位置が、証明と食い違った点の数
+                t["float_was_wrong"] = len(t["float_was_wrong"])
         r["damp"] = str(r["damp"])
         pts.append(r)
     return {"about": "証明した除去時間の切り替わり(ajg-analysis cct)。作り方は scripts/certify_all.py、意味は docs/CERT.md。時刻の正本は tc_ticks / 2^40 秒",
-            "points": pts, "covers": read("covers"), "windows": _join(read("windows")), "andes": read("andes")}
+            "code": next(iter(codes), None),
+            "points": pts, "covers": _join(read("covers")), "windows": _join(read("windows")), "andes": read("andes")}
 
 
 def main(a: list[str]) -> int:

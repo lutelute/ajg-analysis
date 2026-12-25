@@ -104,7 +104,7 @@ def cover_data(cert: dict) -> dict:
                      "pub": pub[c["id"]], "cells": sum(r["cells"] for r in c["runs"])})
     rows.sort(key=lambda r: r["stable"])
     gap = max(r["slip"] - r["stable"] for r in rows) * 1e3
-    return {"rows": rows, "title": f"WSCC 9 母線の線路事故 {len(rows)} 件は、除去時間 0〜0.6 秒の中で境が 1 つだけと証明した(境のまわりの未決は最大 {gap:.2f} ms)",
+    return {"rows": rows, "title": f"WSCC 9 母線の線路事故 {len(rows)} 件は、除去時間 0〜0.6 秒の中で、安定から脱調へ 1 回だけ変わる(境のまわりの未決の区間は幅 {gap:.2f} ms まで)",
             "cap": "D/M = 0.5 /s。除去時間を細かい区間に分け、区間の中の全部の除去時間について判定を示した。青い線は公表の CCT(arXiv:1811.00592 Table II)で、12 件とも 1.0 ms 以内"}
 
 

@@ -199,9 +199,10 @@ def enclose_case(net: Net, fault_bus: int, trip, damp: str | None = None, D: lis
     """damp: 一様な D/M(1/s、10 進の文字列)。D: 機ごとの D(pu·s/rad、10 進の文字列)。"""
     from ..classical import power_flow as pf
     ctx.prec = PREC
-    if net.name not in _PF:
-        _PF[net.name] = power_flow(net, pf(net))
-    V = _PF[net.name]
+    key = (net.base_mva, net.slack, net.load, net.gen, net.branch)       # 名前だけで引くと、定数を変えた網に古い電圧を渡してしまう
+    if key not in _PF:
+        _PF[key] = power_flow(net, pf(net))
+    V = _PF[key]
     B = net.buses
     ix = {b: i for i, b in enumerate(B)}
     g = [ix[b] for b in net.gens]

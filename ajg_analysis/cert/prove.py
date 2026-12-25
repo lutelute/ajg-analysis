@@ -14,7 +14,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .. import classical
-from . import enclose, kernel, roa
+from . import code_hash, enclose, kernel, roa
 
 GRID = kernel.GRID
 VERDICT = {kernel.STABLE: "安定", kernel.SLIP: "脱調", kernel.UNDECIDED: "未決"}
@@ -31,6 +31,11 @@ def data_hash(name: str) -> str:
     d = tomllib.loads((classical.DATA / f"{name}.toml").read_text(), parse_float=str)
     v = {k: d[k] for k in ("base_mva", "freq_hz", "slack", "load", "gen", "branch")} | {"machine": d["machine"]["table"]}
     return hashlib.sha256(json.dumps(v, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def up(x: float, k: int) -> float:
+    """小数点以下 k 桁に切り上げる(上限を丸めで下げない)。"""
+    return math.ceil(x * 10 ** k * (1 + 1e-12)) / 10 ** k
 
 
 @dataclass
@@ -80,9 +85,9 @@ def prove(p: Problem, ta: float, tb: float | None = None, tmax: float = 200.0, *
     t0 = time.time()
     v, t, k, dev, gz = kernel.prove_cell(*p.par, a, b, sep, G, rho, *p.frame, o["N"], o["Np"], o["tol"], o["hmax"], tmax, o["wide"])
     out = {"tc": a, "tc_ticks": int(a * GRID), "verdict": VERDICT[v], "t_after": round(t, 3), "steps": k,
-           "max_sep_deg": round(math.degrees(dev), 2), "seconds": round(time.time() - t0, 1)}
+           "max_sep_deg": up(math.degrees(dev), 2), "seconds": round(time.time() - t0, 1)}
     if v == kernel.UNDECIDED and dev < 2 * math.pi:
-        out["no_slip_until"] = round(t, 3)        # 釣り合いに戻るとは言えないが、ここまでは滑っていないことは示してある
+        out["no_slip_until"] = math.floor(t * 1000) / 1000        # 釣り合いに戻るとは言えないが、ここまでは滑っていないことは示してある
     if tb is not None:
         out["tc_to"], out["tc_to_ticks"] = b, int(b * GRID)
     if v == kernel.STABLE:

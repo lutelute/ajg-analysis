@@ -173,13 +173,28 @@ def _up(x: arb) -> arb:
     return arb(x.upper())
 
 
+def _top(xs) -> arb:
+    """球のどれよりも小さくない球(倍精度に直して比べると、最後の桁で取り違える)。"""
+    xs = list(xs)
+    m = xs[0]
+    for x in xs[1:]:
+        m = m.max(x)
+    return _up(m)
+
+
+def spread(dl, w, sep, h, q) -> arb:
+    """1 歩の間([0, h])の、対の相差角の釣り合いからの開きの上限。|ω − ω(0)| ≤ q を使う。"""
+    n = len(dl)
+    return _top(_up(abs(dl[i] - dl[j] - sep[i] + sep[j]) + h * (abs(w[i] - w[j]) + 2 * q)) for i in range(n) for j in range(i))
+
+
 def step(s: System, Y, E, w, dl, order: int, tleft=None):
-    """1 歩。E: 内部電圧(複素数の球)、w: 速度、dl: 角(ω の積分)。戻り値 (h, E, w, dl)。"""
+    """1 歩。E: 内部電圧(複素数の球)、w: 速度、dl: 角(ω の積分)。戻り値 (h, E, w, dl, 歩の間の |ω − ω(0)| の上限)。"""
     n = s.n
     wc = _mid(sum(w, arb(0)) / n)                            # 共通の回転は電力に効かないので、回る座標で解く
     aE = [_up(abs(e)) for e in E]
-    a0 = max((_up(abs(v - wc)) for v in w), key=float)
-    ab = max((_up(abs(v)) for v in w), key=float)
+    a0 = _top(_up(abs(v - wc)) for v in w)
+    ab = _top(_up(abs(v)) for v in w)
     S = [sum((_up(abs(Y[i][j])) * aE[j] for j in range(n)), arb(0)) * aE[i] for i in range(n)]
     # |t| ≤ R で |ω − ω(0)| ≤ q となる R。|E_i(t)| ≤ |E_i|·exp(R(a0+q))
     R, q, ok = arb(0.15), arb(0), False
@@ -233,7 +248,7 @@ def step(s: System, Y, E, w, dl, order: int, tleft=None):
         E2.append(e + acb(arb(0, re), arb(0, re)))
         w2.append(v + arb(0, rv))
         d2.append(dl[i] + a * h + arb(0, _up(rv * h)))       # ∫(ω の剰余)
-    return h, E2, w2, d2
+    return h, E2, w2, d2, q
 
 
 def equilibrium(s: System):
@@ -353,16 +368,20 @@ def check(net: str, fault_bus: int, trip, damp: str, ticks: int, want: str, bits
         sep = list(z[:n - 1]) + [arb(0)]
         E, w = list(s.E0), [arb(0)] * n
         dl = [e.arg() for e in E]
-        left, k = arb(ticks) / TICKS, 0
+        left, k, wide = arb(ticks) / TICKS, 0, arb(0)
+        two = 2 * arb.pi()
         while bool(left > 0):
-            h, E, w, dl = step(s, s.Y["fault"], E, w, dl, order, left)
+            h, E, w1, d1, q = step(s, s.Y["fault"], E, w, dl, order, left)
+            wide = wide.max(spread(dl, w, sep, h, q))
+            w, dl = w1, d1
             left = arb(0) if h is left else left - h
             k += 1
         P, c = lyapunov(s, z) if want == "安定" else (None, None)
         t, ok = arb(0), False
-        two = 2 * arb.pi()
         while float(t) < tmax:
-            h, E, w, dl = step(s, s.Y["post"], E, w, dl, order)
+            h, E, w1, d1, q = step(s, s.Y["post"], E, w, dl, order)
+            wide = wide.max(spread(dl, w, sep, h, q))
+            w, dl = w1, d1
             t += h
             k += 1
             if want == "脱調":
@@ -371,6 +390,8 @@ def check(net: str, fault_bus: int, trip, damp: str, ticks: int, want: str, bits
                     break
             else:
                 y = arb_mat(2 * n - 1, 1, [dl[i] - dl[-1] - sep[i] for i in range(n - 1)] + [v - z[n - 1] for v in w])
+                if not bool(wide < two):                     # 途中で 2π 以上開いたかもしれない
+                    break
                 if bool((y.transpose() * P * y)[0, 0] < c):
                     ok = True
                     break

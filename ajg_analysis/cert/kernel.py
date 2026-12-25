@@ -433,7 +433,7 @@ def hull_rel(m, ml, C, B, r):
     n = d // 2
     best = 1e300
     ref = 0
-    bm, br, pr = m.copy(), np.zeros(d), np.zeros(d)
+    bm, br, pr = m.copy(), np.full(d, np.inf), np.full(d, np.inf)      # 包みが有限でなければ、無限大のまま返す
     o, c, e = np.zeros(n), np.zeros(n), np.zeros(n)
     for q in range(n):
         big = 0.0
@@ -494,7 +494,7 @@ def advance(par, pdd, m, ml, C, B, R, r, T, Ti, N, Np, tol, hcap, hmax):
     h = min(_maxh(cm, cr, vm, Np, want, hmax), hcap)
     if h < hcap < 1.2 * h:
         h = hcap * 0.6
-    ok = False
+    ok = done = False
     for _ in range(24):
         if h < hcap:
             h = math.floor(h * GRID) / GRID
@@ -509,9 +509,10 @@ def advance(par, pdd, m, ml, C, B, R, r, T, Ti, N, Np, tol, hcap, hmax):
             continue
         q = max((rz.max() / want) ** (1.0 / (Np + 1)), (rv.max() / RV) ** (1.0 / (N + 1)))
         if q <= 1.0:
+            done = True
             break
         h *= max(0.4, 0.9 / q)
-    if not ok:
+    if not done:                            # 回数が尽きたら失敗にする(確かめていない刻みや、格子を外れた刻みで進まない)
         return False, 0.0, m, ml, C, B, R, r, mr, X
     xd = dd.taylor(pdd, m, ml, Np)
     fm, fl, fr = dd.polyval(xd, h)
@@ -628,7 +629,7 @@ def prove_cell(pf, pp, pfd, ppd, d0, ta, tb, sep, G, rho, T, Ti, N, Np, tol, hma
     pf・pp: 事故中・除去の後の定数(倍精度の球)。pfd・ppd: 同じものの dd の球。d0: 事故の前の角 (3, n) の dd の球。
     sep = (δ*, その半径, ω∞, その半径)。T・Ti: 直交化の座標(近似。証明の正しさには効かず、幅にだけ効く)。
     G・rho: |G z| < rho なら釣り合いに戻ることが示してある(roa.py)。rho=0 なら安定の証明はしない。
-    戻り値: (判定, 除去からの時刻, 歩数, 除去の後の相差角の開きの上限, 最後の |G z| の上限)
+    戻り値: (判定, 除去からの時刻, 歩数, 事故の始まりからの相差角の開きの上限, 最後の |G z| の上限)
     """
     n = d0.shape[1]
     d = 2 * n
@@ -640,13 +641,14 @@ def prove_cell(pf, pp, pfd, ppd, d0, ta, tb, sep, G, rho, T, Ti, N, Np, tol, hma
     t = 0.0
     k = 0
     gz = np.inf
+    dev = 0.0                               # 相差角の開きの上限。事故の始まりから、全部の時刻で見る
     while t < tm:
-        ok, h, m, ml, C, B, R, r, _, _ = advance(pf, pfd, m, ml, C, B, R, r, T, Ti, N, Np, tol, tm - t, hmax)
+        ok, h, m, ml, C, B, R, r, Zm, Zr = advance(pf, pfd, m, ml, C, B, R, r, T, Ti, N, Np, tol, tm - t, hmax)
         k += 1
         if not ok or k > 100000:
             return UNDECIDED, 0.0, k, 0.0, gz
         t += h
-    dev = 0.0
+        dev = max(dev, _pairs_high(n, Zm, Zr, sm, sr))
     if hw > 0:
         # 事故中の道を除去の時刻のまわりで展開する: x(tm + τ) = x(tm) + a1 τ + …、|τ| ≤ hw
         X = hull(m, C, B, r)
@@ -654,9 +656,10 @@ def prove_cell(pf, pp, pfd, ppd, d0, ta, tb, sep, G, rho, T, Ti, N, Np, tol, hma
             X[i] = (X[i] + abs(ml[i])) * (1 + 4 * U)
         E0 = np.zeros((d, 0))
         am, ar, em, er = taylor(pf, m[:n], X[:n], m[n:], X[n:], E0, E0, N)
-        ok, _, _, rz, _ = enclose(pf, am, ar, em, er, hw, N, 2)
+        ok, Zm, Zr, rz, _ = enclose(pf, am, ar, em, er, hw, N, 2)
         if not ok:
             return UNDECIDED, 0.0, k, 0.0, gz
+        dev = max(dev, _pairs_high(n, Zm, Zr, sm, sr))
         hi, hr = np.zeros((N + 1, d)), np.zeros((N + 1, d))
         hi[2:], hr[2:] = am[2:], ar[2:]
         _, q = _polyval(hi, hr, hw, N, 2)

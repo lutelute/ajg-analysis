@@ -215,7 +215,7 @@ def _step(par, P, B, R, r, T, Ti, K, N, tol, hmax):
     want = tol + 1e-4 * r.max() + 1e-7 * X.max()
     x = taylor_poly(par, P, K, N)
     h = min(_maxh(x[:, :, 0], x[:, :, 1], vm, N, want, hmax), hmax)
-    ok = False
+    ok = done = False
     rv0 = 1e-7
     for _ in range(24):
         h = math.floor(h * GRID) / GRID
@@ -227,9 +227,10 @@ def _step(par, P, B, R, r, T, Ti, K, N, tol, hmax):
             continue
         qq = max(rz.max() / want, rv.max() / rv0)
         if qq <= 1.0:
+            done = True
             break
         h *= max(0.4, 0.9 * qq ** (-1.0 / (N + 1)))
-    if not ok:
+    if not done:                            # 回数が尽きたら失敗にする(kernel.advance と同じ)
         return False, 0.0, P, B, R, r, mr, X
     # φ(p(s)): 係数ごとに Σ_k x_k h^k
     P2 = np.zeros((d, K + 3))
@@ -346,20 +347,23 @@ def prove_range(pf, pp, pfd, d0, ta, tb, sep, G, rho, T, Ti, K, N, tol, hmax, tm
     m[:n], ml[:n], r[:n] = d0[0], d0[1], d0[2]
     t = 0.0
     k = 0
+    dev = 0.0                               # 相差角の開きの上限。事故の始まりから、全部の時刻で見る
     while t < tm:
-        ok, h, m, ml, C, B, R, r, _, _ = advance(pf, pfd, m, ml, C, B, R, r, T, Ti, N, N, 1e-15, tm - t, hmax)
+        ok, h, m, ml, C, B, R, r, Zm, Zr = advance(pf, pfd, m, ml, C, B, R, r, T, Ti, N, N, 1e-15, tm - t, hmax)
         k += 1
         if not ok or k > 100000:
             return UNDECIDED, 0.0, k, 0.0
         t += h
+        dev = max(dev, _dev(n, Zm, Zr, sm, sr, False))
     X = hull(m, C, B, r)
     for i in range(d):
         X[i] = (X[i] + abs(ml[i])) * (1 + 4 * U)
     E0 = np.zeros((d, 0))
     am, ar, em, er = taylor(pf, m[:n], X[:n], m[n:], X[n:], E0, E0, N)
-    ok, _, _, rz, _ = enclose(pf, am, ar, em, er, max(hw, 1e-12), N, 2)
+    ok, Zm, Zr, rz, _ = enclose(pf, am, ar, em, er, max(hw, 1e-12), N, 2)
     if not ok:
         return UNDECIDED, 0.0, k, 0.0
+    dev = max(dev, _dev(n, Zm, Zr, sm, sr, False))
     P = np.zeros((d, K + 3))
     y, yr = np.zeros((d, 1)), np.zeros((d, 1))
     P[:, 0] = m
@@ -376,7 +380,6 @@ def prove_range(pf, pp, pfd, d0, ta, tb, sep, G, rho, T, Ti, K, N, tol, hmax, tm
         yr[i, 0] = (yr[i, 0] + rz[i] + abs(ml[i]) + abs(C[i]) + TINY) * (1 + 256 * U)
     _, qr, g = _solve_box(R, B, y, yr)
     r = (r + qr[:, 0] + g * qr[:, 0].max()) * (1 + 32 * U)
-    dev = 0.0
     t = 0.0
     while t < tmax:
         ok, h, P, B, R, r, Zm, Zr = _step(pp, P, B, R, r, T, Ti, K, N, tol, hmax)
@@ -428,6 +431,8 @@ def cover(p, a: float, b: float, w0: float = 4e-4, wmin: float = 2e-6, K: int = 
         if v == UNDECIDED and y - x > wmin:
             w = max(wmin, (y - x) * 0.7)
             continue
+        if runs and {runs[-1][0], v} == {STABLE, SLIP}:                     # 端の点 x が両方に入ってしまう
+            raise ArithmeticError(f"{p.id}: 除去時間 {x} が安定と脱調の両方になった")
         if runs and runs[-1][0] == v:
             r = runs[-1]
             r[2], r[3], r[4], r[5] = y, r[3] + 1, max(r[4], t), max(r[5], dev)
@@ -438,7 +443,7 @@ def cover(p, a: float, b: float, w0: float = 4e-4, wmin: float = 2e-6, K: int = 
         x = y
         w = min(w0, w * (1.0 if v == UNDECIDED else 1.12))
     return {"id": p.id, "damp": p.damp, "range": [a, b], "runs": _rows(runs), "cells_tried": n, "seconds": round(time.time() - t0, 1),
-            "data": P.data_hash(p.net), "poly_degree": K, "wmin": wmin}
+            "data": P.data_hash(p.net), "code": P.code_hash(), "poly_degree": K, "wmin": wmin}
 
 
 def _rows(runs) -> list[dict]:
@@ -447,9 +452,9 @@ def _rows(runs) -> list[dict]:
     for v, u, y, k, t, dev in runs:
         r = {"verdict": P.VERDICT[v], "from": u, "to": y, "cells": k}
         if v != UNDECIDED:
-            r["t_after_max"] = round(t, 3)
+            r["t_after_max"] = P.up(t, 3)
         if v == STABLE:
-            r["max_sep_deg"] = round(math.degrees(dev), 2)
+            r["max_sep_deg"] = P.up(math.degrees(dev), 2)
         out.append(r)
     return out
 
