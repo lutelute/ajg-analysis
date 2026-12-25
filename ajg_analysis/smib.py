@@ -9,21 +9,21 @@
   1. 等面積法: 臨界除去角 δcr の閉じた式 → 事故中の道で δcr に着く時刻(事故中の出力が 0 なら閉じた式)
   2. RK4 の模擬: 除去の時刻を二分探索し、最初の振れで δu を越えるかで分ける
 
-定数(SYSTEM)は Kundur『Power System Stability and Control』(1994)の例 13.1 の系に倣った値。
-本で値と答えを照合していないので「仮」。標準ライブラリだけで動く。
+定数(SYSTEM)は Kundur『Power System Stability and Control』(1994)の例 13.1 の値。講義資料に載る本のページの画像で、
+定数と答え(CCT 0.0865 ± 0.0005 s)を照合した(2026-12-26。registry/cct_published.toml)。標準ライブラリだけで動く。
 """
 from __future__ import annotations
 
 import math
 from dataclasses import asdict, dataclass
 
-SOURCE = ("Kundur『Power System Stability and Control』(McGraw-Hill, 1994)の例 13.1 の 1 機無限大母線に倣った値。"
-          "本で値と答えを照合していないので仮")
+SOURCE = ("Kundur『Power System Stability and Control』(McGraw-Hill, 1994)の例 13.1 の 1 機無限大母線。"
+          "本の答え(臨界除去時間 0.0865 ± 0.0005 秒)と 0.3 ms の差で合う")
 
 
 @dataclass(frozen=True)
 class System:
-    """定数(pu は 2220 MVA の基準。仮)。"""
+    """定数(pu は 2220 MVA の基準)。"""
     f: float = 60.0      # 周波数 Hz
     H: float = 3.5       # 慣性定数 MW·s/MVA
     xd: float = 0.3      # 過渡リアクタンス X'd

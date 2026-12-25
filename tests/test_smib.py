@@ -12,7 +12,7 @@ CASES = [smib.Case(), smib.Case(H=1.75), smib.Case(m=0.25), smib.Case(m=0.5), sm
 
 
 def test_operating_point_from_power_flow():
-    """P・Q・端子電圧から出した E'・無限大母線の電圧・δ0(Kundur の例 13.1 と同じ形の値。仮の定数の自己整合)。"""
+    """P・Q・端子電圧から出した E'・無限大母線の電圧・δ0(Kundur の例 13.1 の定数の自己整合)。"""
     b = smib.base()
     assert b["E"] == pytest.approx(1.1626, abs=1e-4)
     assert b["EB"] == pytest.approx(0.90081, abs=1e-5)
