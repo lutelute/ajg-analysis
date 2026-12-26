@@ -122,7 +122,12 @@
       "verdict": "脱調",
       "t_after": 2.592,
       "steps": 95,
-      "max_sep_deg": 378.3
+      "max_sep_deg": 378.3,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.587,
+       "bits": 279
+      }
      }
     }
    ],
@@ -166,7 +171,12 @@
       "verdict": "脱調",
       "t_after": 2.561,
       "steps": 92,
-      "max_sep_deg": 385.84
+      "max_sep_deg": 385.84,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.549,
+       "bits": 278
+      }
      }
     }
    ],
@@ -344,7 +354,12 @@
       "verdict": "脱調",
       "t_after": 2.433,
       "steps": 88,
-      "max_sep_deg": 376.82
+      "max_sep_deg": 376.82,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.427,
+       "bits": 274
+      }
      }
     }
    ],
@@ -388,7 +403,12 @@
       "verdict": "脱調",
       "t_after": 2.5,
       "steps": 92,
-      "max_sep_deg": 379.65
+      "max_sep_deg": 379.65,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.492,
+       "bits": 276
+      }
      }
     }
    ],
@@ -432,7 +452,12 @@
       "verdict": "脱調",
       "t_after": 2.278,
       "steps": 77,
-      "max_sep_deg": 379.31
+      "max_sep_deg": 379.31,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.271,
+       "bits": 269
+      }
      }
     }
    ],
@@ -476,7 +501,12 @@
       "verdict": "脱調",
       "t_after": 2.576,
       "steps": 96,
-      "max_sep_deg": 384.89
+      "max_sep_deg": 384.89,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.567,
+       "bits": 278
+      }
      }
     }
    ],
@@ -520,7 +550,12 @@
       "verdict": "脱調",
       "t_after": 2.402,
       "steps": 83,
-      "max_sep_deg": 389.05
+      "max_sep_deg": 389.05,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.389,
+       "bits": 273
+      }
      }
     }
    ],
@@ -564,7 +599,12 @@
       "verdict": "脱調",
       "t_after": 2.462,
       "steps": 86,
-      "max_sep_deg": 381.22
+      "max_sep_deg": 381.22,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.454,
+       "bits": 275
+      }
      }
     }
    ],
@@ -608,7 +648,12 @@
       "verdict": "脱調",
       "t_after": 2.417,
       "steps": 80,
-      "max_sep_deg": 369.92
+      "max_sep_deg": 369.92,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.417,
+       "bits": 273
+      }
      }
     }
    ],
@@ -1313,7 +1358,12 @@
       "verdict": "脱調",
       "t_after": 2.471,
       "steps": 89,
-      "max_sep_deg": 378.01
+      "max_sep_deg": 378.01,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.465,
+       "bits": 275
+      }
      }
     }
    ],
@@ -1491,7 +1541,12 @@
       "verdict": "脱調",
       "t_after": 2.501,
       "steps": 88,
-      "max_sep_deg": 385.91
+      "max_sep_deg": 385.91,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.489,
+       "bits": 276
+      }
      }
     }
    ],
@@ -1536,7 +1591,12 @@
       "verdict": "脱調",
       "t_after": 2.419,
       "steps": 89,
-      "max_sep_deg": 377.43
+      "max_sep_deg": 377.43,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.416,
+       "bits": 274
+      }
      }
     }
    ],
@@ -1624,7 +1684,12 @@
       "verdict": "脱調",
       "t_after": 2.542,
       "steps": 92,
-      "max_sep_deg": 376.24
+      "max_sep_deg": 376.24,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.537,
+       "bits": 277
+      }
      }
     }
    ],
@@ -1713,7 +1778,12 @@
       "verdict": "脱調",
       "t_after": 2.499,
       "steps": 90,
-      "max_sep_deg": 383.39
+      "max_sep_deg": 383.39,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.49,
+       "bits": 276
+      }
      }
     }
    ],
@@ -3356,7 +3426,12 @@
       "verdict": "脱調",
       "t_after": 2.508,
       "steps": 93,
-      "max_sep_deg": 388.24
+      "max_sep_deg": 388.24,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.495,
+       "bits": 276
+      }
      }
     }
    ],
@@ -4022,7 +4097,12 @@
       "verdict": "脱調",
       "t_after": 2.372,
       "steps": 68,
-      "max_sep_deg": 375.78
+      "max_sep_deg": 375.78,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.366,
+       "bits": 272
+      }
      }
     }
    ],
@@ -4066,7 +4146,12 @@
       "verdict": "脱調",
       "t_after": 2.199,
       "steps": 59,
-      "max_sep_deg": 376.9
+      "max_sep_deg": 376.9,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.19,
+       "bits": 267
+      }
      }
     }
    ],
@@ -4110,7 +4195,12 @@
       "verdict": "脱調",
       "t_after": 2.571,
       "steps": 65,
-      "max_sep_deg": 385.7
+      "max_sep_deg": 385.7,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.555,
+       "bits": 278
+      }
      }
     }
    ],
@@ -4198,7 +4288,12 @@
       "verdict": "脱調",
       "t_after": 2.297,
       "steps": 68,
-      "max_sep_deg": 373.33
+      "max_sep_deg": 373.33,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.293,
+       "bits": 270
+      }
      }
     }
    ],
@@ -4242,7 +4337,12 @@
       "verdict": "脱調",
       "t_after": 2.272,
       "steps": 67,
-      "max_sep_deg": 367.77
+      "max_sep_deg": 367.77,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.272,
+       "bits": 269
+      }
      }
     }
    ],
@@ -4286,7 +4386,12 @@
       "verdict": "脱調",
       "t_after": 2.527,
       "steps": 61,
-      "max_sep_deg": 367.3
+      "max_sep_deg": 367.3,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.527,
+       "bits": 277
+      }
      }
     }
    ],
@@ -4550,7 +4655,12 @@
       "verdict": "脱調",
       "t_after": 2.555,
       "steps": 97,
-      "max_sep_deg": 378.96
+      "max_sep_deg": 378.96,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.55,
+       "bits": 278
+      }
      }
     }
    ],
@@ -4682,7 +4792,12 @@
       "verdict": "脱調",
       "t_after": 2.58,
       "steps": 96,
-      "max_sep_deg": 380.66
+      "max_sep_deg": 380.66,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.574,
+       "bits": 278
+      }
      }
     }
    ],
@@ -4815,7 +4930,12 @@
       "verdict": "脱調",
       "t_after": 2.559,
       "steps": 94,
-      "max_sep_deg": 373.53
+      "max_sep_deg": 373.53,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.558,
+       "bits": 278
+      }
      }
     }
    ],
@@ -4860,7 +4980,12 @@
       "verdict": "脱調",
       "t_after": 2.368,
       "steps": 83,
-      "max_sep_deg": 389.6
+      "max_sep_deg": 389.6,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.352,
+       "bits": 272
+      }
      }
     }
    ],
@@ -4904,7 +5029,12 @@
       "verdict": "脱調",
       "t_after": 2.345,
       "steps": 80,
-      "max_sep_deg": 373.93
+      "max_sep_deg": 373.93,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.343,
+       "bits": 271
+      }
      }
     }
    ],
@@ -4948,7 +5078,12 @@
       "verdict": "脱調",
       "t_after": 2.565,
       "steps": 95,
-      "max_sep_deg": 378.85
+      "max_sep_deg": 378.85,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.562,
+       "bits": 278
+      }
      }
     }
    ],
@@ -4992,7 +5127,12 @@
       "verdict": "脱調",
       "t_after": 2.23,
       "steps": 75,
-      "max_sep_deg": 375.52
+      "max_sep_deg": 375.52,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.224,
+       "bits": 268
+      }
      }
     }
    ],
@@ -5036,7 +5176,12 @@
       "verdict": "脱調",
       "t_after": 2.014,
       "steps": 61,
-      "max_sep_deg": 377.98
+      "max_sep_deg": 377.98,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.006,
+       "bits": 261
+      }
      }
     }
    ],
@@ -5124,7 +5269,12 @@
       "verdict": "脱調",
       "t_after": 2.57,
       "steps": 92,
-      "max_sep_deg": 375.7
+      "max_sep_deg": 375.7,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.569,
+       "bits": 278
+      }
      }
     }
    ],
@@ -5212,7 +5362,12 @@
       "verdict": "脱調",
       "t_after": 2.457,
       "steps": 86,
-      "max_sep_deg": 385.07
+      "max_sep_deg": 385.07,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.446,
+       "bits": 275
+      }
      }
     }
    ],
@@ -5256,7 +5411,12 @@
       "verdict": "脱調",
       "t_after": 2.6,
       "steps": 93,
-      "max_sep_deg": 384.9
+      "max_sep_deg": 384.9,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.591,
+       "bits": 279
+      }
      }
     }
    ],
@@ -5300,7 +5460,12 @@
       "verdict": "脱調",
       "t_after": 2.601,
       "steps": 94,
-      "max_sep_deg": 376.22
+      "max_sep_deg": 376.22,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.598,
+       "bits": 279
+      }
      }
     }
    ],
@@ -5344,7 +5509,12 @@
       "verdict": "脱調",
       "t_after": 2.613,
       "steps": 95,
-      "max_sep_deg": 392.55
+      "max_sep_deg": 392.55,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.597,
+       "bits": 279
+      }
      }
     }
    ],
@@ -5388,7 +5558,12 @@
       "verdict": "脱調",
       "t_after": 2.581,
       "steps": 93,
-      "max_sep_deg": 380.53
+      "max_sep_deg": 380.53,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.576,
+       "bits": 278
+      }
      }
     }
    ],
@@ -5432,7 +5607,12 @@
       "verdict": "脱調",
       "t_after": 2.61,
       "steps": 95,
-      "max_sep_deg": 394.21
+      "max_sep_deg": 394.21,
+      "recheck": {
+       "ok": true,
+       "t_after": 2.594,
+       "bits": 279
+      }
      }
     }
    ],
@@ -6096,23 +6276,1801 @@
  ],
  "covers": [
   {
+   "id": "ne39:10:10-11",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.2231864070172378,
+     "cells": 5513,
+     "t_after_max": 18.095,
+     "max_sep_deg": 142.67
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2231864070172378,
+     "to": 0.2232555062864776,
+     "cells": 691
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2232555062864776,
+     "to": 0.5,
+     "cells": 1682,
+     "t_after_max": 3.033
+    }
+   ],
+   "cells_tried": 10436,
+   "seconds": 9858.9,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:10:10-13",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.2134138292485659,
+     "cells": 5504,
+     "t_after_max": 18.017,
+     "max_sep_deg": 148.23
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2134138292485659,
+     "to": 0.2134140292464508,
+     "cells": 2
+    },
+    {
+     "verdict": "安定",
+     "from": 0.2134140292464508,
+     "to": 0.21341662921895477,
+     "cells": 26,
+     "t_after_max": 18.036,
+     "max_sep_deg": 148.28
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21341662921895477,
+     "to": 0.2135323279953809,
+     "cells": 1157
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2135323279953809,
+     "to": 0.5,
+     "cells": 1776,
+     "t_after_max": 3.017
+    }
+   ],
+   "cells_tried": 11086,
+   "seconds": 10137.6,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:11:10-11",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.22150202460852597,
+     "cells": 5612,
+     "t_after_max": 18.148,
+     "max_sep_deg": 141.98
+    },
+    {
+     "verdict": "未決",
+     "from": 0.22150202460852597,
+     "to": 0.22158672371278954,
+     "cells": 847
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.22158672371278954,
+     "to": 0.5,
+     "cells": 1694,
+     "t_after_max": 3.037
+    }
+   ],
+   "cells_tried": 10753,
+   "seconds": 9982.3,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:11:6-11",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.21882540786009486,
+     "cells": 5546,
+     "t_after_max": 18.213,
+     "max_sep_deg": 140.43
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21882540786009486,
+     "to": 0.21890970696858858,
+     "cells": 843
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21890970696858858,
+     "to": 0.5,
+     "cells": 1708,
+     "t_after_max": 3.05
+    }
+   ],
+   "cells_tried": 10642,
+   "seconds": 9921.5,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:13:10-13",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.1999999999998181
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.1999999999998181,
+     "cells": 1218,
+     "t_after_max": 16.02,
+     "max_sep_deg": 90.41
+    }
+   ],
+   "cells_tried": 1353,
+   "seconds": 911.4,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:13:10-13",
+   "damp": "0.5",
+   "range": [
+    0.25,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.25,
+     "to": 0.5,
+     "cells": 1259,
+     "t_after_max": 0.895
+    }
+   ],
+   "cells_tried": 1259,
+   "seconds": 194.0,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:13:13-14",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.22028152611073892,
+     "cells": 5194,
+     "t_after_max": 17.674,
+     "max_sep_deg": 145.65
+    },
+    {
+     "verdict": "未決",
+     "from": 0.22028152611073892,
+     "to": 0.2202823261022786,
+     "cells": 8
+    },
+    {
+     "verdict": "安定",
+     "from": 0.2202823261022786,
+     "to": 0.22028292609593336,
+     "cells": 6,
+     "t_after_max": 17.582,
+     "max_sep_deg": 145.69
+    },
+    {
+     "verdict": "未決",
+     "from": 0.22028292609593336,
+     "to": 0.22028352608958812,
+     "cells": 6
+    },
+    {
+     "verdict": "安定",
+     "from": 0.22028352608958812,
+     "to": 0.22028362608853058,
+     "cells": 1,
+     "t_after_max": 17.676,
+     "max_sep_deg": 145.71
+    },
+    {
+     "verdict": "未決",
+     "from": 0.22028362608853058,
+     "to": 0.22037632510819094,
+     "cells": 927
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.22037632510819094,
+     "to": 0.5,
+     "cells": 1706,
+     "t_after_max": 2.786
+    }
+   ],
+   "cells_tried": 10230,
+   "seconds": 9142.0,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:14:13-14",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.1999999999998181
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.1999999999998181,
+     "cells": 1263,
+     "t_after_max": 16.23,
+     "max_sep_deg": 90.85
+    }
+   ],
+   "cells_tried": 1412,
+   "seconds": 1019.0,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:14:13-14",
+   "damp": "0.5",
+   "range": [
+    0.25,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.25,
+     "to": 0.5,
+     "cells": 1259,
+     "t_after_max": 0.989
+    }
+   ],
+   "cells_tried": 1259,
+   "seconds": 207.4,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:14:14-15",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.1999999999998181
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.1999999999998181,
+     "cells": 1297,
+     "t_after_max": 16.098,
+     "max_sep_deg": 91.05
+    }
+   ],
+   "cells_tried": 1472,
+   "seconds": 1032.8,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:14:14-15",
+   "damp": "0.5",
+   "range": [
+    0.25,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.25,
+     "to": 0.5,
+     "cells": 1259,
+     "t_after_max": 0.928
+    }
+   ],
+   "cells_tried": 1259,
+   "seconds": 204.2,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:14:4-14",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.2405089426856648,
+     "cells": 6199,
+     "t_after_max": 18.132,
+     "max_sep_deg": 148.4
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2405089426856648,
+     "to": 0.24050914268354973,
+     "cells": 2
+    },
+    {
+     "verdict": "安定",
+     "from": 0.24050914268354973,
+     "to": 0.24050964267826203,
+     "cells": 5,
+     "t_after_max": 18.096,
+     "max_sep_deg": 148.45
+    },
+    {
+     "verdict": "未決",
+     "from": 0.24050964267826203,
+     "to": 0.24060074171484302,
+     "cells": 911
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.24060074171484302,
+     "to": 0.5,
+     "cells": 1593,
+     "t_after_max": 3.131
+    }
+   ],
+   "cells_tried": 11594,
+   "seconds": 11721.8,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:15:14-15",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.1999999999998181
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.1999999999998181,
+     "cells": 1225,
+     "t_after_max": 16.027,
+     "max_sep_deg": 101.6
+    }
+   ],
+   "cells_tried": 1377,
+   "seconds": 964.3,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:15:14-15",
+   "damp": "0.5",
+   "range": [
+    0.25,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.25,
+     "to": 0.5,
+     "cells": 1265,
+     "t_after_max": 1.69
+    }
+   ],
+   "cells_tried": 1273,
+   "seconds": 290.8,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:15:15-16",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.1999999999998181
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.1999999999998181,
+     "cells": 1226,
+     "t_after_max": 15.474,
+     "max_sep_deg": 101.07
+    }
+   ],
+   "cells_tried": 1365,
+   "seconds": 949.0,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:15:15-16",
+   "damp": "0.5",
+   "range": [
+    0.25,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.25,
+     "to": 0.5,
+     "cells": 1265,
+     "t_after_max": 1.473
+    }
+   ],
+   "cells_tried": 1273,
+   "seconds": 111.5,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:16:15-16",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.1499999999996362
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.1499999999996362,
+     "cells": 1074,
+     "t_after_max": 15.519,
+     "max_sep_deg": 101.21
+    }
+   ],
+   "cells_tried": 1262,
+   "seconds": 355.9,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:16:15-16",
+   "damp": "0.5",
+   "range": [
+    0.1999999999998181,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.1999999999998181,
+     "to": 0.5,
+     "cells": 1521,
+     "t_after_max": 1.233
+    }
+   ],
+   "cells_tried": 1531,
+   "seconds": 118.6,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:16:16-17",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.1499999999996362
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.1499999999996362,
+     "cells": 2435,
+     "t_after_max": 16.904,
+     "max_sep_deg": 120.63
+    }
+   ],
+   "cells_tried": 3091,
+   "seconds": 1120.9,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:16:16-17",
+   "damp": "0.5",
+   "range": [
+    0.1999999999998181,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.1999999999998181,
+     "to": 0.5,
+     "cells": 1511,
+     "t_after_max": 0.993
+    }
+   ],
+   "cells_tried": 1511,
+   "seconds": 113.8,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:16:16-21",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.17391122297522088,
+     "cells": 6290,
+     "t_after_max": 18.596,
+     "max_sep_deg": 151.05
+    },
+    {
+     "verdict": "未決",
+     "from": 0.17391122297522088,
+     "to": 0.17391162297099072,
+     "cells": 4
+    },
+    {
+     "verdict": "安定",
+     "from": 0.17391162297099072,
+     "to": 0.1739119229678181,
+     "cells": 3,
+     "t_after_max": 18.471,
+     "max_sep_deg": 151.07
+    },
+    {
+     "verdict": "未決",
+     "from": 0.1739119229678181,
+     "to": 0.17402502177174028,
+     "cells": 1131
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.17402502177174028,
+     "to": 0.17403346856372082,
+     "cells": 83,
+     "t_after_max": 3.471
+    },
+    {
+     "verdict": "未決",
+     "from": 0.17403346856372082,
+     "to": 0.1740452684389311,
+     "cells": 118
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.1740452684389311,
+     "to": 0.5,
+     "cells": 1894,
+     "t_after_max": 2.972
+    }
+   ],
+   "cells_tried": 12487,
+   "seconds": 5268.4,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:16:16-24",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.18844852015536162,
+     "cells": 5832,
+     "t_after_max": 17.858,
+     "max_sep_deg": 155.82
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18844852015536162,
+     "to": 0.18844872015324654,
+     "cells": 2
+    },
+    {
+     "verdict": "安定",
+     "from": 0.18844872015324654,
+     "to": 0.18844912014901638,
+     "cells": 4,
+     "t_after_max": 17.475,
+     "max_sep_deg": 155.84
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18844912014901638,
+     "to": 0.18844922014795884,
+     "cells": 1
+    },
+    {
+     "verdict": "安定",
+     "from": 0.18844922014795884,
+     "to": 0.1884498201416136,
+     "cells": 6,
+     "t_after_max": 17.68,
+     "max_sep_deg": 155.87
+    },
+    {
+     "verdict": "未決",
+     "from": 0.1884498201416136,
+     "to": 0.188519919400278,
+     "cells": 701
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.188519919400278,
+     "to": 0.18853248812956735,
+     "cells": 48,
+     "t_after_max": 2.862
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18853248812956735,
+     "to": 0.18853478810524393,
+     "cells": 23
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.18853478810524393,
+     "to": 0.5,
+     "cells": 1739,
+     "t_after_max": 2.515
+    }
+   ],
+   "cells_tried": 10989,
+   "seconds": 4070.7,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:17:16-17",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.1499999999996362
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.1499999999996362,
+     "cells": 966,
+     "t_after_max": 15.372,
+     "max_sep_deg": 92.33
+    }
+   ],
+   "cells_tried": 1108,
+   "seconds": 306.9,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:17:16-17",
+   "damp": "0.5",
+   "range": [
+    0.1999999999998181,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.1999999999998181,
+     "to": 0.5,
+     "cells": 1511,
+     "t_after_max": 1.434
+    }
+   ],
+   "cells_tried": 1511,
+   "seconds": 118.5,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:17:17-18",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.2069382467698233,
+     "cells": 5603,
+     "t_after_max": 17.646,
+     "max_sep_deg": 151.01
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2069382467698233,
+     "to": 0.20699554616385285,
+     "cells": 573
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.20699554616385285,
+     "to": 0.5,
+     "cells": 1704,
+     "t_after_max": 2.869
+    }
+   ],
+   "cells_tried": 10415,
+   "seconds": 3857.7,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:17:17-27",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.21168604206013697,
+     "cells": 6141,
+     "t_after_max": 18.083,
+     "max_sep_deg": 155.5
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21168604206013697,
+     "to": 0.21176624121198984,
+     "cells": 802
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21176624121198984,
+     "to": 0.5,
+     "cells": 1689,
+     "t_after_max": 2.947
+    }
+   ],
+   "cells_tried": 11482,
+   "seconds": 4575.7,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:18:17-18",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.24752160345906304,
+     "cells": 6041,
+     "t_after_max": 17.761,
+     "max_sep_deg": 151.99
+    },
+    {
+     "verdict": "未決",
+     "from": 0.24752160345906304,
+     "to": 0.24759350269869174,
+     "cells": 719
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.24759350269869174,
+     "to": 0.24760790070740768,
+     "cells": 52,
+     "t_after_max": 2.913
+    },
+    {
+     "verdict": "未決",
+     "from": 0.24760790070740768,
+     "to": 0.2476101006841418,
+     "cells": 22
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2476101006841418,
+     "to": 0.5,
+     "cells": 1419,
+     "t_after_max": 2.568
+    }
+   ],
+   "cells_tried": 10905,
+   "seconds": 4230.2,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:18:3-18",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.2519833545793517,
+     "cells": 6176,
+     "t_after_max": 17.828,
+     "max_sep_deg": 152.37
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2519833545793517,
+     "to": 0.25204365394165507,
+     "cells": 603
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.25204365394165507,
+     "to": 0.25205450120301975,
+     "cells": 45,
+     "t_after_max": 2.862
+    },
+    {
+     "verdict": "未決",
+     "from": 0.25205450120301975,
+     "to": 0.2520569011776388,
+     "cells": 24
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2520569011776388,
+     "to": 0.5,
+     "cells": 1409,
+     "t_after_max": 2.542
+    }
+   ],
+   "cells_tried": 10923,
+   "seconds": 10832.2,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:1:1-2",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.5,
+     "cells": 2575,
+     "t_after_max": 14.819,
+     "max_sep_deg": 89.59
+    }
+   ],
+   "cells_tried": 2631,
+   "seconds": 1660.4,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:1:1-39",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.5,
+     "cells": 2518,
+     "t_after_max": 14.671,
+     "max_sep_deg": 89.79
+    }
+   ],
+   "cells_tried": 2518,
+   "seconds": 1438.6,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:21:16-21",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.2180394764372977,
+     "cells": 5961,
+     "t_after_max": 18.719,
+     "max_sep_deg": 150.1
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2180394764372977,
+     "to": 0.2180407764235497,
+     "cells": 13
+    },
+    {
+     "verdict": "安定",
+     "from": 0.2180407764235497,
+     "to": 0.21804287640134135,
+     "cells": 21,
+     "t_after_max": 18.684,
+     "max_sep_deg": 150.25
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21804287640134135,
+     "to": 0.21816037515873177,
+     "cells": 1175
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21816037515873177,
+     "to": 0.21816214713999216,
+     "cells": 17,
+     "t_after_max": 3.54
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21816214713999216,
+     "to": 0.21816234713787708,
+     "cells": 2
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21816234713787708,
+     "to": 0.21816612853854167,
+     "cells": 36,
+     "t_after_max": 3.441
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21816612853854167,
+     "to": 0.2181663285364266,
+     "cells": 2
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2181663285364266,
+     "to": 0.21816825251607952,
+     "cells": 19,
+     "t_after_max": 3.323
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21816825251607952,
+     "to": 0.2181815523754267,
+     "cells": 133
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2181815523754267,
+     "to": 0.5,
+     "cells": 1666,
+     "t_after_max": 3.063
+    }
+   ],
+   "cells_tried": 11798,
+   "seconds": 4993.4,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:21:21-22",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.18056034566325252,
+     "cells": 6141,
+     "t_after_max": 17.69,
+     "max_sep_deg": 130.81
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18056034566325252,
+     "to": 0.18068924430008337,
+     "cells": 1289
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.18068924430008337,
+     "to": 0.18069059228582773,
+     "cells": 13,
+     "t_after_max": 3.844
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18069059228582773,
+     "to": 0.18069329225727415,
+     "cells": 27
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.18069329225727415,
+     "to": 0.18069400424974447,
+     "cells": 7,
+     "t_after_max": 3.707
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18069400424974447,
+     "to": 0.18070850409640116,
+     "cells": 145
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.18070850409640116,
+     "to": 0.18071030407736544,
+     "cells": 18,
+     "t_after_max": 3.431
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18071030407736544,
+     "to": 0.1807109040710202,
+     "cells": 6
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.1807109040710202,
+     "to": 0.5,
+     "cells": 2068,
+     "t_after_max": 3.422
+    }
+   ],
+   "cells_tried": 12658,
+   "seconds": 6528.0,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:22:21-22",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.16456356734670408,
+     "cells": 5451,
+     "t_after_max": 17.647,
+     "max_sep_deg": 131.51
+    },
+    {
+     "verdict": "未決",
+     "from": 0.16456356734670408,
+     "to": 0.16470706582913408,
+     "cells": 1435
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.16470706582913408,
+     "to": 0.5,
+     "cells": 2131,
+     "t_after_max": 3.412
+    }
+   ],
+   "cells_tried": 11617,
+   "seconds": 5775.8,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:22:22-23",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.2316641593361055,
+     "cells": 5878,
+     "t_after_max": 18.757,
+     "max_sep_deg": 153.33
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2316641593361055,
+     "to": 0.23166435933399043,
+     "cells": 2
+    },
+    {
+     "verdict": "安定",
+     "from": 0.23166435933399043,
+     "to": 0.2316644593329329,
+     "cells": 1,
+     "t_after_max": 18.657,
+     "max_sep_deg": 153.34
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2316644593329329,
+     "to": 0.23179955790419626,
+     "cells": 1351
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.23179955790419626,
+     "to": 0.23181028467206488,
+     "cells": 104,
+     "t_after_max": 3.43
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23181028467206488,
+     "to": 0.23181138466043194,
+     "cells": 11
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.23181138466043194,
+     "to": 0.23181238464985654,
+     "cells": 10,
+     "t_after_max": 3.127
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23181238464985654,
+     "to": 0.23182328453458467,
+     "cells": 109
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.23182328453458467,
+     "to": 0.5,
+     "cells": 1637,
+     "t_after_max": 2.967
+    }
+   ],
+   "cells_tried": 11808,
+   "seconds": 4741.7,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:23:22-23",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.23448486485813191,
+     "cells": 5713,
+     "t_after_max": 18.667,
+     "max_sep_deg": 153.08
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23448486485813191,
+     "to": 0.23461806344948855,
+     "cells": 1332
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.23461806344948855,
+     "to": 0.2346308497208156,
+     "cells": 121,
+     "t_after_max": 3.43
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2346308497208156,
+     "to": 0.23463174971129774,
+     "cells": 9
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.23463174971129774,
+     "to": 0.23463244970389496,
+     "cells": 7,
+     "t_after_max": 3.084
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23463244970389496,
+     "to": 0.23464154960765882,
+     "cells": 91
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.23464154960765882,
+     "to": 0.5,
+     "cells": 1626,
+     "t_after_max": 2.965
+    }
+   ],
+   "cells_tried": 11529,
+   "seconds": 8945.8,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:23:23-24",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.21611597370156233,
+     "cells": 5752,
+     "t_after_max": 18.532,
+     "max_sep_deg": 146.73
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21611597370156233,
+     "to": 0.21623717241982376,
+     "cells": 1212
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21623717241982376,
+     "to": 0.21623902040028042,
+     "cells": 18,
+     "t_after_max": 3.562
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21623902040028042,
+     "to": 0.21623912039922288,
+     "cells": 1
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21623912039922288,
+     "to": 0.21624598832659103,
+     "cells": 67,
+     "t_after_max": 3.461
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21624598832659103,
+     "to": 0.21624698831601563,
+     "cells": 10
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21624698831601563,
+     "to": 0.21624838830121007,
+     "cells": 14,
+     "t_after_max": 3.265
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21624838830121007,
+     "to": 0.21625918818699574,
+     "cells": 108
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21625918818699574,
+     "to": 0.5,
+     "cells": 1748,
+     "t_after_max": 3.079
+    }
+   ],
+   "cells_tried": 11656,
+   "seconds": 11753.4,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:24:16-24",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.22563417418950849,
+     "cells": 6043,
+     "t_after_max": 17.702,
+     "max_sep_deg": 156.89
+    },
+    {
+     "verdict": "未決",
+     "from": 0.22563417418950849,
+     "to": 0.22570087348412926,
+     "cells": 667
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.22570087348412926,
+     "to": 0.2257141374566345,
+     "cells": 52,
+     "t_after_max": 2.921
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2257141374566345,
+     "to": 0.22571493744817417,
+     "cells": 8
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.22571493744817417,
+     "to": 0.5,
+     "cells": 1542,
+     "t_after_max": 2.562
+    }
+   ],
+   "cells_tried": 10917,
+   "seconds": 4157.8,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:24:23-24",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.2103281476529446,
+     "cells": 6580,
+     "t_after_max": 18.481,
+     "max_sep_deg": 151.71
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2103281476529446,
+     "to": 0.21032834765082953,
+     "cells": 2
+    },
+    {
+     "verdict": "安定",
+     "from": 0.21032834765082953,
+     "to": 0.210328447649772,
+     "cells": 1,
+     "t_after_max": 18.441,
+     "max_sep_deg": 151.68
+    },
+    {
+     "verdict": "未決",
+     "from": 0.210328447649772,
+     "to": 0.21045334632890444,
+     "cells": 1249
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21045334632890444,
+     "to": 0.21045435831820214,
+     "cells": 10,
+     "t_after_max": 3.523
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21045435831820214,
+     "to": 0.21045525830868428,
+     "cells": 9
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21045525830868428,
+     "to": 0.2104589931504961,
+     "cells": 36,
+     "t_after_max": 3.443
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2104589931504961,
+     "to": 0.21045919314838102,
+     "cells": 2
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21045919314838102,
+     "to": 0.21046180512075807,
+     "cells": 26,
+     "t_after_max": 3.325
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21046180512075807,
+     "to": 0.2104635051027799,
+     "cells": 17
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2104635051027799,
+     "to": 0.2104640050974922,
+     "cells": 5,
+     "t_after_max": 3.245
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2104640050974922,
+     "to": 0.21047610496952984,
+     "cells": 121
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21047610496952984,
+     "to": 0.5,
+     "cells": 1740,
+     "t_after_max": 3.048
+    }
+   ],
+   "cells_tried": 12931,
+   "seconds": 14396.4,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:25:2-25",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.15178209935402265,
+     "cells": 5428,
+     "t_after_max": 18.111,
+     "max_sep_deg": 139.8
+    },
+    {
+     "verdict": "未決",
+     "from": 0.15178209935402265,
+     "to": 0.15196049746737117,
+     "cells": 1784
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.15196049746737117,
+     "to": 0.5,
+     "cells": 2325,
+     "t_after_max": 3.816
+    }
+   ],
+   "cells_tried": 12466,
+   "seconds": 11797.3,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:25:25-26",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.22207309807618003,
+     "cells": 6239,
+     "t_after_max": 18.923,
+     "max_sep_deg": 151.24
+    },
+    {
+     "verdict": "未決",
+     "from": 0.22207309807618003,
+     "to": 0.22219709676483035,
+     "cells": 1240
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.22219709676483035,
+     "to": 0.5,
+     "cells": 1810,
+     "t_after_max": 3.507
+    }
+   ],
+   "cells_tried": 12234,
+   "seconds": 14258.4,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:26:25-26",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.1408045570296963,
+     "cells": 2580,
+     "t_after_max": 15.478,
+     "max_sep_deg": 120.64
+    },
+    {
+     "verdict": "未決",
+     "from": 0.1408045570296963,
+     "to": 0.14086205642161076,
+     "cells": 575
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.14086205642161076,
+     "to": 0.5,
+     "cells": 2018,
+     "t_after_max": 2.894
+    }
+   ],
+   "cells_tried": 6343,
+   "seconds": 4081.4,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:26:26-27",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.15317518256233598,
+     "cells": 3405,
+     "t_after_max": 15.646,
+     "max_sep_deg": 114.57
+    },
+    {
+     "verdict": "未決",
+     "from": 0.15317518256233598,
+     "to": 0.15321838210547867,
+     "cells": 432
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.15321838210547867,
+     "to": 0.15322549944357888,
+     "cells": 44,
+     "t_after_max": 2.825
+    },
+    {
+     "verdict": "未決",
+     "from": 0.15322549944357888,
+     "to": 0.15322859941079514,
+     "cells": 31
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.15322859941079514,
+     "to": 0.5,
+     "cells": 1865,
+     "t_after_max": 2.381
+    }
+   ],
+   "cells_tried": 7229,
+   "seconds": 5006.6,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
    "id": "ne39:26:26-28",
    "damp": "0.5",
    "range": [
-    0.1499999999996362,
+    0.0,
     0.5
    ],
    "runs": [
     {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.11370047514901671,
+     "cells": 2288,
+     "t_after_max": 14.843,
+     "max_sep_deg": 90.94
+    },
+    {
+     "verdict": "未決",
+     "from": 0.11370047514901671,
+     "to": 0.1137431746974471,
+     "cells": 427
+    },
+    {
      "verdict": "脱調",
-     "from": 0.1499999999996362,
+     "from": 0.1137431746974471,
+     "to": 0.11375623214371444,
+     "cells": 66,
+     "t_after_max": 3.18
+    },
+    {
+     "verdict": "未決",
+     "from": 0.11375623214371444,
+     "to": 0.1137588321162184,
+     "cells": 26
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.1137588321162184,
      "to": 0.5,
-     "cells": 1763,
-     "t_after_max": 0.887
+     "cells": 2098,
+     "t_after_max": 2.679
     }
    ],
-   "cells_tried": 1763,
-   "seconds": 230.1,
+   "cells_tried": 5956,
+   "seconds": 3444.1,
    "data": "95eda749b2d8afb7",
    "code": "f444d0607e4eb1a9",
    "poly_degree": 5,
@@ -6123,43 +8081,188 @@
    "damp": "0.5",
    "range": [
     0.0,
-    0.0500000000001819
+    0.5
    ],
    "runs": [
     {
      "verdict": "安定",
      "from": 0.0,
-     "to": 0.0500000000001819,
-     "cells": 252,
-     "t_after_max": 11.026,
-     "max_sep_deg": 35.01
+     "to": 0.0964391677216554,
+     "cells": 2241,
+     "t_after_max": 14.708,
+     "max_sep_deg": 80.24
+    },
+    {
+     "verdict": "未決",
+     "from": 0.0964391677216554,
+     "to": 0.09644446766560577,
+     "cells": 53
+    },
+    {
+     "verdict": "安定",
+     "from": 0.09644446766560577,
+     "to": 0.09644746763387957,
+     "cells": 30,
+     "t_after_max": 14.813,
+     "max_sep_deg": 80.05
+    },
+    {
+     "verdict": "未決",
+     "from": 0.09644746763387957,
+     "to": 0.09644756763282203,
+     "cells": 1
+    },
+    {
+     "verdict": "安定",
+     "from": 0.09644756763282203,
+     "to": 0.09644766763176449,
+     "cells": 1,
+     "t_after_max": 14.716,
+     "max_sep_deg": 80.05
+    },
+    {
+     "verdict": "未決",
+     "from": 0.09644766763176449,
+     "to": 0.09644776763070695,
+     "cells": 1
+    },
+    {
+     "verdict": "安定",
+     "from": 0.09644776763070695,
+     "to": 0.09644786762964941,
+     "cells": 1,
+     "t_after_max": 14.827,
+     "max_sep_deg": 80.05
+    },
+    {
+     "verdict": "未決",
+     "from": 0.09644786762964941,
+     "to": 0.09648146727431595,
+     "cells": 336
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.09648146727431595,
+     "to": 0.09649535449443647,
+     "cells": 52,
+     "t_after_max": 3.363
+    },
+    {
+     "verdict": "未決",
+     "from": 0.09649535449443647,
+     "to": 0.09649865445953765,
+     "cells": 33
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.09649865445953765,
+     "to": 0.5,
+     "cells": 2232,
+     "t_after_max": 2.842
     }
    ],
-   "cells_tried": 252,
-   "seconds": 131.6,
+   "cells_tried": 6091,
+   "seconds": 3524.2,
    "data": "95eda749b2d8afb7",
    "code": "f444d0607e4eb1a9",
    "poly_degree": 5,
    "wmin": 1e-07
   },
   {
-   "id": "ne39:26:26-29",
+   "id": "ne39:27:17-27",
    "damp": "0.5",
    "range": [
-    0.1000000000003638,
+    0.0,
     0.5
    ],
    "runs": [
     {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.20205392736443173,
+     "cells": 3706,
+     "t_after_max": 15.904,
+     "max_sep_deg": 125.96
+    },
+    {
+     "verdict": "未決",
+     "from": 0.20205392736443173,
+     "to": 0.20210612681239581,
+     "cells": 522
+    },
+    {
      "verdict": "脱調",
-     "from": 0.1000000000003638,
+     "from": 0.20210612681239581,
+     "to": 0.20211553435638052,
+     "cells": 49,
+     "t_after_max": 2.916
+    },
+    {
+     "verdict": "未決",
+     "from": 0.20211553435638052,
+     "to": 0.2021178343320571,
+     "cells": 23
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2021178343320571,
      "to": 0.5,
-     "cells": 2014,
-     "t_after_max": 1.566
+     "cells": 1654,
+     "t_after_max": 2.467
     }
    ],
-   "cells_tried": 2014,
-   "seconds": 261.8,
+   "cells_tried": 7486,
+   "seconds": 2034.2,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:27:26-27",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.2094484021408789,
+     "cells": 3425,
+     "t_after_max": 15.978,
+     "max_sep_deg": 127.0
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2094484021408789,
+     "to": 0.2095003015920156,
+     "cells": 519
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2095003015920156,
+     "to": 0.20950923047803371,
+     "cells": 46,
+     "t_after_max": 2.886
+    },
+    {
+     "verdict": "未決",
+     "from": 0.20950923047803371,
+     "to": 0.20951143045476783,
+     "cells": 22
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.20951143045476783,
+     "to": 0.5,
+     "cells": 1594,
+     "t_after_max": 2.445
+    }
+   ],
+   "cells_tried": 6917,
+   "seconds": 5365.9,
    "data": "95eda749b2d8afb7",
    "code": "f444d0607e4eb1a9",
    "poly_degree": 5,
@@ -6170,43 +8273,60 @@
    "damp": "0.5",
    "range": [
     0.0,
-    0.1000000000003638
+    0.5
    ],
    "runs": [
     {
      "verdict": "安定",
      "from": 0.0,
-     "to": 0.1000000000003638,
-     "cells": 521,
-     "t_after_max": 12.944,
-     "max_sep_deg": 62.48
-    }
-   ],
-   "cells_tried": 540,
-   "seconds": 259.0,
-   "data": "95eda749b2d8afb7",
-   "code": "f444d0607e4eb1a9",
-   "poly_degree": 5,
-   "wmin": 1e-07
-  },
-  {
-   "id": "ne39:28:26-28",
-   "damp": "0.5",
-   "range": [
-    0.1499999999996362,
-    0.5
-   ],
-   "runs": [
+     "to": 0.11644965355480963,
+     "cells": 2502,
+     "t_after_max": 14.607,
+     "max_sep_deg": 92.0
+    },
+    {
+     "verdict": "未決",
+     "from": 0.11644965355480963,
+     "to": 0.11644975355375209,
+     "cells": 1
+    },
+    {
+     "verdict": "安定",
+     "from": 0.11644975355375209,
+     "to": 0.11644985355269455,
+     "cells": 1,
+     "t_after_max": 14.6,
+     "max_sep_deg": 91.88
+    },
+    {
+     "verdict": "未決",
+     "from": 0.11644985355269455,
+     "to": 0.1164896531317936,
+     "cells": 398
+    },
     {
      "verdict": "脱調",
-     "from": 0.1499999999996362,
+     "from": 0.1164896531317936,
+     "to": 0.11650098874997639,
+     "cells": 57,
+     "t_after_max": 3.16
+    },
+    {
+     "verdict": "未決",
+     "from": 0.11650098874997639,
+     "to": 0.11650388871930772,
+     "cells": 29
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.11650388871930772,
      "to": 0.5,
-     "cells": 1763,
-     "t_after_max": 0.854
+     "cells": 2084,
+     "t_after_max": 2.677
     }
    ],
-   "cells_tried": 1763,
-   "seconds": 216.8,
+   "cells_tried": 6221,
+   "seconds": 3439.9,
    "data": "95eda749b2d8afb7",
    "code": "f444d0607e4eb1a9",
    "poly_degree": 5,
@@ -6371,6 +8491,1139 @@
    ],
    "cells_tried": 6133,
    "seconds": 2766.1,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:2:1-2",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.17181233880364744,
+     "cells": 4068,
+     "t_after_max": 16.85,
+     "max_sep_deg": 103.81
+    },
+    {
+     "verdict": "未決",
+     "from": 0.17181233880364744,
+     "to": 0.1719062378106173,
+     "cells": 939
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.1719062378106173,
+     "to": 0.171920774049795,
+     "cells": 128,
+     "t_after_max": 4.877
+    },
+    {
+     "verdict": "未決",
+     "from": 0.171920774049795,
+     "to": 0.17193607388799137,
+     "cells": 153
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.17193607388799137,
+     "to": 0.5,
+     "cells": 2206,
+     "t_after_max": 4.246
+    }
+   ],
+   "cells_tried": 9610,
+   "seconds": 7877.4,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:2:2-25",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.20610400029818265,
+     "cells": 6818,
+     "t_after_max": 18.973,
+     "max_sep_deg": 141.98
+    },
+    {
+     "verdict": "未決",
+     "from": 0.20610400029818265,
+     "to": 0.206245398802821,
+     "cells": 1414
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.206245398802821,
+     "to": 0.5,
+     "cells": 2081,
+     "t_after_max": 3.874
+    }
+   ],
+   "cells_tried": 13803,
+   "seconds": 15585.1,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:2:2-3",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.266657778129229,
+     "cells": 6253,
+     "t_after_max": 18.184,
+     "max_sep_deg": 154.16
+    },
+    {
+     "verdict": "未決",
+     "from": 0.266657778129229,
+     "to": 0.266774976889792,
+     "cells": 1172
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.266774976889792,
+     "to": 0.5,
+     "cells": 1371,
+     "t_after_max": 3.114
+    }
+   ],
+   "cells_tried": 11599,
+   "seconds": 13041.6,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:39:1-39",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.43587264153393335,
+     "cells": 6166,
+     "t_after_max": 17.176,
+     "max_sep_deg": 130.89
+    },
+    {
+     "verdict": "未決",
+     "from": 0.43587264153393335,
+     "to": 0.43603033986619266,
+     "cells": 1577
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.43603033986619266,
+     "to": 0.5,
+     "cells": 1200,
+     "t_after_max": 4.704
+    }
+   ],
+   "cells_tried": 11492,
+   "seconds": 11804.6,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:39:9-39",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.5,
+     "cells": 3471,
+     "t_after_max": 16.719,
+     "max_sep_deg": 133.33
+    }
+   ],
+   "cells_tried": 3897,
+   "seconds": 3517.9,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:3:2-3",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.24560392503826733,
+     "cells": 6895,
+     "t_after_max": 17.805,
+     "max_sep_deg": 155.52
+    },
+    {
+     "verdict": "未決",
+     "from": 0.24560392503826733,
+     "to": 0.24571872382421134,
+     "cells": 1148
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.24571872382421134,
+     "to": 0.5,
+     "cells": 1524,
+     "t_after_max": 3.194
+    }
+   ],
+   "cells_tried": 12805,
+   "seconds": 14685.3,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:3:3-18",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.2532104148558574,
+     "cells": 6389,
+     "t_after_max": 18.066,
+     "max_sep_deg": 152.64
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2532104148558574,
+     "to": 0.25321051485479984,
+     "cells": 1
+    },
+    {
+     "verdict": "安定",
+     "from": 0.25321051485479984,
+     "to": 0.25321071485268476,
+     "cells": 2,
+     "t_after_max": 18.018,
+     "max_sep_deg": 152.65
+    },
+    {
+     "verdict": "未決",
+     "from": 0.25321071485268476,
+     "to": 0.2532111148484546,
+     "cells": 4
+    },
+    {
+     "verdict": "安定",
+     "from": 0.2532111148484546,
+     "to": 0.2532118148410518,
+     "cells": 7,
+     "t_after_max": 17.929,
+     "max_sep_deg": 152.7
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2532118148410518,
+     "to": 0.2532778141430754,
+     "cells": 660
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2532778141430754,
+     "to": 0.2532938343629212,
+     "cells": 55,
+     "t_after_max": 2.933
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2532938343629212,
+     "to": 0.25329493435128825,
+     "cells": 11
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.25329493435128825,
+     "to": 0.5,
+     "cells": 1422,
+     "t_after_max": 2.577
+    }
+   ],
+   "cells_tried": 11374,
+   "seconds": 11603.2,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:3:3-4",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.24240084502071113,
+     "cells": 5356,
+     "t_after_max": 17.227,
+     "max_sep_deg": 137.49
+    },
+    {
+     "verdict": "未決",
+     "from": 0.24240084502071113,
+     "to": 0.2424635443576335,
+     "cells": 627
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2424635443576335,
+     "to": 0.5,
+     "cells": 1522,
+     "t_after_max": 2.82
+    }
+   ],
+   "cells_tried": 9884,
+   "seconds": 9120.0,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:4:3-4",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.21122163741983968,
+     "cells": 5054,
+     "t_after_max": 17.14,
+     "max_sep_deg": 141.6
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21122163741983968,
+     "to": 0.2112907366890795,
+     "cells": 691
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2112907366890795,
+     "to": 0.21130300756612996,
+     "cells": 49,
+     "t_after_max": 2.775
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21130300756612996,
+     "to": 0.21130530754180654,
+     "cells": 23
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21130530754180654,
+     "to": 0.5,
+     "cells": 1637,
+     "t_after_max": 2.422
+    }
+   ],
+   "cells_tried": 9752,
+   "seconds": 8400.7,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:4:4-14",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.23015518161719228,
+     "cells": 6299,
+     "t_after_max": 18.344,
+     "max_sep_deg": 147.34
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23015518161719228,
+     "to": 0.23024218069713243,
+     "cells": 870
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.23024218069713243,
+     "to": 0.5,
+     "cells": 1681,
+     "t_after_max": 3.133
+    }
+   ],
+   "cells_tried": 11811,
+   "seconds": 11785.8,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:4:4-5",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.2187706755785257,
+     "cells": 5113,
+     "t_after_max": 17.237,
+     "max_sep_deg": 143.68
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2187706755785257,
+     "to": 0.21881867507090647,
+     "cells": 480
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.21881867507090647,
+     "to": 0.21882767438819428,
+     "cells": 39,
+     "t_after_max": 2.63
+    },
+    {
+     "verdict": "未決",
+     "from": 0.21882767438819428,
+     "to": 0.2188303743596407,
+     "cells": 27
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2188303743596407,
+     "to": 0.5,
+     "cells": 1569,
+     "t_after_max": 2.301
+    }
+   ],
+   "cells_tried": 9466,
+   "seconds": 8235.6,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:5:4-5",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.18620049072706024,
+     "cells": 4118,
+     "t_after_max": 16.821,
+     "max_sep_deg": 140.18
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18620049072706024,
+     "to": 0.18625219018031203,
+     "cells": 517
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.18625219018031203,
+     "to": 0.18625913000323635,
+     "cells": 33,
+     "t_after_max": 2.481
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18625913000323635,
+     "to": 0.1862610299831431,
+     "cells": 19
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.1862610299831431,
+     "to": 0.5,
+     "cells": 1717,
+     "t_after_max": 2.14
+    }
+   ],
+   "cells_tried": 8166,
+   "seconds": 6200.0,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:5:5-6",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.19307044962260989,
+     "cells": 5004,
+     "t_after_max": 18.186,
+     "max_sep_deg": 148.93
+    },
+    {
+     "verdict": "未決",
+     "from": 0.19307044962260989,
+     "to": 0.1931862483979785,
+     "cells": 1158
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.1931862483979785,
+     "to": 0.5,
+     "cells": 1967,
+     "t_after_max": 3.171
+    }
+   ],
+   "cells_tried": 10509,
+   "seconds": 9314.1,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:5:5-8",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.20113764741927298,
+     "cells": 5474,
+     "t_after_max": 18.31,
+     "max_sep_deg": 142.01
+    },
+    {
+     "verdict": "未決",
+     "from": 0.20113764741927298,
+     "to": 0.20126034612167132,
+     "cells": 1227
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.20126034612167132,
+     "to": 0.5,
+     "cells": 1885,
+     "t_after_max": 3.18
+    }
+   ],
+   "cells_tried": 11272,
+   "seconds": 10300.0,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:6:5-6",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.184218739712378,
+     "cells": 4822,
+     "t_after_max": 18.091,
+     "max_sep_deg": 149.64
+    },
+    {
+     "verdict": "未決",
+     "from": 0.184218739712378,
+     "to": 0.1842190397092054,
+     "cells": 3
+    },
+    {
+     "verdict": "安定",
+     "from": 0.1842190397092054,
+     "to": 0.18421913970814785,
+     "cells": 1,
+     "t_after_max": 18.005,
+     "max_sep_deg": 149.65
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18421913970814785,
+     "to": 0.18421943970497523,
+     "cells": 3
+    },
+    {
+     "verdict": "安定",
+     "from": 0.18421943970497523,
+     "to": 0.18421963970286015,
+     "cells": 2,
+     "t_after_max": 18.032,
+     "max_sep_deg": 149.66
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18421963970286015,
+     "to": 0.18421983970074507,
+     "cells": 2
+    },
+    {
+     "verdict": "安定",
+     "from": 0.18421983970074507,
+     "to": 0.18422033969545737,
+     "cells": 5,
+     "t_after_max": 18.039,
+     "max_sep_deg": 149.68
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18422033969545737,
+     "to": 0.1843323385110125,
+     "cells": 1120
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.1843323385110125,
+     "to": 0.5,
+     "cells": 1911,
+     "t_after_max": 3.081
+    }
+   ],
+   "cells_tried": 10109,
+   "seconds": 8715.8,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:6:6-11",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.18126569620835653,
+     "cells": 4264,
+     "t_after_max": 17.594,
+     "max_sep_deg": 141.3
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18126569620835653,
+     "to": 0.18134109541097132,
+     "cells": 754
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.18134109541097132,
+     "to": 0.18135260981944157,
+     "cells": 40,
+     "t_after_max": 2.607
+    },
+    {
+     "verdict": "未決",
+     "from": 0.18135260981944157,
+     "to": 0.18135440980040585,
+     "cells": 18
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.18135440980040585,
+     "to": 0.5,
+     "cells": 1742,
+     "t_after_max": 2.234
+    }
+   ],
+   "cells_tried": 8707,
+   "seconds": 7011.4,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:6:6-7",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.19107392622208863,
+     "cells": 5271,
+     "t_after_max": 18.015,
+     "max_sep_deg": 142.04
+    },
+    {
+     "verdict": "未決",
+     "from": 0.19107392622208863,
+     "to": 0.1910740262210311,
+     "cells": 1
+    },
+    {
+     "verdict": "安定",
+     "from": 0.1910740262210311,
+     "to": 0.191074226218916,
+     "cells": 2,
+     "t_after_max": 17.878,
+     "max_sep_deg": 142.05
+    },
+    {
+     "verdict": "未決",
+     "from": 0.191074226218916,
+     "to": 0.19120062488218537,
+     "cells": 1264
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.19120062488218537,
+     "to": 0.5,
+     "cells": 1984,
+     "t_after_max": 3.26
+    }
+   ],
+   "cells_tried": 11172,
+   "seconds": 10061.1,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:7:6-7",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.23209272668918857,
+     "cells": 5362,
+     "t_after_max": 18.087,
+     "max_sep_deg": 141.44
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23209272668918857,
+     "to": 0.23209282668813103,
+     "cells": 1
+    },
+    {
+     "verdict": "安定",
+     "from": 0.23209282668813103,
+     "to": 0.23209332668284333,
+     "cells": 5,
+     "t_after_max": 18.047,
+     "max_sep_deg": 141.45
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23209332668284333,
+     "to": 0.23209372667861317,
+     "cells": 4
+    },
+    {
+     "verdict": "安定",
+     "from": 0.23209372667861317,
+     "to": 0.23209382667755563,
+     "cells": 1,
+     "t_after_max": 18.024,
+     "max_sep_deg": 141.45
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23209382667755563,
+     "to": 0.23221962534717022,
+     "cells": 1258
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.23221962534717022,
+     "to": 0.5,
+     "cells": 1737,
+     "t_after_max": 3.293
+    }
+   ],
+   "cells_tried": 10931,
+   "seconds": 10161.7,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:7:7-8",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.23476510303680698,
+     "cells": 5454,
+     "t_after_max": 18.229,
+     "max_sep_deg": 147.64
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23476510303680698,
+     "to": 0.23476540303363436,
+     "cells": 3
+    },
+    {
+     "verdict": "安定",
+     "from": 0.23476540303363436,
+     "to": 0.23476760301036848,
+     "cells": 22,
+     "t_after_max": 18.15,
+     "max_sep_deg": 147.65
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23476760301036848,
+     "to": 0.23488800173709024,
+     "cells": 1204
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.23488800173709024,
+     "to": 0.5,
+     "cells": 1762,
+     "t_after_max": 3.36
+    }
+   ],
+   "cells_tried": 11128,
+   "seconds": 10116.2,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:8:5-8",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.23036283987403294,
+     "cells": 5392,
+     "t_after_max": 18.339,
+     "max_sep_deg": 142.68
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23036283987403294,
+     "to": 0.2303629398729754,
+     "cells": 1
+    },
+    {
+     "verdict": "安定",
+     "from": 0.2303629398729754,
+     "to": 0.23036303987191786,
+     "cells": 1,
+     "t_after_max": 18.22,
+     "max_sep_deg": 142.68
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23036303987191786,
+     "to": 0.23049233850451856,
+     "cells": 1293
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.23049233850451856,
+     "to": 0.5,
+     "cells": 1717,
+     "t_after_max": 3.202
+    }
+   ],
+   "cells_tried": 11004,
+   "seconds": 10133.8,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:8:7-8",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.23162295066777006,
+     "cells": 5525,
+     "t_after_max": 18.205,
+     "max_sep_deg": 146.73
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23162295066777006,
+     "to": 0.23162305066671252,
+     "cells": 1
+    },
+    {
+     "verdict": "安定",
+     "from": 0.23162305066671252,
+     "to": 0.23162375065930974,
+     "cells": 7,
+     "t_after_max": 18.032,
+     "max_sep_deg": 146.73
+    },
+    {
+     "verdict": "未決",
+     "from": 0.23162375065930974,
+     "to": 0.23174904933421203,
+     "cells": 1253
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.23174904933421203,
+     "to": 0.5,
+     "cells": 1745,
+     "t_after_max": 3.318
+    }
+   ],
+   "cells_tried": 11245,
+   "seconds": 10256.5,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:8:8-9",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.201226259437135,
+     "cells": 5644,
+     "t_after_max": 18.466,
+     "max_sep_deg": 140.07
+    },
+    {
+     "verdict": "未決",
+     "from": 0.201226259437135,
+     "to": 0.20130485860590852,
+     "cells": 786
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.20130485860590852,
+     "to": 0.20130505860379344,
+     "cells": 2,
+     "t_after_max": 4.858
+    },
+    {
+     "verdict": "未決",
+     "from": 0.20130505860379344,
+     "to": 0.2013056585974482,
+     "cells": 6
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2013056585974482,
+     "to": 0.20130625859110296,
+     "cells": 6,
+     "t_after_max": 4.809
+    },
+    {
+     "verdict": "未決",
+     "from": 0.20130625859110296,
+     "to": 0.20130775857523986,
+     "cells": 15
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.20130775857523986,
+     "to": 0.20130805857206724,
+     "cells": 3,
+     "t_after_max": 4.682
+    },
+    {
+     "verdict": "未決",
+     "from": 0.20130805857206724,
+     "to": 0.20131285852130532,
+     "cells": 48
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.20131285852130532,
+     "to": 0.5,
+     "cells": 1806,
+     "t_after_max": 4.477
+    }
+   ],
+   "cells_tried": 10931,
+   "seconds": 11703.8,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:9:8-9",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.45446107507541456,
+     "cells": 6789,
+     "t_after_max": 18.464,
+     "max_sep_deg": 140.46
+    },
+    {
+     "verdict": "未決",
+     "from": 0.45446107507541456,
+     "to": 0.4545951736572533,
+     "cells": 1341
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.4545951736572533,
+     "to": 0.5,
+     "cells": 698,
+     "t_after_max": 5.145
+    }
+   ],
+   "cells_tried": 11722,
+   "seconds": 13693.5,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-07
+  },
+  {
+   "id": "ne39:9:9-39",
+   "damp": "0.5",
+   "range": [
+    0.0,
+    0.4499999999998181
+   ],
+   "runs": [
+    {
+     "verdict": "安定",
+     "from": 0.0,
+     "to": 0.4499999999998181,
+     "cells": 2413,
+     "t_after_max": 15.927,
+     "max_sep_deg": 117.04
+    }
+   ],
+   "cells_tried": 2530,
+   "seconds": 1742.8,
    "data": "95eda749b2d8afb7",
    "code": "f444d0607e4eb1a9",
    "poly_degree": 5,
@@ -7026,28 +10279,3586 @@
  ],
  "windows": [
   {
+   "id": "ne39:10:10-11",
+   "damp": "0.1",
+   "range": [
+    0.20465909842187102,
+    0.20478835462017742
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.20465909842187102,
+     "to": 0.20478835462017742,
+     "cells": 470,
+     "t_after_max": 6.447
+    }
+   ],
+   "cells_tried": 680,
+   "seconds": 1721.6,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-08
+  },
+  {
    "id": "ne39:11:6-11",
    "damp": "0.1",
    "range": [
     0.20134129977486737,
-    0.20136158558671013
+    0.2016658727770846
    ],
    "runs": [
     {
      "verdict": "脱調",
      "from": 0.20134129977486737,
-     "to": 0.20136158558671013,
-     "cells": 21,
+     "to": 0.2016658727770846,
+     "cells": 362,
      "t_after_max": 4.805
     }
    ],
-   "cells_tried": 35,
-   "seconds": 54.1,
+   "cells_tried": 503,
+   "seconds": 785.8,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-08
+  },
+  {
+   "id": "ne39:11:6-11",
+   "damp": "0.1",
+   "range": [
+    0.20180787346725992,
+    0.2018281592791027
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.20180787346725992,
+     "to": 0.2018281592791027,
+     "cells": 176,
+     "t_after_max": 4.868
+    }
+   ],
+   "cells_tried": 244,
+   "seconds": 461.6,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-08
+  },
+  {
+   "id": "ne39:16:16-17",
+   "damp": "0.1",
+   "range": [
+    0.13531747558226925,
+    0.13571156649140903
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.13531747558226925,
+     "to": 0.13571156649140903,
+     "cells": 393,
+     "t_after_max": 4.902
+    }
+   ],
+   "cells_tried": 529,
+   "seconds": 660.9,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-08
+  },
+  {
+   "id": "ne39:16:16-21",
+   "damp": "0.1",
+   "range": [
+    0.14900772351575142,
+    0.14901218976865493
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.14900772351575142,
+     "to": 0.14901218976865493,
+     "cells": 27,
+     "t_after_max": 7.997
+    }
+   ],
+   "cells_tried": 44,
+   "seconds": 150.5,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-08
+  },
+  {
+   "id": "ne39:22:21-22",
+   "damp": "0.1",
+   "range": [
+    0.12943172551968019,
+    0.12972830954186065
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.12943172551968019,
+     "to": 0.12972636895483447,
+     "cells": 2190,
+     "t_after_max": 10.449
+    },
+    {
+     "verdict": "未決",
+     "from": 0.12972636895483447,
+     "to": 0.12972830954186065,
+     "cells": 195
+    }
+   ],
+   "cells_tried": 3145,
+   "seconds": 10738.4,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-08
+  },
+  {
+   "id": "ne39:22:21-22",
+   "damp": "0.1",
+   "range": [
+    0.12976847483059828,
+    0.1316272351614316
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.12976847483059828,
+     "to": 0.1316272351614316,
+     "cells": 2105,
+     "t_after_max": 8.025
+    }
+   ],
+   "cells_tried": 2844,
+   "seconds": 7388.8,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-08
+  },
+  {
+   "id": "ne39:22:21-22",
+   "damp": "0.1",
+   "range": [
+    0.13166657400415716,
+    0.1317061883291899
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.13166657400415716,
+     "to": 0.13169847684730485,
+     "cells": 537,
+     "t_after_max": 10.356
+    },
+    {
+     "verdict": "未決",
+     "from": 0.13169847684730485,
+     "to": 0.13170293639450392,
+     "cells": 446
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.13170293639450392,
+     "to": 0.13170297639044293,
+     "cells": 4,
+     "t_after_max": 10.648
+    },
+    {
+     "verdict": "未決",
+     "from": 0.13170297639044293,
+     "to": 0.1317061883291899,
+     "cells": 322
+    }
+   ],
+   "cells_tried": 1549,
+   "seconds": 5735.1,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-08
+  },
+  {
+   "id": "ne39:22:21-22",
+   "damp": "0.1",
+   "range": [
+    0.13172351959747175,
+    0.13172599549216102
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.13172351959747175,
+     "to": 0.13172599549216102,
+     "cells": 125,
+     "t_after_max": 12.679
+    }
+   ],
+   "cells_tried": 178,
+   "seconds": 678.1,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-08
+  },
+  {
+   "id": "ne39:22:21-22",
+   "damp": "0.1",
+   "range": [
+    0.13184690458274417,
+    0.140410375657666
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.13184690458274417,
+     "to": 0.140410375657666,
+     "cells": 2363,
+     "t_after_max": 6.26
+    }
+   ],
+   "cells_tried": 3148,
+   "seconds": 5097.0,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-08
+  },
+  {
+   "id": "ne39:22:21-22",
+   "damp": "0.1",
+   "range": [
+    0.14059902579538175,
+    0.1408308715253952
+   ],
+   "runs": [
+    {
+     "verdict": "脱調",
+     "from": 0.14059902579538175,
+     "to": 0.1408308715253952,
+     "cells": 1014,
+     "t_after_max": 10.419
+    }
+   ],
+   "cells_tried": 1381,
+   "seconds": 4275.5,
+   "data": "95eda749b2d8afb7",
+   "code": "f444d0607e4eb1a9",
+   "poly_degree": 5,
+   "wmin": 1e-08
+  },
+  {
+   "id": "ne39:22:21-22",
+   "damp": "0.1",
+   "range": [
+    0.14085335086383566,
+    0.14087351615307853
+   ],
+   "runs": [
+    {
+     "verdict": "未決",
+     "from": 0.14085335086383566,
+     "to": 0.14085419077855477,
+     "cells": 84
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.14085419077855477,
+     "to": 0.140854191084145,
+     "cells": 1,
+     "t_after_max": 12.607
+    },
+    {
+     "verdict": "未決",
+     "from": 0.140854191084145,
+     "to": 0.14085539096231514,
+     "cells": 120
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.14085539096231514,
+     "to": 0.14087249431122473,
+     "cells": 964,
+     "t_after_max": 12.86
+    },
+    {
+     "verdict": "未決",
+     "from": 0.14087249431122473,
+     "to": 0.14087267429295025,
+     "cells": 18
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.14087267429295025,
+     "to": 0.1408726759327692,
+     "cells": 2,
+     "t_after_max": 12.876
+    },
+    {
+     "verdict": "未決",
+     "from": 0.1408726759327692,
+     "to": 0.1408735158474883,
+     "cells": 84
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.1408735158474883,
+     "to": 0.14087351615307853,
+     "cells": 1,
+     "t_after_max": 12.923
+    }
+   ],
+   "cells_tried": 1711,
+   "seconds": 6807.8,
    "data": "95eda749b2d8afb7",
    "code": "f444d0607e4eb1a9",
    "poly_degree": 5,
    "wmin": 1e-08
   }
  ],
- "andes": []
+ "andes": [
+  {
+   "id": "ne39:10:10-11",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.2026490984217162,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 115.833,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 112.09631512742281,
+     "t_end": 40.0,
+     "v_err": 2.4972676593293386e-07
+    },
+    {
+     "tc": 0.20472372652147897,
+     "band_ms": 0.1492561982558982,
+     "proof": "脱調",
+     "proof_t": 6.155,
+     "andes": "脱調",
+     "slip": 6.1486315199111825,
+     "max_deg": 363.8952186563344,
+     "t_end": 20.0,
+     "v_err": 4.704755055540133e-07
+    },
+    {
+     "tc": 0.20498029676946317,
+     "band_ms": 0.3638842977125023,
+     "proof": "安定",
+     "proof_t": 115.579,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 127.88540630052505,
+     "t_end": 40.0,
+     "v_err": 2.5387775137719615e-07
+    },
+    {
+     "tc": 0.2071622389184995,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.716,
+     "andes": "脱調",
+     "slip": 1.7065583333333278,
+     "max_deg": 361.4530530370109,
+     "t_end": 20.0,
+     "v_err": 2.7808536462448075e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:10:10-13",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.1955711682949186,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 114.472,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 122.99125143413744,
+     "t_end": 40.0,
+     "v_err": 3.3743645577732906e-07
+    },
+    {
+     "tc": 0.19957116829482402,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.543,
+     "andes": "脱調",
+     "slip": 1.5403083333333276,
+     "max_deg": 360.7496807571452,
+     "t_end": 20.0,
+     "v_err": 3.496226476107367e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:11:10-11",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.20249194214920863,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 116.212,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 114.77170902239932,
+     "t_end": 40.0,
+     "v_err": 2.3012067584815554e-07
+    },
+    {
+     "tc": 0.20649194214911404,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.668,
+     "andes": "脱調",
+     "slip": 1.6611416666666605,
+     "max_deg": 360.4011069238913,
+     "t_end": 20.0,
+     "v_err": 2.4418105881718333e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:11:6-11",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.19933129977471253,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 114.599,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 109.22496699833525,
+     "t_end": 40.0,
+     "v_err": 2.312259711478859e-07
+    },
+    {
+     "tc": 0.20158722952692187,
+     "band_ms": 0.5118595040585205,
+     "proof": "脱調",
+     "proof_t": 4.417,
+     "andes": "脱調",
+     "slip": 4.414546214624074,
+     "max_deg": 360.8486744048847,
+     "t_end": 7.111421103104559,
+     "v_err": 5.078810314026322e-07
+    },
+    {
+     "tc": 0.20192268407208758,
+     "band_ms": 0.15904958672763314,
+     "proof": "安定",
+     "proof_t": 113.068,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 132.95559150861692,
+     "t_end": 40.0,
+     "v_err": 2.4513160268302414e-07
+    },
+    {
+     "tc": 0.20400220886585885,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.655,
+     "andes": "脱調",
+     "slip": 1.6525999999999939,
+     "max_deg": 360.1230197820401,
+     "t_end": 20.0,
+     "v_err": 2.9025243042379856e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:13:10-13",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.2099250375658812,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 114.635,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 123.20557796123201,
+     "t_end": 40.0,
+     "v_err": 3.2515525338894236e-07
+    },
+    {
+     "tc": 0.21392503756578662,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.604,
+     "andes": "脱調",
+     "slip": 1.5936416666666606,
+     "max_deg": 362.65976742078027,
+     "t_end": 20.0,
+     "v_err": 3.3511395636232066e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:13:13-14",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.20125937265220273,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 115.819,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 121.10395307398139,
+     "t_end": 40.0,
+     "v_err": 3.5615290683299605e-07
+    },
+    {
+     "tc": 0.20525937265210814,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.447,
+     "andes": "脱調",
+     "slip": 1.4406975844637484,
+     "max_deg": 361.16523249645974,
+     "t_end": 20.0,
+     "v_err": 4.1821756335824745e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:14:13-14",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.20680148384690256,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 116.519,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 118.26965936545584,
+     "t_end": 40.0,
+     "v_err": 3.170502779203943e-07
+    },
+    {
+     "tc": 0.21080148384680797,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.588,
+     "andes": "脱調",
+     "slip": 1.5692666666666608,
+     "max_deg": 362.5599907692121,
+     "t_end": 20.0,
+     "v_err": 4.68196200864579e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:14:14-15",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.20944194214916934,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 116.719,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 120.5467223818863,
+     "t_end": 40.0,
+     "v_err": 2.3345844424316198e-07
+    },
+    {
+     "tc": 0.21344194214907475,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.458,
+     "andes": "脱調",
+     "slip": 1.4515366406293666,
+     "max_deg": 362.03174857071417,
+     "t_end": 20.0,
+     "v_err": 3.999932416953733e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:14:4-14",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.21709524793368473,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 114.358,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 130.4230401164915,
+     "t_end": 40.0,
+     "v_err": 2.2306315539122323e-07
+    },
+    {
+     "tc": 0.22109524793359014,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.742,
+     "andes": "脱調",
+     "slip": 1.7348916666666625,
+     "max_deg": 362.15195529236973,
+     "t_end": 20.0,
+     "v_err": 2.993244194726685e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:15:14-15",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.22091001126955234,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 114.515,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 125.86496089004065,
+     "t_end": 40.0,
+     "v_err": 2.185384233577281e-07
+    },
+    {
+     "tc": 0.22491001126945775,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.687,
+     "andes": "脱調",
+     "slip": 1.6742947058651927,
+     "max_deg": 362.0630475663066,
+     "t_end": 3.5864479490105077,
+     "v_err": 4.166429844465469e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:15:15-16",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.2151511833208133,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 111.692,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 125.0242807247885,
+     "t_end": 40.0,
+     "v_err": 1.9732582667852938e-07
+    },
+    {
+     "tc": 0.2191511833207187,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.731,
+     "andes": "脱調",
+     "slip": 1.72764941078887,
+     "max_deg": 362.05503924945333,
+     "t_end": 7.147445223962763,
+     "v_err": 4.0387773969641216e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:16:15-16",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.16087695341866493,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 111.48,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 124.8851869066034,
+     "t_end": 40.0,
+     "v_err": 1.9947415774712596e-07
+    },
+    {
+     "tc": 0.16487695341857034,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.702,
+     "andes": "脱調",
+     "slip": 1.6999058620809535,
+     "max_deg": 360.4751198863619,
+     "t_end": 4.500575200535447,
+     "v_err": 4.159318165997128e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:16:16-17",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.13251929376383487,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 213.176,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 120.78595191681872,
+     "t_end": 40.0,
+     "v_err": 1.938093168174504e-07
+    },
+    {
+     "tc": 0.13531726897053886,
+     "band_ms": 1.5959504130478308,
+     "proof": "脱調",
+     "proof_t": 4.903,
+     "andes": "脱調",
+     "slip": 4.890725000000031,
+     "max_deg": 361.1275062227091,
+     "t_end": 20.0,
+     "v_err": 3.039434713913991e-07
+    },
+    {
+     "tc": 0.1361248309540315,
+     "band_ms": 0.019173553482687566,
+     "proof": "安定",
+     "proof_t": 250.529,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 131.83702824196905,
+     "t_end": 40.0,
+     "v_err": 2.1748846179558967e-07
+    },
+    {
+     "tc": 0.13813441773072554,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.846,
+     "andes": "脱調",
+     "slip": 1.8398916666666634,
+     "max_deg": 361.07506497872356,
+     "t_end": 20.0,
+     "v_err": 3.869557789193401e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:16:16-21",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.14587489293717226,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 120.997,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 119.59806826216858,
+     "t_end": 40.0,
+     "v_err": 2.0756490304307817e-07
+    },
+    {
+     "tc": 0.14788158715236932,
+     "band_ms": 0.013388429579208605,
+     "proof": "脱調",
+     "proof_t": 21.538,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 134.4010283029277,
+     "t_end": 32.307,
+     "v_err": 2.5446968854314633e-07
+    },
+    {
+     "tc": 0.14789219665635756,
+     "band_ms": 0.007830578397260979,
+     "proof": "安定",
+     "proof_t": 138.884,
+     "andes": "脱調",
+     "slip": 21.55017872465582,
+     "max_deg": 362.8820597310876,
+     "t_end": 40.0,
+     "v_err": 2.6801938562970307e-07
+    },
+    {
+     "tc": 0.1479013392181514,
+     "band_ms": 0.010454545645188773,
+     "proof": "脱調",
+     "proof_t": 26.951,
+     "andes": "脱調",
+     "slip": 22.16593333333238,
+     "max_deg": 362.9938274302098,
+     "t_end": 40.426500000000004,
+     "v_err": 2.6254759866173316e-07
+    },
+    {
+     "tc": 0.14794863260704005,
+     "band_ms": 0.0841322316773585,
+     "proof": "安定",
+     "proof_t": 127.127,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 137.79589753095152,
+     "t_end": 40.0,
+     "v_err": 2.3968607415492116e-07
+    },
+    {
+     "tc": 0.14801503756552847,
+     "band_ms": 0.04867768575422815,
+     "proof": "脱調",
+     "proof_t": 20.142,
+     "andes": "脱調",
+     "slip": 19.855871733390135,
+     "max_deg": 363.54638023207036,
+     "t_end": 30.213,
+     "v_err": 4.114088870688093e-07
+    },
+    {
+     "tc": 0.1485185499623185,
+     "band_ms": 0.9583471073710825,
+     "proof": "安定",
+     "proof_t": 134.096,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 130.298673798103,
+     "t_end": 40.0,
+     "v_err": 2.3167782425836947e-07
+    },
+    {
+     "tc": 0.14906381855780637,
+     "band_ms": 0.13219008314990788,
+     "proof": "脱調",
+     "proof_t": 7.796,
+     "andes": "脱調",
+     "slip": 7.798887648601914,
+     "max_deg": 363.19065728284005,
+     "t_end": 20.0,
+     "v_err": 2.969902901106547e-07
+    },
+    {
+     "tc": 0.1492379921110114,
+     "band_ms": 0.21615702462440822,
+     "proof": "安定",
+     "proof_t": 123.03,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 144.6730926063076,
+     "t_end": 40.0,
+     "v_err": 2.4319429003938353e-07
+    },
+    {
+     "tc": 0.14936491359912907,
+     "band_ms": 0.037685950246668654,
+     "proof": "脱調",
+     "proof_t": 13.981,
+     "andes": "脱調",
+     "slip": 13.97679457777403,
+     "max_deg": 360.36320661905836,
+     "t_end": 20.9715,
+     "v_err": 2.696599493146046e-07
+    },
+    {
+     "tc": 0.14939842599596886,
+     "band_ms": 0.029338842978177126,
+     "proof": "安定",
+     "proof_t": 125.936,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 135.002439774488,
+     "t_end": 40.0,
+     "v_err": 2.245993774296906e-07
+    },
+    {
+     "tc": 0.1494355334334614,
+     "band_ms": 0.04487603291636333,
+     "proof": "脱調",
+     "proof_t": 11.867,
+     "andes": "脱調",
+     "slip": 11.883528873649935,
+     "max_deg": 362.98102335092005,
+     "t_end": 20.0,
+     "v_err": 4.5009520256711344e-07
+    },
+    {
+     "tc": 0.14951462434237328,
+     "band_ms": 0.11330578536217217,
+     "proof": "安定",
+     "proof_t": 120.654,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 135.65499023314678,
+     "t_end": 40.0,
+     "v_err": 2.2522137066438574e-07
+    },
+    {
+     "tc": 0.15171197971449146,
+     "band_ms": 4.281404958419444,
+     "proof": "脱調",
+     "proof_t": 4.107,
+     "andes": "脱調",
+     "slip": 4.098225000000076,
+     "max_deg": 360.343666335085,
+     "t_end": 20.0,
+     "v_err": 3.079699457675389e-07
+    },
+    {
+     "tc": 0.153889128474475,
+     "band_ms": 0.07289256200238015,
+     "proof": "安定",
+     "proof_t": 118.467,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 131.82802400654188,
+     "t_end": 40.0,
+     "v_err": 2.404526243671157e-07
+    },
+    {
+     "tc": 0.15397524417676323,
+     "band_ms": 0.09933884302881779,
+     "proof": "脱調",
+     "proof_t": 13.733,
+     "andes": "脱調",
+     "slip": 13.691128026923469,
+     "max_deg": 361.0339123650333,
+     "t_end": 20.5995,
+     "v_err": 2.6855704154948867e-07
+    },
+    {
+     "tc": 0.1541311532682812,
+     "band_ms": 0.2124793390976265,
+     "proof": "安定",
+     "proof_t": 124.475,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 128.49426791694913,
+     "t_end": 40.0,
+     "v_err": 2.2921582620849534e-07
+    },
+    {
+     "tc": 0.1543601615330772,
+     "band_ms": 0.24553719003961305,
+     "proof": "脱調",
+     "proof_t": 11.066,
+     "andes": "脱調",
+     "slip": 11.056826370355713,
+     "max_deg": 360.7876020951615,
+     "t_end": 20.0,
+     "v_err": 2.6371824018989187e-07
+    },
+    {
+     "tc": 0.15465813673927187,
+     "band_ms": 0.3504132232592383,
+     "proof": "安定",
+     "proof_t": 119.935,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 134.62977003319455,
+     "t_end": 40.0,
+     "v_err": 2.3215459721281917e-07
+    },
+    {
+     "tc": 0.15483860161566554,
+     "band_ms": 0.01051652907335665,
+     "proof": "脱調",
+     "proof_t": 9.72,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 143.284661106765,
+     "t_end": 20.0,
+     "v_err": 2.401878223534659e-07
+    },
+    {
+     "tc": 0.15484921111965377,
+     "band_ms": 0.010702478903112933,
+     "proof": "脱調",
+     "proof_t": 14.703,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 144.62231639771147,
+     "t_end": 22.054499999999997,
+     "v_err": 2.4076121241112247e-07
+    },
+    {
+     "tc": 0.15685456235951278,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.764,
+     "andes": "脱調",
+     "slip": 1.7548916666666603,
+     "max_deg": 360.110332242434,
+     "t_end": 6.995661280458359,
+     "v_err": 3.7004846464849805e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:16:16-24",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.16494069120926724,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 115.077,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 139.07512736008195,
+     "t_end": 40.0,
+     "v_err": 1.8738870855017353e-07
+    },
+    {
+     "tc": 0.16738151765639486,
+     "band_ms": 0.8816528925308376,
+     "proof": "脱調",
+     "proof_t": 8.006,
+     "andes": "脱調",
+     "slip": 7.997767985508638,
+     "max_deg": 364.45174402831043,
+     "t_end": 20.0,
+     "v_err": 2.982185654809566e-07
+    },
+    {
+     "tc": 0.16797333583781437,
+     "band_ms": 0.30198347121768165,
+     "proof": "安定",
+     "proof_t": 115.658,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 150.4255430922331,
+     "t_end": 40.0,
+     "v_err": 2.0458263949585387e-07
+    },
+    {
+     "tc": 0.16826536063126696,
+     "band_ms": 0.28206611568748485,
+     "proof": "脱調",
+     "proof_t": 6.48,
+     "andes": "脱調",
+     "slip": 6.477391666666606,
+     "max_deg": 364.52053563968906,
+     "t_end": 20.0,
+     "v_err": 3.858313732951757e-07
+    },
+    {
+     "tc": 0.16930395567214873,
+     "band_ms": 1.7951239669855568,
+     "proof": "安定",
+     "proof_t": 115.308,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 126.24439974373755,
+     "t_end": 40.0,
+     "v_err": 2.1820770190750238e-07
+    },
+    {
+     "tc": 0.1722015176565037,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.643,
+     "andes": "脱調",
+     "slip": 1.6254005491661159,
+     "max_deg": 360.9915849021155,
+     "t_end": 20.0,
+     "v_err": 4.0970549497476583e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:17:16-17",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.16263769721990684,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 166.482,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 121.43232467172336,
+     "t_end": 40.0,
+     "v_err": 1.982145058088136e-07
+    },
+    {
+     "tc": 0.16663769721981225,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.964,
+     "andes": "脱調",
+     "slip": 1.9496155573991851,
+     "max_deg": 360.78502239689413,
+     "t_end": 20.0,
+     "v_err": 3.9022099540542143e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:17:17-18",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.1753847182571917,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 115.825,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 122.86577475349374,
+     "t_end": 40.0,
+     "v_err": 1.874472808083283e-07
+    },
+    {
+     "tc": 0.17780885048887285,
+     "band_ms": 0.8482644625473768,
+     "proof": "脱調",
+     "proof_t": 7.824,
+     "andes": "脱調",
+     "slip": 7.82026253755401,
+     "max_deg": 362.22880089786696,
+     "t_end": 20.0,
+     "v_err": 4.5164108629369704e-07
+    },
+    {
+     "tc": 0.17856686701725266,
+     "band_ms": 0.6677685951217427,
+     "proof": "安定",
+     "proof_t": 118.352,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 125.05400147236685,
+     "t_end": 40.0,
+     "v_err": 2.1299549796127693e-07
+    },
+    {
+     "tc": 0.17926068933138595,
+     "band_ms": 0.7198760331448284,
+     "proof": "脱調",
+     "proof_t": 7.937,
+     "andes": "脱調",
+     "slip": 7.93656366439064,
+     "max_deg": 362.75082955770165,
+     "t_end": 20.0,
+     "v_err": 4.5174213024468113e-07
+    },
+    {
+     "tc": 0.18240957362922927,
+     "band_ms": 5.577892562087072,
+     "proof": "安定",
+     "proof_t": 116.414,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 121.26964492278286,
+     "t_end": 40.0,
+     "v_err": 2.1026341057162057e-07
+    },
+    {
+     "tc": 0.1871985199104529,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.686,
+     "andes": "脱調",
+     "slip": 1.6777907042416602,
+     "max_deg": 363.52526465559106,
+     "t_end": 20.0,
+     "v_err": 4.216886185237634e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:17:17-27",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.18867376033085748,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 115.863,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 126.5935010540972,
+     "t_end": 40.0,
+     "v_err": 2.072051671353492e-07
+    },
+    {
+     "tc": 0.1926737603307629,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.662,
+     "andes": "脱調",
+     "slip": 1.6519699084357544,
+     "max_deg": 360.109812456959,
+     "t_end": 20.0,
+     "v_err": 3.992748048298189e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:18:17-18",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.21053439519164385,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 116.017,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 123.12781558209898,
+     "t_end": 40.0,
+     "v_err": 1.938136672263724e-07
+    },
+    {
+     "tc": 0.21318633734063042,
+     "band_ms": 1.3038842976129672,
+     "proof": "脱調",
+     "proof_t": 7.914,
+     "andes": "脱調",
+     "slip": 7.906572134153695,
+     "max_deg": 363.78110880417415,
+     "t_end": 9.746432403703944,
+     "v_err": 4.4062180340476154e-07
+    },
+    {
+     "tc": 0.21763869271217118,
+     "band_ms": 7.600826446378051,
+     "proof": "安定",
+     "proof_t": 115.822,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 122.55080102100209,
+     "t_end": 40.0,
+     "v_err": 2.2107362185330715e-07
+    },
+    {
+     "tc": 0.22343910593554028,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.713,
+     "andes": "脱調",
+     "slip": 1.7116202486917542,
+     "max_deg": 361.00955641080856,
+     "t_end": 3.53728179965477,
+     "v_err": 4.149394604580081e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:18:3-18",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.21544924117188202,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 116.402,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 126.70208486304514,
+     "t_end": 40.0,
+     "v_err": 1.894451876482961e-07
+    },
+    {
+     "tc": 0.21841213373409119,
+     "band_ms": 1.9257851240581658,
+     "proof": "脱調",
+     "proof_t": 7.635,
+     "andes": "電圧が合わない",
+     "slip": null,
+     "max_deg": 226.5613082775277,
+     "t_end": 7.800648124710806,
+     "v_err": 0.29866198753260037
+    },
+    {
+     "tc": 0.2226989519158451,
+     "band_ms": 6.647851239904412,
+     "proof": "安定",
+     "proof_t": 115.672,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 122.9180764664349,
+     "t_end": 40.0,
+     "v_err": 2.1722594178985588e-07
+    },
+    {
+     "tc": 0.22802287753620476,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.701,
+     "andes": "脱調",
+     "slip": 1.6852022485083107,
+     "max_deg": 361.16682741761883,
+     "t_end": 4.195723542457784,
+     "v_err": 4.202293932831225e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:1:1-2",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.4304506198350282,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 104.849,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 100.44056906451262,
+     "t_end": 40.0,
+     "v_err": 2.1683144257877984e-07
+    },
+    {
+     "tc": 0.4344506198349336,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 2.866,
+     "andes": "脱調",
+     "slip": 2.845933333333397,
+     "max_deg": 361.77944529806155,
+     "t_end": 20.0,
+     "v_err": 2.439214319416294e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:1:1-39",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.4877947220138594,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 108.242,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 108.00880665321729,
+     "t_end": 40.0,
+     "v_err": 2.2262506960135653e-07
+    },
+    {
+     "tc": 0.49179472201376484,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 2.63,
+     "andes": "脱調",
+     "slip": 2.6292666666667226,
+     "max_deg": 360.53477124539415,
+     "t_end": 7.904992236864437,
+     "v_err": 2.4946653531809915e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:21:16-21",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.18322468820406357,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 123.666,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 129.0359364223715,
+     "t_end": 40.0,
+     "v_err": 2.2732744453524134e-07
+    },
+    {
+     "tc": 0.18523620679934538,
+     "band_ms": 0.023037189748720266,
+     "proof": "脱調",
+     "proof_t": 20.652,
+     "andes": "電圧が合わない",
+     "slip": 20.576938898245835,
+     "max_deg": 360.5348231677352,
+     "t_end": 30.978,
+     "v_err": 0.6014078457982535
+    },
+    {
+     "tc": 0.18525712622067658,
+     "band_ms": 0.0188016529136803,
+     "proof": "安定",
+     "proof_t": 126.918,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 136.0312651150834,
+     "t_end": 40.0,
+     "v_err": 2.3360464485033816e-07
+    },
+    {
+     "tc": 0.18535585555946454,
+     "band_ms": 0.17865702511699055,
+     "proof": "脱調",
+     "proof_t": 11.148,
+     "andes": "電圧が合わない",
+     "slip": 11.151454233538367,
+     "max_deg": 361.31376143357244,
+     "t_end": 20.0,
+     "v_err": 0.626406738131415
+    },
+    {
+     "tc": 0.18551588655100204,
+     "band_ms": 0.1414049584127497,
+     "proof": "安定",
+     "proof_t": 120.17,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 137.0404849064808,
+     "t_end": 40.0,
+     "v_err": 2.3437109142321333e-07
+    },
+    {
+     "tc": 0.18891336588967533,
+     "band_ms": 6.653553718933836,
+     "proof": "脱調",
+     "proof_t": 4.039,
+     "andes": "脱調",
+     "slip": 4.02780833333341,
+     "max_deg": 360.0834699757605,
+     "t_end": 20.0,
+     "v_err": 2.907126196438625e-07
+    },
+    {
+     "tc": 0.19229464688214648,
+     "band_ms": 0.10900826464421698,
+     "proof": "安定",
+     "proof_t": 118.897,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 130.60174183860087,
+     "t_end": 40.0,
+     "v_err": 2.3941065618870994e-07
+    },
+    {
+     "tc": 0.19243944027039106,
+     "band_ms": 0.18057851229968946,
+     "proof": "脱調",
+     "proof_t": 13.784,
+     "andes": "脱調",
+     "slip": 13.749775083399124,
+     "max_deg": 360.8452565052825,
+     "t_end": 20.676000000000002,
+     "v_err": 2.5563138272843844e-07
+    },
+    {
+     "tc": 0.1926518782865969,
+     "band_ms": 0.2442975205667608,
+     "proof": "安定",
+     "proof_t": 127.593,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 130.42382191887137,
+     "t_end": 40.0,
+     "v_err": 2.3419763606202793e-07
+    },
+    {
+     "tc": 0.19294684729538858,
+     "band_ms": 0.34564049610708025,
+     "proof": "脱調",
+     "proof_t": 11.002,
+     "andes": "脱調",
+     "slip": 10.998929309952649,
+     "max_deg": 361.8869358869852,
+     "t_end": 17.526466243513283,
+     "v_err": 2.606072757593836e-07
+    },
+    {
+     "tc": 0.19312658903072588,
+     "band_ms": 0.013842975022271276,
+     "proof": "安定",
+     "proof_t": 141.406,
+     "andes": "脱調",
+     "slip": 16.990933333332677,
+     "max_deg": 361.357287080037,
+     "t_end": 40.0,
+     "v_err": 3.2004609917812843e-07
+    },
+    {
+     "tc": 0.19314228117946186,
+     "band_ms": 0.01754132244968787,
+     "proof": "脱調",
+     "proof_t": 20.191,
+     "andes": "脱調",
+     "slip": 17.136141666666,
+     "max_deg": 362.2819356285694,
+     "t_end": 30.286499999999997,
+     "v_err": 3.0130769157477033e-07
+    },
+    {
+     "tc": 0.19341043200620334,
+     "band_ms": 0.518760330578516,
+     "proof": "安定",
+     "proof_t": 118.4,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 132.9616274721432,
+     "t_end": 40.0,
+     "v_err": 2.298985626314476e-07
+    },
+    {
+     "tc": 0.19566981217121793,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.821,
+     "andes": "脱調",
+     "slip": 1.8130166666666634,
+     "max_deg": 362.6764471380057,
+     "t_end": 20.0,
+     "v_err": 3.7580463380093576e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:21:21-22",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.13970844477807987,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 117.963,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 123.09837945579191,
+     "t_end": 40.0,
+     "v_err": 2.3824698724972393e-07
+    },
+    {
+     "tc": 0.14194730841518322,
+     "band_ms": 0.4777272729370452,
+     "proof": "脱調",
+     "proof_t": 9.582,
+     "andes": "脱調",
+     "slip": 9.57364166666643,
+     "max_deg": 361.24917008871734,
+     "t_end": 20.0,
+     "v_err": 2.7629921739436014e-07
+    },
+    {
+     "tc": 0.14219908527411462,
+     "band_ms": 0.025826445835264167,
+     "proof": "安定",
+     "proof_t": 125.328,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 139.48136268264017,
+     "t_end": 40.0,
+     "v_err": 2.5426793837102224e-07
+    },
+    {
+     "tc": 0.14312140965375875,
+     "band_ms": 1.8188223139077309,
+     "proof": "脱調",
+     "proof_t": 6.904,
+     "andes": "脱調",
+     "slip": 6.886766666666583,
+     "max_deg": 361.3786753453065,
+     "t_end": 20.0,
+     "v_err": 2.713584865698948e-07
+    },
+    {
+     "tc": 0.14404082081091474,
+     "band_ms": 0.019999999949504854,
+     "proof": "安定",
+     "proof_t": 122.392,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 137.7965502424106,
+     "t_end": 40.0,
+     "v_err": 2.5056160368741587e-07
+    },
+    {
+     "tc": 0.14409690552201937,
+     "band_ms": 0.09216942180501064,
+     "proof": "脱調",
+     "proof_t": 10.278,
+     "andes": "脱調",
+     "slip": 10.202808333333062,
+     "max_deg": 360.00900770638646,
+     "t_end": 20.0,
+     "v_err": 2.6562823751685727e-07
+    },
+    {
+     "tc": 0.1441941472576218,
+     "band_ms": 0.10231404939986533,
+     "proof": "安定",
+     "proof_t": 118.894,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 138.4810374821013,
+     "t_end": 40.0,
+     "v_err": 2.5101332667976095e-07
+    },
+    {
+     "tc": 0.1485131555218686,
+     "band_ms": 8.53570247954849,
+     "proof": "脱調",
+     "proof_t": 4.26,
+     "andes": "脱調",
+     "slip": 4.2536416666667325,
+     "max_deg": 360.42349568630476,
+     "t_end": 20.0,
+     "v_err": 2.6230665950421894e-07
+    },
+    {
+     "tc": 0.15280141998482577,
+     "band_ms": 0.040826446365826996,
+     "proof": "安定",
+     "proof_t": 119.68,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 131.78663434224643,
+     "t_end": 40.0,
+     "v_err": 2.4325823078097386e-07
+    },
+    {
+     "tc": 0.15298262866235746,
+     "band_ms": 0.32159090869754436,
+     "proof": "脱調",
+     "proof_t": 10.031,
+     "andes": "脱調",
+     "slip": 10.031558333333072,
+     "max_deg": 362.65404487840965,
+     "t_end": 20.0,
+     "v_err": 2.7447505934752314e-07
+    },
+    {
+     "tc": 0.15314898196811555,
+     "band_ms": 0.011115702818642603,
+     "proof": "安定",
+     "proof_t": 128.263,
+     "andes": "脱調",
+     "slip": 10.729866810387067,
+     "max_deg": 362.11453506232226,
+     "t_end": 40.0,
+     "v_err": 3.8741887703475086e-07
+    },
+    {
+     "tc": 0.15316727742356306,
+     "band_ms": 0.025475206712144427,
+     "proof": "脱調",
+     "proof_t": 12.669,
+     "andes": "脱調",
+     "slip": 12.63134999999959,
+     "max_deg": 362.5661754422948,
+     "t_end": 20.0,
+     "v_err": 2.853423931581389e-07
+    },
+    {
+     "tc": 0.1534031555220281,
+     "band_ms": 0.4462809915821708,
+     "proof": "安定",
+     "proof_t": 117.156,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 132.77149763380825,
+     "t_end": 40.0,
+     "v_err": 2.437422952361601e-07
+    },
+    {
+     "tc": 0.155626296018454,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 2.083,
+     "andes": "脱調",
+     "slip": 2.0728083333333407,
+     "max_deg": 360.99276697216203,
+     "t_end": 20.0,
+     "v_err": 2.8959460074418075e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:22:21-22",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.12727343350888987,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 116.832,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 121.70350344129132,
+     "t_end": 40.0,
+     "v_err": 2.43075493733258e-07
+    },
+    {
+     "tc": 0.12950587152499793,
+     "band_ms": 0.46487603276545997,
+     "proof": "脱調",
+     "proof_t": 9.524,
+     "andes": "脱調",
+     "slip": 9.519058333333103,
+     "max_deg": 361.7716354207187,
+     "t_end": 20.0,
+     "v_err": 2.803868206502358e-07
+    },
+    {
+     "tc": 0.12974839218622947,
+     "band_ms": 0.02016528924286831,
+     "proof": "安定",
+     "proof_t": 125.21,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 140.11609346384023,
+     "t_end": 40.0,
+     "v_err": 2.5704960160410906e-07
+    },
+    {
+     "tc": 0.13069652235208196,
+     "band_ms": 1.8760950415526167,
+     "proof": "脱調",
+     "proof_t": 6.844,
+     "andes": "脱調",
+     "slip": 6.840516666666587,
+     "max_deg": 361.6174248292297,
+     "t_end": 20.0,
+     "v_err": 2.749245190392102e-07
+    },
+    {
+     "tc": 0.13164440458331228,
+     "band_ms": 0.01966942136277794,
+     "proof": "安定",
+     "proof_t": 122.296,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 137.02131813686938,
+     "t_end": 40.0,
+     "v_err": 2.5460532637744393e-07
+    },
+    {
+     "tc": 0.13169511739306472,
+     "band_ms": 0.08175619859684957,
+     "proof": "脱調",
+     "proof_t": 10.269,
+     "andes": "脱調",
+     "slip": 10.198641666666397,
+     "max_deg": 360.4231683973953,
+     "t_end": 20.0,
+     "v_err": 2.6580724232783126e-07
+    },
+    {
+     "tc": 0.13178645003790734,
+     "band_ms": 0.10090909063364961,
+     "proof": "安定",
+     "proof_t": 118.227,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 137.7129729293086,
+     "t_end": 40.0,
+     "v_err": 2.549671618279348e-07
+    },
+    {
+     "tc": 0.13612864012065984,
+     "band_ms": 8.583471074416593,
+     "proof": "脱調",
+     "proof_t": 4.223,
+     "andes": "脱調",
+     "slip": 4.207808333333403,
+     "max_deg": 360.72486944891125,
+     "t_end": 20.0,
+     "v_err": 2.640243168539058e-07
+    },
+    {
+     "tc": 0.14044673929402052,
+     "band_ms": 0.052727272759511834,
+     "proof": "安定",
+     "proof_t": 118.789,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 128.3457742454798,
+     "t_end": 40.0,
+     "v_err": 2.4858242408942743e-07
+    },
+    {
+     "tc": 0.14065479714554385,
+     "band_ms": 0.36338842983241193,
+     "proof": "脱調",
+     "proof_t": 9.968,
+     "andes": "脱調",
+     "slip": 9.956558333333076,
+     "max_deg": 360.51722716466674,
+     "t_end": 20.0,
+     "v_err": 2.7615265640879016e-07
+    },
+    {
+     "tc": 0.14084211119461543,
+     "band_ms": 0.011239669220231008,
+     "proof": "安定",
+     "proof_t": 127.787,
+     "andes": "脱調",
+     "slip": 10.859760252876216,
+     "max_deg": 363.0518255502145,
+     "t_end": 12.240056178852582,
+     "v_err": 3.8688101644535067e-07
+    },
+    {
+     "tc": 0.14086562359079835,
+     "band_ms": 0.03578512405510992,
+     "proof": "脱調",
+     "proof_t": 12.649,
+     "andes": "脱調",
+     "slip": 12.607808333332924,
+     "max_deg": 360.76004056779294,
+     "t_end": 20.0,
+     "v_err": 2.7994495055416735e-07
+    },
+    {
+     "tc": 0.14113025168990134,
+     "band_ms": 0.4934710741508752,
+     "proof": "安定",
+     "proof_t": 117.128,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 129.57605274550428,
+     "t_end": 40.0,
+     "v_err": 2.4938185261280665e-07
+    },
+    {
+     "tc": 0.14337698722738423,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 2.047,
+     "andes": "脱調",
+     "slip": 2.030933333333338,
+     "max_deg": 360.40661119881446,
+     "t_end": 20.0,
+     "v_err": 2.9230365761190313e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:22:22-23",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.1979196468819282,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 112.637,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 134.78196891982924,
+     "t_end": 40.0,
+     "v_err": 2.2617700956573117e-07
+    },
+    {
+     "tc": 0.20479282870019233,
+     "band_ms": 9.746363636622846,
+     "proof": "脱調",
+     "proof_t": 3.184,
+     "andes": "脱調",
+     "slip": 3.181141666666732,
+     "max_deg": 360.8854665562508,
+     "t_end": 20.0,
+     "v_err": 3.505208311660457e-07
+    },
+    {
+     "tc": 0.21025853117953375,
+     "band_ms": 1.1850413220599876,
+     "proof": "安定",
+     "proof_t": 114.964,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 130.92013942343831,
+     "t_end": 40.0,
+     "v_err": 2.44843720076382e-07
+    },
+    {
+     "tc": 0.21086100018783327,
+     "band_ms": 0.019896694539056625,
+     "proof": "脱調",
+     "proof_t": 5.943,
+     "andes": "脱調",
+     "slip": 5.643863007183566,
+     "max_deg": 360.3396341325087,
+     "t_end": 20.0,
+     "v_err": 4.477091908733355e-07
+    },
+    {
+     "tc": 0.21087712622102117,
+     "band_ms": 0.012355371836747508,
+     "proof": "脱調",
+     "proof_t": 5.444,
+     "andes": "脱調",
+     "slip": 7.235724999999894,
+     "max_deg": 363.79871017608974,
+     "t_end": 20.0,
+     "v_err": 3.79057170485364e-07
+    },
+    {
+     "tc": 0.21288330390689225,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.71,
+     "andes": "脱調",
+     "slip": 1.7036416666666612,
+     "max_deg": 362.39537615277635,
+     "t_end": 20.0,
+     "v_err": 3.6106673395597255e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:23:22-23",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.20256302779853286,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 112.789,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 134.18443794529404,
+     "t_end": 40.0,
+     "v_err": 1.959428752584813e-07
+    },
+    {
+     "tc": 0.20893992862511368,
+     "band_ms": 8.753801653256232,
+     "proof": "脱調",
+     "proof_t": 3.209,
+     "andes": "脱調",
+     "slip": 3.2067666666667343,
+     "max_deg": 360.81573194130004,
+     "t_end": 20.0,
+     "v_err": 3.525029281803427e-07
+    },
+    {
+     "tc": 0.21380335837784514,
+     "band_ms": 0.9730578512971988,
+     "proof": "安定",
+     "proof_t": 115.17,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 131.192676523111,
+     "t_end": 40.0,
+     "v_err": 2.2702903823557108e-07
+    },
+    {
+     "tc": 0.2142949182943994,
+     "band_ms": 0.01006198317554663,
+     "proof": "安定",
+     "proof_t": 118.749,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 145.65073126342293,
+     "t_end": 40.0,
+     "v_err": 2.304705419842179e-07
+    },
+    {
+     "tc": 0.21430385424537235,
+     "band_ms": 0.007809917406120803,
+     "proof": "脱調",
+     "proof_t": 9.753,
+     "andes": "脱調",
+     "slip": 5.914650638828566,
+     "max_deg": 363.57498307035144,
+     "t_end": 6.589665661982062,
+     "v_err": 4.449918965115929e-07
+    },
+    {
+     "tc": 0.21630775920402812,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.711,
+     "andes": "脱調",
+     "slip": 1.6986416666666613,
+     "max_deg": 360.80665437830737,
+     "t_end": 20.0,
+     "v_err": 3.5751186433508053e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:23:23-24",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.1876723816676531,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 122.139,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 138.10677147833556,
+     "t_end": 40.0,
+     "v_err": 2.360438534632081e-07
+    },
+    {
+     "tc": 0.18968439613126975,
+     "band_ms": 0.02402892550890101,
+     "proof": "脱調",
+     "proof_t": 13.956,
+     "andes": "脱調",
+     "slip": 13.769391070526016,
+     "max_deg": 361.64447081294134,
+     "t_end": 20.933999999999997,
+     "v_err": 2.800727794682878e-07
+    },
+    {
+     "tc": 0.18970200976673368,
+     "band_ms": 0.011198346783203306,
+     "proof": "安定",
+     "proof_t": 125.856,
+     "andes": "脱調",
+     "slip": 11.675516666666311,
+     "max_deg": 363.4971591784981,
+     "t_end": 40.0,
+     "v_err": 3.52522034757774e-07
+    },
+    {
+     "tc": 0.18972011927144194,
+     "band_ms": 0.025020661269081756,
+     "proof": "脱調",
+     "proof_t": 9.984,
+     "andes": "脱調",
+     "slip": 10.024474999999736,
+     "max_deg": 360.99074129002327,
+     "t_end": 20.0,
+     "v_err": 3.3897155288231673e-07
+    },
+    {
+     "tc": 0.18974304282528465,
+     "band_ms": 0.020826446416322142,
+     "proof": "安定",
+     "proof_t": 121.815,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 169.2778874679534,
+     "t_end": 40.0,
+     "v_err": 2.387738220477331e-07
+    },
+    {
+     "tc": 0.19148143125494244,
+     "band_ms": 3.455950413354003,
+     "proof": "脱調",
+     "proof_t": 6.09,
+     "andes": "脱調",
+     "slip": 6.084266666666628,
+     "max_deg": 363.96152003084546,
+     "t_end": 20.0,
+     "v_err": 3.4391576653192146e-07
+    },
+    {
+     "tc": 0.1934331667916922,
+     "band_ms": 0.4475206610550231,
+     "proof": "安定",
+     "proof_t": 121.799,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 139.88146158672797,
+     "t_end": 40.0,
+     "v_err": 2.440465747266529e-07
+    },
+    {
+     "tc": 0.1937448610069623,
+     "band_ms": 0.1758677685756993,
+     "proof": "脱調",
+     "proof_t": 9.342,
+     "andes": "脱調",
+     "slip": 9.334434184188666,
+     "max_deg": 360.2727857354618,
+     "t_end": 15.011379102362651,
+     "v_err": 4.749597239117609e-07
+    },
+    {
+     "tc": 0.19431345604789385,
+     "band_ms": 0.9613223141968774,
+     "proof": "安定",
+     "proof_t": 117.339,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 129.23569329476942,
+     "t_end": 40.0,
+     "v_err": 2.453660697954163e-07
+    },
+    {
+     "tc": 0.19679411720517237,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.785,
+     "andes": "脱調",
+     "slip": 1.7725999999999966,
+     "max_deg": 362.3586345966895,
+     "t_end": 20.0,
+     "v_err": 3.588742812365986e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:24:16-24",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.1984102742299001,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 114.746,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 159.66590233703613,
+     "t_end": 40.0,
+     "v_err": 1.9559010511205344e-07
+    },
+    {
+     "tc": 0.20071690646182105,
+     "band_ms": 0.6132644630270079,
+     "proof": "脱調",
+     "proof_t": 8.192,
+     "andes": "電圧が合わない",
+     "slip": 8.209886711322795,
+     "max_deg": 360.35431643329696,
+     "t_end": 20.0,
+     "v_err": 1.2260674400533134
+    },
+    {
+     "tc": 0.20105209241228295,
+     "band_ms": 0.05710743789677508,
+     "proof": "安定",
+     "proof_t": 117.233,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 161.66335800142684,
+     "t_end": 40.0,
+     "v_err": 2.0939893075055949e-07
+    },
+    {
+     "tc": 0.20136035687482945,
+     "band_ms": 0.5594214876509795,
+     "proof": "脱調",
+     "proof_t": 6.264,
+     "andes": "脱調",
+     "slip": 6.261766666666616,
+     "max_deg": 362.82350795806497,
+     "t_end": 20.0,
+     "v_err": 3.6824843241412e-07
+    },
+    {
+     "tc": 0.20247333208135387,
+     "band_ms": 1.66652892539787,
+     "proof": "安定",
+     "proof_t": 115.146,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 129.04719552091117,
+     "t_end": 40.0,
+     "v_err": 2.2231203167244473e-07
+    },
+    {
+     "tc": 0.20530659654377814,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.66,
+     "andes": "脱調",
+     "slip": 1.647808179900375,
+     "max_deg": 361.53398048559313,
+     "t_end": 3.876522608089244,
+     "v_err": 4.1181365795228686e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:24:23-24",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.18023153268222813,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 123.474,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 135.16033672753224,
+     "t_end": 40.0,
+     "v_err": 2.0196899785940303e-07
+    },
+    {
+     "tc": 0.18383664631892316,
+     "band_ms": 3.2102272730298864,
+     "proof": "脱調",
+     "proof_t": 11.0,
+     "andes": "脱調",
+     "slip": 10.987988678515348,
+     "max_deg": 363.18800427957603,
+     "t_end": 20.0,
+     "v_err": 2.8869998480729464e-07
+    },
+    {
+     "tc": 0.18544816491339589,
+     "band_ms": 0.012809917279810179,
+     "proof": "安定",
+     "proof_t": 132.14,
+     "andes": "脱調",
+     "slip": 12.610933333332923,
+     "max_deg": 360.7121799953967,
+     "t_end": 40.0,
+     "v_err": 2.2984240843904047e-07
+    },
+    {
+     "tc": 0.18546199755837733,
+     "band_ms": 0.014855371773592196,
+     "proof": "脱調",
+     "proof_t": 14.911,
+     "andes": "脱調",
+     "slip": 21.894198043614505,
+     "max_deg": 360.52986779470064,
+     "t_end": 22.3665,
+     "v_err": 2.6012590237378674e-07
+    },
+    {
+     "tc": 0.18559390871541837,
+     "band_ms": 0.24896694185372326,
+     "proof": "安定",
+     "proof_t": 127.589,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 131.17346286800048,
+     "t_end": 40.0,
+     "v_err": 2.0473033368606508e-07
+    },
+    {
+     "tc": 0.18582136739314592,
+     "band_ms": 0.20595041360138566,
+     "proof": "脱調",
+     "proof_t": 13.228,
+     "andes": "脱調",
+     "slip": 13.227532224065406,
+     "max_deg": 362.09985008852783,
+     "t_end": 20.0,
+     "v_err": 3.1236343803198174e-07
+    },
+    {
+     "tc": 0.1859370285501427,
+     "band_ms": 0.025371900846948847,
+     "proof": "安定",
+     "proof_t": 131.198,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 158.61424067627104,
+     "t_end": 40.0,
+     "v_err": 2.038219778510708e-07
+    },
+    {
+     "tc": 0.18596095416978642,
+     "band_ms": 0.022479338895209366,
+     "proof": "脱調",
+     "proof_t": 20.101,
+     "andes": "脱調",
+     "slip": 20.816667437511473,
+     "max_deg": 361.43212961946733,
+     "t_end": 24.245208072670238,
+     "v_err": 4.0408574308870016e-07
+    },
+    {
+     "tc": 0.18682248309596616,
+     "band_ms": 1.7005785121000372,
+     "proof": "安定",
+     "proof_t": 116.684,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 127.16107987637162,
+     "t_end": 40.0,
+     "v_err": 2.1248030823706188e-07
+    },
+    {
+     "tc": 0.18967277235151414,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.757,
+     "andes": "脱調",
+     "slip": 1.754683333333328,
+     "max_deg": 362.11933551689754,
+     "t_end": 20.0,
+     "v_err": 3.7848942707752187e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:25:2-25",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.13163127347888803,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 116.048,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 125.33576434015964,
+     "t_end": 40.0,
+     "v_err": 1.8478261043508581e-07
+    },
+    {
+     "tc": 0.13563127347879345,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 2.191,
+     "andes": "脱調",
+     "slip": 2.1828477198882883,
+     "max_deg": 362.8337383945646,
+     "t_end": 10.456691279278214,
+     "v_err": 4.0112941634973254e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:25:25-26",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.1972795191586556,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 116.838,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 120.69102133272791,
+     "t_end": 40.0,
+     "v_err": 1.9155390695857477e-07
+    },
+    {
+     "tc": 0.19938616172021284,
+     "band_ms": 0.21328512366380892,
+     "proof": "脱調",
+     "proof_t": 16.147,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 154.590235654805,
+     "t_end": 24.220499999999998,
+     "v_err": 2.0314905457841093e-07
+    },
+    {
+     "tc": 0.19949823816659773,
+     "band_ms": 0.010867768651223741,
+     "proof": "安定",
+     "proof_t": 135.078,
+     "andes": "脱調",
+     "slip": 25.419901206390193,
+     "max_deg": 361.5624354119842,
+     "t_end": 38.289484698879285,
+     "v_err": 3.5989255448010127e-07
+    },
+    {
+     "tc": 0.19951688486071362,
+     "band_ms": 0.02642562003529747,
+     "proof": "脱調",
+     "proof_t": 17.948,
+     "andes": "脱調",
+     "slip": 18.090516666665945,
+     "max_deg": 361.23069757405375,
+     "t_end": 26.922,
+     "v_err": 3.093027604317289e-07
+    },
+    {
+     "tc": 0.19953654395158082,
+     "band_ms": 0.012892561699118232,
+     "proof": "安定",
+     "proof_t": 127.767,
+     "andes": "脱調",
+     "slip": 20.66458827303148,
+     "max_deg": 363.94770571298426,
+     "t_end": 22.424896082135902,
+     "v_err": 2.9107227800251323e-07
+    },
+    {
+     "tc": 0.1998323600673757,
+     "band_ms": 0.5787396698906377,
+     "proof": "脱調",
+     "proof_t": 13.418,
+     "andes": "脱調",
+     "slip": 13.416744281989944,
+     "max_deg": 362.1367904240769,
+     "t_end": 20.127,
+     "v_err": 3.0743635320851226e-07
+    },
+    {
+     "tc": 0.20012799023334082,
+     "band_ms": 0.012520661130110966,
+     "proof": "安定",
+     "proof_t": 125.834,
+     "andes": "脱調",
+     "slip": 12.110724999999618,
+     "max_deg": 363.5536556670662,
+     "t_end": 13.403648013121753,
+     "v_err": 4.163100686682686e-07
+    },
+    {
+     "tc": 0.20020765965455212,
+     "band_ms": 0.1468181817472214,
+     "proof": "脱調",
+     "proof_t": 13.459,
+     "andes": "脱調",
+     "slip": 13.452748129334362,
+     "max_deg": 360.7609955231932,
+     "t_end": 20.188499999999998,
+     "v_err": 3.1301292796603875e-07
+    },
+    {
+     "tc": 0.20028999436544836,
+     "band_ms": 0.017851239590527257,
+     "proof": "安定",
+     "proof_t": 122.78,
+     "andes": "脱調",
+     "slip": 14.51059918556659,
+     "max_deg": 360.840771264108,
+     "t_end": 18.519475327301777,
+     "v_err": 2.787317674446399e-07
+    },
+    {
+     "tc": 0.20030570717517548,
+     "band_ms": 0.013574380318459589,
+     "proof": "安定",
+     "proof_t": 131.565,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 127.60388692647281,
+     "t_end": 40.0,
+     "v_err": 2.1421272544674963e-07
+    },
+    {
+     "tc": 0.20031792824920558,
+     "band_ms": 0.010867768651223741,
+     "proof": "安定",
+     "proof_t": 127.861,
+     "andes": "脱調",
+     "slip": 19.29141880195499,
+     "max_deg": 361.30228629124286,
+     "t_end": 40.0,
+     "v_err": 2.780687070602639e-07
+    },
+    {
+     "tc": 0.20039106874537538,
+     "band_ms": 0.13541322277887957,
+     "proof": "脱調",
+     "proof_t": 15.362,
+     "andes": "脱調",
+     "slip": 15.3617666666661,
+     "max_deg": 360.82412840133054,
+     "t_end": 23.043,
+     "v_err": 3.38341361483252e-07
+    },
+    {
+     "tc": 0.20058319684449089,
+     "band_ms": 0.24884297545213485,
+     "proof": "安定",
+     "proof_t": 118.042,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 129.9407646472996,
+     "t_end": 40.0,
+     "v_err": 2.039699599221123e-07
+    },
+    {
+     "tc": 0.2013425356872176,
+     "band_ms": 1.2698347104560526,
+     "proof": "脱調",
+     "proof_t": 4.235,
+     "andes": "脱調",
+     "slip": 4.2344050350739,
+     "max_deg": 363.298315496752,
+     "t_end": 20.0,
+     "v_err": 2.867271854389841e-07
+    },
+    {
+     "tc": 0.20198604808410892,
+     "band_ms": 0.017190082871820778,
+     "proof": "安定",
+     "proof_t": 120.905,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 138.88393842968688,
+     "t_end": 40.0,
+     "v_err": 2.215519800952137e-07
+    },
+    {
+     "tc": 0.20399464312595228,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.882,
+     "andes": "脱調",
+     "slip": 1.8692666666666677,
+     "max_deg": 361.39841683297544,
+     "t_end": 20.0,
+     "v_err": 2.2951963596362646e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:26:25-26",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.12787394815950393,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 104.686,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 105.84567284581209,
+     "t_end": 40.0,
+     "v_err": 1.8863982775840782e-07
+    },
+    {
+     "tc": 0.13187394815940934,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.449,
+     "andes": "脱調",
+     "slip": 1.433796357543124,
+     "max_deg": 361.94134234080775,
+     "t_end": 20.0,
+     "v_err": 3.2946586842053094e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:26:26-27",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.13941155146494566,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 105.285,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 106.94520359120217,
+     "t_end": 40.0,
+     "v_err": 1.9895103609002263e-07
+    },
+    {
+     "tc": 0.14341155146485107,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.349,
+     "andes": "脱調",
+     "slip": 1.3344890388641448,
+     "max_deg": 364.1343660860912,
+     "t_end": 20.0,
+     "v_err": 2.7233859639652636e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:26:26-28",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.09983754695713287,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 98.481,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 89.83422730323332,
+     "t_end": 40.0,
+     "v_err": 1.4467482944979793e-07
+    },
+    {
+     "tc": 0.10383754695703828,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.568,
+     "andes": "脱調",
+     "slip": 1.5497882840708472,
+     "max_deg": 363.97247739050164,
+     "t_end": 20.0,
+     "v_err": 2.2189993748034098e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:26:26-29",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.08202345980498649,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 95.898,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 83.7238127628571,
+     "t_end": 40.0,
+     "v_err": 1.4979629192612975e-07
+    },
+    {
+     "tc": 0.0860234598048919,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.673,
+     "andes": "脱調",
+     "slip": 1.6645552821394325,
+     "max_deg": 363.50584231521356,
+     "t_end": 20.0,
+     "v_err": 2.8208192615064576e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:27:17-27",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.18417338467315858,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 106.209,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 114.64765180285367,
+     "t_end": 40.0,
+     "v_err": 1.5897012461962845e-07
+    },
+    {
+     "tc": 0.188173384673064,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.433,
+     "andes": "脱調",
+     "slip": 1.429459202377196,
+     "max_deg": 360.6680026776124,
+     "t_end": 20.0,
+     "v_err": 2.679584112375011e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:27:26-27",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.19037548835422058,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 107.65,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 119.87076977433966,
+     "t_end": 40.0,
+     "v_err": 2.006454022929205e-07
+    },
+    {
+     "tc": 0.1943754883550355,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.43,
+     "andes": "脱調",
+     "slip": 1.422311275423769,
+     "max_deg": 361.7673744169006,
+     "t_end": 20.0,
+     "v_err": 2.7142108743882787e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:28:26-28",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.10284840345593693,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 97.958,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 88.46614685775295,
+     "t_end": 40.0,
+     "v_err": 1.4530234171417078e-07
+    },
+    {
+     "tc": 0.10684840345584234,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.538,
+     "andes": "脱調",
+     "slip": 1.527080765461681,
+     "max_deg": 364.06215547434493,
+     "t_end": 20.0,
+     "v_err": 2.1842977104835626e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:28:28-29",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.06336572126201645,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 94.036,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 80.1318861912176,
+     "t_end": 40.0,
+     "v_err": 1.4282920668406973e-07
+    },
+    {
+     "tc": 0.06736572126192186,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.842,
+     "andes": "脱調",
+     "slip": 1.802822134153831,
+     "max_deg": 360.0451668896739,
+     "t_end": 20.0,
+     "v_err": 2.253480687053333e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:29:26-29",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.07310535311808053,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 95.804,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 83.0123513955128,
+     "t_end": 40.0,
+     "v_err": 1.4660259717302893e-07
+    },
+    {
+     "tc": 0.07710535311798594,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.622,
+     "andes": "脱調",
+     "slip": 1.601096618968494,
+     "max_deg": 360.88919200384896,
+     "t_end": 20.0,
+     "v_err": 2.7808917535399047e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:29:28-29",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.053918688955491234,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 94.204,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 79.53999528948953,
+     "t_end": 40.0,
+     "v_err": 1.4333555564682854e-07
+    },
+    {
+     "tc": 0.05791868895539665,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.778,
+     "andes": "脱調",
+     "slip": 1.7616390805731021,
+     "max_deg": 360.36997025940485,
+     "t_end": 20.0,
+     "v_err": 2.2480955558235038e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:2:1-2",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.14264521036784572,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 104.612,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 100.5781477186324,
+     "t_end": 40.0,
+     "v_err": 2.1412900830242165e-07
+    },
+    {
+     "tc": 0.14664521036775113,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 2.586,
+     "andes": "脱調",
+     "slip": 2.5623916666667004,
+     "max_deg": 360.6202430383044,
+     "t_end": 20.0,
+     "v_err": 2.3745046068279763e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:2:2-25",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.17445373027749156,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 113.103,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 133.4896077488142,
+     "t_end": 40.0,
+     "v_err": 1.9220634783767565e-07
+    },
+    {
+     "tc": 0.17845373027830647,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 2.355,
+     "andes": "脱調",
+     "slip": 2.3442666666666896,
+     "max_deg": 361.0170035421711,
+     "t_end": 20.0,
+     "v_err": 2.134947868492887e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:2:2-3",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.2390449098420504,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 112.966,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 113.46269491917447,
+     "t_end": 40.0,
+     "v_err": 2.1799503013841814e-07
+    },
+    {
+     "tc": 0.24304490984195581,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.749,
+     "andes": "脱調",
+     "slip": 1.737528332954028,
+     "max_deg": 360.3828149652139,
+     "t_end": 4.271114391934663,
+     "v_err": 4.234343105036231e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:39:1-39",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.3777928061608691,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 108.943,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 119.5082099508281,
+     "t_end": 40.0,
+     "v_err": 2.2751148098798524e-07
+    },
+    {
+     "tc": 0.3817928061607745,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 2.578,
+     "andes": "脱調",
+     "slip": 2.5876000000000476,
+     "max_deg": 360.71637000109206,
+     "t_end": 20.0,
+     "v_err": 2.458584738018743e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:39:9-39",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.4395741735534102,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 109.166,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 131.20461799676806,
+     "t_end": 40.0,
+     "v_err": 2.170965356373955e-07
+    },
+    {
+     "tc": 0.44357417355331563,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 2.538,
+     "andes": "脱調",
+     "slip": 2.558433333333383,
+     "max_deg": 360.54880483610975,
+     "t_end": 20.0,
+     "v_err": 1.935663318519687e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:3:2-3",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.2192999436510945,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 113.393,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 119.65827573986522,
+     "t_end": 40.0,
+     "v_err": 2.1757554258261536e-07
+    },
+    {
+     "tc": 0.22329994365099992,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.754,
+     "andes": "脱調",
+     "slip": 1.73649055739918,
+     "max_deg": 360.21571130363424,
+     "t_end": 5.392251331326572,
+     "v_err": 3.9674289581403954e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:3:3-18",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.22520753568733198,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 115.904,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 127.50720732948015,
+     "t_end": 40.0,
+     "v_err": 2.3051709574506418e-07
+    },
+    {
+     "tc": 0.2273389819683871,
+     "band_ms": 0.2628925622047973,
+     "proof": "脱調",
+     "proof_t": 10.658,
+     "andes": "脱調",
+     "slip": 10.651202346424153,
+     "max_deg": 361.1333635998324,
+     "t_end": 20.0,
+     "v_err": 2.80198240387719e-07
+    },
+    {
+     "tc": 0.22750080015066487,
+     "band_ms": 0.060743801441276446,
+     "proof": "安定",
+     "proof_t": 121.216,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 144.10629353671501,
+     "t_end": 40.0,
+     "v_err": 2.1390723625724917e-07
+    },
+    {
+     "tc": 0.22773722577039734,
+     "band_ms": 0.4121074380236678,
+     "proof": "脱調",
+     "proof_t": 8.98,
+     "andes": "脱調",
+     "slip": 8.99926666666646,
+     "max_deg": 362.7533179023116,
+     "t_end": 20.0,
+     "v_err": 3.246409908674863e-07
+    },
+    {
+     "tc": 0.2281440026290511,
+     "band_ms": 0.4014462811028352,
+     "proof": "安定",
+     "proof_t": 114.722,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 131.24281365655034,
+     "t_end": 40.0,
+     "v_err": 2.276278210366911e-07
+    },
+    {
+     "tc": 0.23034472577000997,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.713,
+     "andes": "脱調",
+     "slip": 1.7175007708456795,
+     "max_deg": 362.6156466005291,
+     "t_end": 20.0,
+     "v_err": 3.9823552933082595e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:3:3-4",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.21743142374180024,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 112.097,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 110.24132042238966,
+     "t_end": 40.0,
+     "v_err": 2.2410635835967696e-07
+    },
+    {
+     "tc": 0.22143142374170566,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.645,
+     "andes": "脱調",
+     "slip": 1.6332675127168883,
+     "max_deg": 361.4474767097292,
+     "t_end": 20.0,
+     "v_err": 4.3227003182488843e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:4:3-4",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.19227214500369882,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 111.874,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 120.16844319817764,
+     "t_end": 40.0,
+     "v_err": 2.402494511111186e-07
+    },
+    {
+     "tc": 0.19627214500360424,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.518,
+     "andes": "脱調",
+     "slip": 1.5002132937248442,
+     "max_deg": 360.3776199982547,
+     "t_end": 20.0,
+     "v_err": 4.0512359916755614e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:4:4-14",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.20847616453829687,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 113.878,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 124.29737698022406,
+     "t_end": 40.0,
+     "v_err": 2.1829657992356033e-07
+    },
+    {
+     "tc": 0.21247616453820228,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.725,
+     "andes": "脱調",
+     "slip": 1.7100999999999948,
+     "max_deg": 360.573526363049,
+     "t_end": 20.0,
+     "v_err": 2.8057451684215806e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:4:4-5",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.20013690834002773,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 113.796,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 123.86534075141405,
+     "t_end": 40.0,
+     "v_err": 2.438753601285981e-07
+    },
+    {
+     "tc": 0.20413690833993314,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.42,
+     "andes": "脱調",
+     "slip": 1.4102661282631654,
+     "max_deg": 360.275039557634,
+     "t_end": 20.0,
+     "v_err": 4.871079662960298e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:5:4-5",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.1718615890304136,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 111.111,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 122.26283764972274,
+     "t_end": 40.0,
+     "v_err": 2.4434656120675413e-07
+    },
+    {
+     "tc": 0.1758615890312285,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.216,
+     "andes": "脱調",
+     "slip": 1.204186478062468,
+     "max_deg": 361.0486233966939,
+     "t_end": 20.0,
+     "v_err": 5.052399852101264e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:5:5-6",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.17722330954165955,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 115.06,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 130.0563370527463,
+     "t_end": 40.0,
+     "v_err": 2.861497900852328e-07
+    },
+    {
+     "tc": 0.18122330954156496,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.515,
+     "andes": "脱調",
+     "slip": 1.5038499999999946,
+     "max_deg": 361.83795679365244,
+     "t_end": 20.0,
+     "v_err": 4.054789541907411e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:5:5-8",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.18419475957944087,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 112.74,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 124.89950631328163,
+     "t_end": 40.0,
+     "v_err": 3.0699466746497706e-07
+    },
+    {
+     "tc": 0.18819475957934628,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.665,
+     "andes": "脱調",
+     "slip": 1.6567666666666605,
+     "max_deg": 362.0046664514511,
+     "t_end": 20.0,
+     "v_err": 3.3828749773645583e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:6:5-6",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.1694960368140528,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 114.898,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 130.08104285566404,
+     "t_end": 40.0,
+     "v_err": 2.858575496311744e-07
+    },
+    {
+     "tc": 0.1734960368148677,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.395,
+     "andes": "脱調",
+     "slip": 1.3878424969164178,
+     "max_deg": 361.47302490146706,
+     "t_end": 4.630514749785287,
+     "v_err": 4.41543625884222e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:6:6-11",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.1680745492112692,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 112.423,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 118.4796436748016,
+     "t_end": 40.0,
+     "v_err": 2.028189549641013e-07
+    },
+    {
+     "tc": 0.1720745492111746,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.245,
+     "andes": "脱調",
+     "slip": 1.243751209210773,
+     "max_deg": 361.60002760301927,
+     "t_end": 20.0,
+     "v_err": 4.5850680466252847e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:6:6-7",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.175114782118726,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 113.016,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 125.58730369779725,
+     "t_end": 40.0,
+     "v_err": 2.718223820474819e-07
+    },
+    {
+     "tc": 0.1791147821186314,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.66,
+     "andes": "脱調",
+     "slip": 1.644474999999994,
+     "max_deg": 360.76984828670606,
+     "t_end": 20.0,
+     "v_err": 2.786212301431057e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:7:6-7",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.2121500939147154,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 113.133,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 126.13648765176201,
+     "t_end": 40.0,
+     "v_err": 2.714752611598925e-07
+    },
+    {
+     "tc": 0.2161500939146208,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.717,
+     "andes": "脱調",
+     "slip": 1.6984333333333277,
+     "max_deg": 360.9413373996261,
+     "t_end": 20.0,
+     "v_err": 2.7676552249999986e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:7:7-8",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.21540512772389775,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 113.603,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 129.5046212398534,
+     "t_end": 40.0,
+     "v_err": 2.501421222378397e-07
+    },
+    {
+     "tc": 0.21940512772380316,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.653,
+     "andes": "脱調",
+     "slip": 1.6528083333333272,
+     "max_deg": 361.2408471412258,
+     "t_end": 20.0,
+     "v_err": 2.6184644358329123e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:8:5-8",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.21085366265924677,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 112.829,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 126.14329494235913,
+     "t_end": 40.0,
+     "v_err": 3.07226959650464e-07
+    },
+    {
+     "tc": 0.21485366266006167,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.69,
+     "andes": "脱調",
+     "slip": 1.6817666666666604,
+     "max_deg": 361.04845635425613,
+     "t_end": 20.0,
+     "v_err": 3.385846932824066e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:8:7-8",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.2123750751316038,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 113.568,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 128.8296854667905,
+     "t_end": 40.0,
+     "v_err": 2.5031799510966124e-07
+    },
+    {
+     "tc": 0.21637507513150922,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 1.673,
+     "andes": "脱調",
+     "slip": 1.6569749999999939,
+     "max_deg": 361.1791722929606,
+     "t_end": 20.0,
+     "v_err": 2.617881437738667e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:8:8-9",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.17315493989462993,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 108.323,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 130.44735554734598,
+     "t_end": 40.0,
+     "v_err": 2.1342773948163085e-07
+    },
+    {
+     "tc": 0.17715493989453535,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 2.453,
+     "andes": "脱調",
+     "slip": 2.4459333333333633,
+     "max_deg": 360.06734018251996,
+     "t_end": 20.0,
+     "v_err": 1.9380580118522062e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:9:8-9",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.38103589406455285,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 109.24,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 136.7673634965807,
+     "t_end": 40.0,
+     "v_err": 2.1541016925752388e-07
+    },
+    {
+     "tc": 0.38503589406445826,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 2.708,
+     "andes": "脱調",
+     "slip": 2.687600000000053,
+     "max_deg": 361.1850363277542,
+     "t_end": 20.0,
+     "v_err": 1.992112373949695e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  },
+  {
+   "id": "ne39:9:9-39",
+   "damp": "0.1",
+   "points": [
+    {
+     "tc": 0.40613356498852227,
+     "band_ms": null,
+     "proof": "安定",
+     "proof_t": 109.493,
+     "andes": "安定",
+     "slip": null,
+     "max_deg": 140.0338645461963,
+     "t_end": 40.0,
+     "v_err": 2.1507707703705137e-07
+    },
+    {
+     "tc": 0.4101335649884277,
+     "band_ms": null,
+     "proof": "脱調",
+     "proof_t": 2.612,
+     "andes": "脱調",
+     "slip": 2.595933333333383,
+     "max_deg": 360.0385548637471,
+     "t_end": 20.0,
+     "v_err": 1.914644232048346e-07
+    }
+   ],
+   "code": "f444d0607e4eb1a9"
+  }
+ ]
 }
