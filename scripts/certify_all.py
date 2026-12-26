@@ -191,18 +191,27 @@ def andes(net, damp, out, k, m):
 
 def andes_fine(net, damp, out, k, m):
     """andes の全部の点を、ANDES の時間の刻みだけを 1/4(1/960 秒)にして解き直す。元の結果は残し、並べて載せる。"""
+    _andes_again(net, damp, out, k, m, "andes_fine", h=1 / 960)
+
+
+def andes_bolt(net, damp, out, k, m):
+    """同じく、短絡のリアクタンスだけを 1e-6 pu から 1e-8 pu にして解き直す。証明は完全な短絡(0 pu)なので、こちらのほうが同じ問題に近い。"""
+    _andes_again(net, damp, out, k, m, "andes_bolt", xf=1e-8)
+
+
+def _andes_again(net, damp, out, k, m, kind, **kw):
     from ajg_analysis import andes_check as A
     n = C.load_net(net)
     todo = [(json.loads(f.read_text()), j) for f in sorted((out / "andes").glob(f"{net}_*_{damp}.json")) for j in range(len(json.loads(f.read_text())["points"]))]
     for r, j in todo[k::m]:
-        f, p = out / "andes_fine" / f"{_key(r['id'], damp)}_{j:02d}.json", r["points"][j]
+        f, p = out / kind / f"{_key(r['id'], damp)}_{j:02d}.json", r["points"][j]
         if f.exists():
             continue
         _, fb, tr = _split(r["id"])
         T = max(20.0, 1.5 * p["proof_t"]) if p["proof"] == "脱調" else 40.0
-        q = A.run(n, fb, tr, p["tc"], float(damp), t_end=T, h=1 / 960)
+        q = A.run(n, fb, tr, p["tc"], float(damp), t_end=T, **kw)
         got = "電圧が合わない" if q["v_err"] is None or q["v_err"] > 1e-3 else "脱調" if q["slip"] is not None else "安定" if q["t_end"] >= T - 1e-6 else "途中で止まった"
-        _write(f, {"id": r["id"], "damp": damp, "tc": p["tc"], "andes": got, "slip": q["slip"], "v_err": q["v_err"], "h": 1 / 960})
+        _write(f, {"id": r["id"], "damp": damp, "tc": p["tc"], "andes": got, "slip": q["slip"], "v_err": q["v_err"], **kw})
 
 
 def _join(parts: list[dict]) -> list[dict]:
@@ -254,12 +263,14 @@ def collect(out: Path) -> dict:
                 t["float_was_wrong"] = len(t["float_was_wrong"])
         r["damp"] = str(r["damp"])
         pts.append(r)
-    an, thin = read("andes"), {(r["id"], r["damp"], r["tc"]): r for r in read("andes_fine")}
-    for r in an:                                    # ANDES の刻みを 1/4 にした答えを、元の答えの隣に置く
-        for p in r["points"]:
-            q = thin.get((r["id"], r["damp"], p["tc"]))
-            if q:
-                p["andes_h4"], p["slip_h4"], p["v_err_h4"] = q["andes"], q["slip"], q["v_err"]
+    an = read("andes")
+    for kind, tag in (("andes_fine", "h4"), ("andes_bolt", "xf8")):      # 刻みを 1/4 にした答えと、短絡を 1e-8 pu にした答えを、元の答えの隣に置く
+        again = {(r["id"], r["damp"], r["tc"]): r for r in read(kind)}
+        for r in an:
+            for p in r["points"]:
+                q = again.get((r["id"], r["damp"], p["tc"]))
+                if q:
+                    p[f"andes_{tag}"], p[f"slip_{tag}"], p[f"v_err_{tag}"] = q["andes"], q["slip"], q["v_err"]
     return {"about": "証明した除去時間の切り替わり(ajg-analysis cct)。作り方は scripts/certify_all.py、意味は docs/CERT.md。時刻の正本は tc_ticks / 2^40 秒",
             "code": next(iter(codes), None),
             "points": pts, "covers": _join(read("covers")), "windows": _join(read("windows")), "andes": an}
@@ -309,7 +320,7 @@ def main(a: list[str]) -> int:
         _write(ROOT / "registry" / "cct_certified.json", d)
         _say(f"切り替わり {sum(len(r['transitions']) for r in d['points'])}・覆い {len(d['covers'])}・窓 {len(d['windows'])}・ANDES {len(d['andes'])}")
         return 0
-    jobs = {f.__name__: f for f in (points, fine, andes_fine, covers, windows, recheck, andes)}
+    jobs = {f.__name__: f for f in (points, fine, andes_fine, andes_bolt, covers, windows, recheck, andes)}
     if len(a) not in (4, 6) or a[0] not in jobs:
         print(__doc__, file=sys.stderr)
         return 2

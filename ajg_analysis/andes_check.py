@@ -75,7 +75,8 @@ def post_voltage(net: classical.Net, trip) -> np.ndarray:
     return np.linalg.solve(Y, R)
 
 
-def run(net: classical.Net, fault_bus: int, trip, tc: float, damp: float = 0.1, t_end: float = 15.0, h: float = 1 / 240, **kw) -> dict:
+def run(net: classical.Net, fault_bus: int, trip, tc: float, damp: float = 0.1, t_end: float = 15.0, h: float = 1 / 240, tol: float = 1e-6,
+        **kw) -> dict:
     """除去のあとの相差角の開き(事故の前からの変化)の最大と、2π を越えた時刻。"""
     W, off, seen = post_voltage(net, trip), kw.get("t0", 0.1) + tc, []
     Ei, xd1 = np.abs(classical.internal(net, classical.power_flow(net))[0]), np.array([net.xd1[b] for b in net.gens])
@@ -101,7 +102,7 @@ def run(net: classical.Net, fault_bus: int, trip, tc: float, damp: float = 0.1, 
         ss.PFlow.run()
         ss.TDS.callpert = start
         c = ss.TDS.config
-        c.tf, c.tstep, c.fixt, c.shrinkt, c.criteria, c.no_tqdm, c.tol, c.max_iter = t_end, h, 1, 1, 0, 1, 1e-6, 30
+        c.tf, c.tstep, c.fixt, c.shrinkt, c.criteria, c.no_tqdm, c.tol, c.max_iter = t_end, h, 1, 1, 0, 1, tol, 30
         ss.TDS.run()
     t = np.asarray(ss.dae.ts.t)
     d = ss.dae.ts.x[:, ss.GENCLS.delta.a]

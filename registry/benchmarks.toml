@@ -65,7 +65,7 @@ source = "https://github.com/MATPOWER/matpower/blob/master/data/case39.m"
 has = "文献の CCT は、機械の定数の版・周波数・減衰がそろっていない(同じ事故で 2 倍以上違う)"
 use = "除去時間の窓(境が 1 つでない事故)の証明と、ANDES との突き合わせ"
 status = "取得済み"
-note = "文献の 25 件の CCT とは条件が書かれていないため再現できていない。ANDES(GENCLS)とは、前の版の表の 10 件 42 点のうち 41 点で判定が一致し、残り 1 点は ANDES が途中で止まった(いまの版の 18 件は計算中)"
+note = "文献の 25 件の CCT とは条件が書かれていないため再現できていない。ANDES(GENCLS)とは 66 件 252 点のうち 233 点で判定が一致(境から 2 ms 外の 132 点は全部)。合わない 19 点のうち 4 点は ANDES の電圧が途中で外れたもの、15 点は細い帯の中かそのすぐ脇"
 
 [benchmarks."andes.ieee39"]
 title = "IEEE 39 母線(ANDES の同梱)"
