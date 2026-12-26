@@ -1,0 +1,446 @@
+{
+ "about": "scripts/andes_shift.py が書く。細い帯の本当の幅と、ANDES の境のずれ(模擬。証明ではない)",
+ "shift": {
+  "id": "ne39:25:25-26",
+  "damp": "0.1",
+  "tc_from": 0.199272,
+  "step": 1e-06,
+  "simulated": ".......xxxxxxxxxxxxxxxxxx.xxxxxxxx",
+  "andes": {
+   "1e-06": "...................xxxxxxxxxxxxxxx",
+   "1e-08": "..........xxxxxxxxxxxxxxxxxx.xxxxx"
+  }
+ },
+ "bands": [
+  {
+   "id": "ne39:16:16-17",
+   "tc": 0.1361248309540315,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 15.75,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:16:16-21",
+   "tc": 0.14788158715236932,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 14.999999999999998,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "電圧が合わない"
+  },
+  {
+   "id": "ne39:16:16-21",
+   "tc": 0.14789219665635756,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 8.0,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:16:16-21",
+   "tc": 0.1479013392181514,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 4.749999999999999,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:16:16-21",
+   "tc": 0.14801503756552847,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 15.5,
+   "at_least": true,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:16:16-21",
+   "tc": 0.14936491359912907,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 25.25,
+   "at_least": true,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:16:16-21",
+   "tc": 0.14939842599596886,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 26.75,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:16:16-21",
+   "tc": 0.1494355334334614,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 30.25,
+   "at_least": true,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:16:16-21",
+   "tc": 0.15483860161566554,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 7.25,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:16:16-21",
+   "tc": 0.15484921111965377,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 4.5,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:21:16-21",
+   "tc": 0.18523620679934538,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 22.749999999999996,
+   "at_least": false,
+   "andes": "電圧が合わない",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:21:16-21",
+   "tc": 0.18525712622067658,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 17.5,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:21:16-21",
+   "tc": 0.19312658903072588,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 6.75,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:21:16-21",
+   "tc": 0.19314228117946186,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 6.0,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:21:21-22",
+   "tc": 0.14219908527411462,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 20.5,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:21:21-22",
+   "tc": 0.14404082081091474,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 10.0,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:21:21-22",
+   "tc": 0.15280141998482577,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 30.25,
+   "at_least": true,
+   "andes": "安定",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:21:21-22",
+   "tc": 0.15314898196811555,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 2.25,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:21:21-22",
+   "tc": 0.15316727742356306,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 30.25,
+   "at_least": true,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:22:21-22",
+   "tc": 0.12974839218622947,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 20.249999999999996,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:22:21-22",
+   "tc": 0.13164440458331228,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 9.25,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:22:21-22",
+   "tc": 0.14084211119461543,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 2.5,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:22:21-22",
+   "tc": 0.14086562359079835,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 26.5,
+   "at_least": true,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:22:22-23",
+   "tc": 0.21086100018783327,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 10.25,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:22:22-23",
+   "tc": 0.21087712622102117,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 4.0,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:23:22-23",
+   "tc": 0.2142949182943994,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 0.5,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:23:22-23",
+   "tc": 0.21430385424537235,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 1.5,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:23:23-24",
+   "tc": 0.18968439613126975,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 13.25,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:23:23-24",
+   "tc": 0.18970200976673368,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 2.25,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:23:23-24",
+   "tc": 0.18972011927144194,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 27.499999999999996,
+   "at_least": true,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:23:23-24",
+   "tc": 0.18974304282528465,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 20.75,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:24:23-24",
+   "tc": 0.18544816491339589,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 2.75,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:24:23-24",
+   "tc": 0.18546199755837733,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 14.75,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:24:23-24",
+   "tc": 0.1859370285501427,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 25.25,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:24:23-24",
+   "tc": 0.18596095416978642,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 22.0,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:25:25-26",
+   "tc": 0.19949823816659773,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 1.0,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:25:25-26",
+   "tc": 0.19951688486071362,
+   "proof": "脱調",
+   "simulated": "脱調",
+   "width_us": 21.499999999999996,
+   "at_least": true,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:25:25-26",
+   "tc": 0.19953654395158082,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 4.0,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:25:25-26",
+   "tc": 0.20012799023334082,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 5.25,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:25:25-26",
+   "tc": 0.20028999436544836,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 16.25,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:25:25-26",
+   "tc": 0.20030570717517548,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 6.0,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "安定"
+  },
+  {
+   "id": "ne39:25:25-26",
+   "tc": 0.20031792824920558,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 1.25,
+   "at_least": false,
+   "andes": "脱調",
+   "andes_xf8": "脱調"
+  },
+  {
+   "id": "ne39:25:25-26",
+   "tc": 0.20198604808410892,
+   "proof": "安定",
+   "simulated": "安定",
+   "width_us": 8.0,
+   "at_least": false,
+   "andes": "安定",
+   "andes_xf8": "安定"
+  }
+ ]
+}

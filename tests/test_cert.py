@@ -1,6 +1,7 @@
 """除去時間の安定・脱調の証明(ajg_analysis/cert)の確かめ。包みが本当に包んでいるか、別に作った検査器と合うかを見る。"""
 import json
 import math
+import sys
 import tomllib
 
 import pytest
@@ -325,6 +326,37 @@ def test_bisect_numbers_in_documents():
     want = f"5 秒なら {b['over_many']['5']} 件、30 秒でも {b['over_many']['30']} 件"
     for f in ("README.md", "docs/claims.json"):
         assert want in (ROOT / f).read_text() and f"最大 {b['worst_ms']['5']:.1f} ms" in (ROOT / f).read_text(), f
+
+
+def test_band_widths_in_documents():
+    """文書の「安定に戻る帯」の幅は、事故ごとにいちばん広いもの。証明した点から計算した値と同じ。"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_windows
+    widest = []
+    for r in _table()["points"]:
+        e = build_windows.edges(r) if r["net"] == "ne39" and r["damp"] == "0.1" else []
+        if len(e) > 1:
+            widest.append(max(1e3 * (e[j + 1] - e[j]) for j in range(1, len(e) - 1, 2)))       # 境は 安→脱・脱→安・安→脱 … の順
+    want = f"安定に戻る帯は、事故ごとにいちばん広いもので幅 {min(widest):.3f}〜{max(widest):.1f} ms"
+    for f in ("README.md", "docs/reports/2026-12-26_kaizen.md"):
+        assert want in (ROOT / f).read_text(), f
+    assert f"{sum(w < 1 for w in widest)} 件はそれでも 1 ms に満たない" in (ROOT / "README.md").read_text()
+
+
+def test_andes_counts_in_documents():
+    """文書の「ANDES と判定が同じ点の数」は、表から数えた値と同じ。細い帯の真ん中の判定は、証明と模擬で同じ。"""
+    q = [p for r in _table()["andes"] for p in r["points"]]
+    parts = [[p for p in q if p["band_ms"] is None], [p for p in q if p["band_ms"] and p["band_ms"] >= .05], [p for p in q if p["band_ms"] and p["band_ms"] < .05]]
+    cert = (ROOT / "docs/CERT.md").read_text()
+    for k, name in (("andes", "刻み 1/240 秒、短絡 1e-6 pu(元の条件)"), ("andes_h4", "刻みだけ 1/960 秒"), ("andes_xf8", "短絡だけ 1e-8 pu")):
+        same = [sum(p["proof"] == p[k] for p in g) for g in parts]
+        assert f"| {name} | {same[0]} | {same[1]} | {same[2]} | {sum(p[k] in ('電圧が合わない', '途中で止まった') for p in q)} |" in cert, k
+    n = sum(p["proof"] == p["andes"] for p in q)
+    assert f"{len(q)} 点を比べ、{n} 点で判定が同じ" in (ROOT / "docs/claims.json").read_text()
+    d = json.loads((ROOT / "registry/andes_shift.json").read_text())
+    b, sim, late = d["bands"], d["shift"]["simulated"], d["shift"]["andes"]["1e-08"]
+    assert len(b) == len(parts[2]) and all(x["proof"] == x["simulated"] for x in b)
+    assert late[3:] == sim[:-3] and late.index("x") - sim.index("x") == 3 and d["shift"]["andes"]["1e-06"].index("x") - sim.index("x") == 12
 
 
 @pytest.mark.parametrize("tc, slips", [(0.175115, False), (0.179115, True)])
