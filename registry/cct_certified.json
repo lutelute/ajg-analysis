@@ -6442,43 +6442,33 @@
    "damp": "0.5",
    "range": [
     0.0,
-    0.1999999999998181
+    0.5
    ],
    "runs": [
     {
      "verdict": "安定",
      "from": 0.0,
-     "to": 0.1999999999998181,
-     "cells": 1218,
-     "t_after_max": 16.02,
-     "max_sep_deg": 90.41
-    }
-   ],
-   "cells_tried": 1353,
-   "seconds": 911.4,
-   "data": "95eda749b2d8afb7",
-   "code": "f444d0607e4eb1a9",
-   "poly_degree": 5,
-   "wmin": 1e-07
-  },
-  {
-   "id": "ne39:13:10-13",
-   "damp": "0.5",
-   "range": [
-    0.25,
-    0.5
-   ],
-   "runs": [
+     "to": 0.22969564430150058,
+     "cells": 5738,
+     "t_after_max": 18.104,
+     "max_sep_deg": 146.5
+    },
+    {
+     "verdict": "未決",
+     "from": 0.22969564430150058,
+     "to": 0.22979754322386725,
+     "cells": 1019
+    },
     {
      "verdict": "脱調",
-     "from": 0.25,
+     "from": 0.22979754322386725,
      "to": 0.5,
-     "cells": 1259,
-     "t_after_max": 0.895
+     "cells": 1696,
+     "t_after_max": 3.048
     }
    ],
-   "cells_tried": 1259,
-   "seconds": 194.0,
+   "cells_tried": 11132,
+   "seconds": 9974.0,
    "data": "95eda749b2d8afb7",
    "code": "f444d0607e4eb1a9",
    "poly_degree": 5,
@@ -6554,43 +6544,47 @@
    "damp": "0.5",
    "range": [
     0.0,
-    0.1999999999998181
+    0.5
    ],
    "runs": [
     {
      "verdict": "安定",
      "from": 0.0,
-     "to": 0.1999999999998181,
-     "cells": 1263,
-     "t_after_max": 16.23,
-     "max_sep_deg": 90.85
-    }
-   ],
-   "cells_tried": 1412,
-   "seconds": 1019.0,
-   "data": "95eda749b2d8afb7",
-   "code": "f444d0607e4eb1a9",
-   "poly_degree": 5,
-   "wmin": 1e-07
-  },
-  {
-   "id": "ne39:14:13-14",
-   "damp": "0.5",
-   "range": [
-    0.25,
-    0.5
-   ],
-   "runs": [
+     "to": 0.2279987111533046,
+     "cells": 5656,
+     "t_after_max": 17.982,
+     "max_sep_deg": 141.56
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2279987111533046,
+     "to": 0.22800061113321135,
+     "cells": 19
+    },
+    {
+     "verdict": "安定",
+     "from": 0.22800061113321135,
+     "to": 0.22800091113003873,
+     "cells": 3,
+     "t_after_max": 17.842,
+     "max_sep_deg": 141.61
+    },
+    {
+     "verdict": "未決",
+     "from": 0.22800091113003873,
+     "to": 0.22807891030515748,
+     "cells": 780
+    },
     {
      "verdict": "脱調",
-     "from": 0.25,
+     "from": 0.22807891030515748,
      "to": 0.5,
-     "cells": 1259,
-     "t_after_max": 0.989
+     "cells": 1690,
+     "t_after_max": 2.902
     }
    ],
-   "cells_tried": 1259,
-   "seconds": 207.4,
+   "cells_tried": 10750,
+   "seconds": 9676.3,
    "data": "95eda749b2d8afb7",
    "code": "f444d0607e4eb1a9",
    "poly_degree": 5,
@@ -6601,43 +6595,74 @@
    "damp": "0.5",
    "range": [
     0.0,
-    0.1999999999998181
+    0.5
    ],
    "runs": [
     {
      "verdict": "安定",
      "from": 0.0,
-     "to": 0.1999999999998181,
-     "cells": 1297,
-     "t_after_max": 16.098,
-     "max_sep_deg": 91.05
-    }
-   ],
-   "cells_tried": 1472,
-   "seconds": 1032.8,
-   "data": "95eda749b2d8afb7",
-   "code": "f444d0607e4eb1a9",
-   "poly_degree": 5,
-   "wmin": 1e-07
-  },
-  {
-   "id": "ne39:14:14-15",
-   "damp": "0.5",
-   "range": [
-    0.25,
-    0.5
-   ],
-   "runs": [
+     "to": 0.2293209455865508,
+     "cells": 5583,
+     "t_after_max": 17.372,
+     "max_sep_deg": 142.27
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2293209455865508,
+     "to": 0.22932364555799722,
+     "cells": 27
+    },
+    {
+     "verdict": "安定",
+     "from": 0.22932364555799722,
+     "to": 0.2293264455283861,
+     "cells": 28,
+     "t_after_max": 17.181,
+     "max_sep_deg": 142.36
+    },
+    {
+     "verdict": "未決",
+     "from": 0.2293264455283861,
+     "to": 0.22932664552627102,
+     "cells": 2
+    },
+    {
+     "verdict": "安定",
+     "from": 0.22932664552627102,
+     "to": 0.22932684552415594,
+     "cells": 2,
+     "t_after_max": 17.279,
+     "max_sep_deg": 142.36
+    },
+    {
+     "verdict": "未決",
+     "from": 0.22932684552415594,
+     "to": 0.22938094495202677,
+     "cells": 541
+    },
     {
      "verdict": "脱調",
-     "from": 0.25,
+     "from": 0.22938094495202677,
+     "to": 0.22939036906700494,
+     "cells": 40,
+     "t_after_max": 2.687
+    },
+    {
+     "verdict": "未決",
+     "from": 0.22939036906700494,
+     "to": 0.2293929690395089,
+     "cells": 26
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2293929690395089,
      "to": 0.5,
-     "cells": 1259,
-     "t_after_max": 0.928
+     "cells": 1543,
+     "t_after_max": 2.342
     }
    ],
-   "cells_tried": 1259,
-   "seconds": 204.2,
+   "cells_tried": 10217,
+   "seconds": 8901.7,
    "data": "95eda749b2d8afb7",
    "code": "f444d0607e4eb1a9",
    "poly_degree": 5,
@@ -6699,43 +6724,46 @@
    "damp": "0.5",
    "range": [
     0.0,
-    0.1999999999998181
+    0.5
    ],
    "runs": [
     {
      "verdict": "安定",
      "from": 0.0,
-     "to": 0.1999999999998181,
-     "cells": 1225,
-     "t_after_max": 16.027,
-     "max_sep_deg": 101.6
-    }
-   ],
-   "cells_tried": 1377,
-   "seconds": 964.3,
-   "data": "95eda749b2d8afb7",
-   "code": "f444d0607e4eb1a9",
-   "poly_degree": 5,
-   "wmin": 1e-07
-  },
-  {
-   "id": "ne39:15:14-15",
-   "damp": "0.5",
-   "range": [
-    0.25,
-    0.5
-   ],
-   "runs": [
+     "to": 0.24766440667826828,
+     "cells": 5678,
+     "t_after_max": 17.575,
+     "max_sep_deg": 136.87
+    },
+    {
+     "verdict": "未決",
+     "from": 0.24766440667826828,
+     "to": 0.2477160061325776,
+     "cells": 516
+    },
     {
      "verdict": "脱調",
-     "from": 0.25,
+     "from": 0.2477160061325776,
+     "to": 0.24772444553946116,
+     "cells": 40,
+     "t_after_max": 2.841
+    },
+    {
+     "verdict": "未決",
+     "from": 0.24772444553946116,
+     "to": 0.24772644551831036,
+     "cells": 20
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.24772644551831036,
      "to": 0.5,
-     "cells": 1265,
-     "t_after_max": 1.69
+     "cells": 1478,
+     "t_after_max": 2.531
     }
    ],
-   "cells_tried": 1273,
-   "seconds": 290.8,
+   "cells_tried": 10102,
+   "seconds": 9340.0,
    "data": "95eda749b2d8afb7",
    "code": "f444d0607e4eb1a9",
    "poly_degree": 5,
@@ -6746,43 +6774,46 @@
    "damp": "0.5",
    "range": [
     0.0,
-    0.1999999999998181
+    0.5
    ],
    "runs": [
     {
      "verdict": "安定",
      "from": 0.0,
-     "to": 0.1999999999998181,
-     "cells": 1226,
-     "t_after_max": 15.474,
-     "max_sep_deg": 101.07
-    }
-   ],
-   "cells_tried": 1365,
-   "seconds": 949.0,
-   "data": "95eda749b2d8afb7",
-   "code": "f444d0607e4eb1a9",
-   "poly_degree": 5,
-   "wmin": 1e-07
-  },
-  {
-   "id": "ne39:15:15-16",
-   "damp": "0.5",
-   "range": [
-    0.25,
-    0.5
-   ],
-   "runs": [
+     "to": 0.24227992276337318,
+     "cells": 5730,
+     "t_after_max": 17.433,
+     "max_sep_deg": 134.83
+    },
+    {
+     "verdict": "未決",
+     "from": 0.24227992276337318,
+     "to": 0.24233972213096422,
+     "cells": 598
+    },
     {
      "verdict": "脱調",
-     "from": 0.25,
+     "from": 0.24233972213096422,
+     "to": 0.242351624913681,
+     "cells": 58,
+     "t_after_max": 2.89
+    },
+    {
+     "verdict": "未決",
+     "from": 0.242351624913681,
+     "to": 0.2423534248946453,
+     "cells": 18
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.2423534248946453,
      "to": 0.5,
-     "cells": 1265,
-     "t_after_max": 1.473
+     "cells": 1493,
+     "t_after_max": 2.566
     }
    ],
-   "cells_tried": 1273,
-   "seconds": 111.5,
+   "cells_tried": 10378,
+   "seconds": 6314.3,
    "data": "95eda749b2d8afb7",
    "code": "f444d0607e4eb1a9",
    "poly_degree": 5,
@@ -9659,20 +9690,47 @@
    "damp": "0.5",
    "range": [
     0.0,
-    0.4499999999998181
+    0.5
    ],
    "runs": [
     {
      "verdict": "安定",
      "from": 0.0,
-     "to": 0.4499999999998181,
-     "cells": 2413,
-     "t_after_max": 15.927,
-     "max_sep_deg": 117.04
+     "to": 0.47999786825039337,
+     "cells": 7154,
+     "t_after_max": 18.289,
+     "max_sep_deg": 148.97
+    },
+    {
+     "verdict": "未決",
+     "from": 0.47999786825039337,
+     "to": 0.4799980682482783,
+     "cells": 2
+    },
+    {
+     "verdict": "安定",
+     "from": 0.4799980682482783,
+     "to": 0.48000016822606995,
+     "cells": 21,
+     "t_after_max": 18.295,
+     "max_sep_deg": 148.94
+    },
+    {
+     "verdict": "未決",
+     "from": 0.48000016822606995,
+     "to": 0.480153466604861,
+     "cells": 1533
+    },
+    {
+     "verdict": "脱調",
+     "from": 0.480153466604861,
+     "to": 0.5,
+     "cells": 469,
+     "t_after_max": 5.048
     }
    ],
-   "cells_tried": 2530,
-   "seconds": 1742.8,
+   "cells_tried": 12227,
+   "seconds": 12934.0,
    "data": "95eda749b2d8afb7",
    "code": "f444d0607e4eb1a9",
    "poly_degree": 5,
