@@ -9,6 +9,7 @@ AJG シリーズの**解析の道具**を作るリポジトリ(公開、MIT)。�
 | 計画(段 0〜4) | [docs/PLAN.md](docs/PLAN.md) |
 | 解析の道具の台帳(シリーズ全体。どこに何があり、どこまで確かめたか) | [registry/tools.toml](registry/tools.toml) |
 | 道具を確かめる例題の台帳 | [registry/benchmarks.toml](registry/benchmarks.toml) |
+| 電気学会の標準モデルを手元で解く(置き方と前提) | [docs/IEEJ.md](docs/IEEJ.md) |
 | 作業の決まり | [CLAUDE.md](CLAUDE.md) |
 | 見せるページ(AJG Desk の「デモ」。過渡安定度の動く図・除去時間の窓・道具の台帳) | [docs/demos.json](docs/demos.json)・`docs/demos/*.html`(`python3 scripts/build_demo.py`・`scripts/build_windows.py` で作り直す) |
 
@@ -23,11 +24,12 @@ ajg-analysis smoke        # ANDES が手元で動くか(kundur 4 機・ieee14 5 
 ajg-analysis check        # 台帳の食い違い
 ajg-analysis cct          # 証明済みの、除去時間の安定・脱調の境(WSCC 9 母線・New England 39 母線)
 ajg-analysis claims       # 主な数字と、確かめた道
+ajg-analysis ieej         # 電気学会の標準モデル: 手元の配布データを読む(定数はこのリポジトリに無い)
 ```
 
 `--json` を付けると JSON で出す。
 
-試験は `python3 -m pip install -e '.[dyn,dev,cert]'` のあとに `python3 -m pytest -rs`。`python-flint` が無いと、証明の試験 `tests/test_cert.py` が丸ごと飛ばされ、57 件のうち 23 件しか走らない(飛ばされたものと理由は `-rs` で出る)。`node`・ANDES・隣の All-Japan-Grid が無いときも、それを使う試験が飛ばされる。
+試験は `python3 -m pip install -e '.[dyn,dev,cert]'` のあとに `python3 -m pytest -rs`。`python-flint` が無いと、証明の試験 `tests/test_cert.py` (34 件)が丸ごと飛ばされる。全部で 85 件のうち 4 件は、電気学会の配布データが手元にあるときだけ走る(飛ばされたものと理由は `-rs` で出る)。`node`・ANDES・隣の All-Japan-Grid が無いときも、それを使う試験が飛ばされる。
 
 ## 除去時間の安定・脱調の証明
 

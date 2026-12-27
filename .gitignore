@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 .claude/handover/
+# 公開しない手元のデータ(電気学会の標準モデルの配布データなど。docs/IEEJ.md)
+local/

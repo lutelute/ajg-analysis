@@ -205,7 +205,16 @@ path = "docs/PLAN.md"
 kind = "過渡安定度"
 model = "公表の定数のまま"
 status = "これから"
-note = "段 1。道具(ANDES・AJG の DAE・Y法)が同じ答えを出すかの物差し"
+note = "段 1。道具(ANDES・AJG の DAE・Y法)が同じ答えを出すかの物差し。読み込みは analysis.ieej_reader。754 号の答えと比べるには詳細機(段 2)が要る"
+
+[tools."analysis.ieej_reader"]
+title = "電気学会の標準モデルを手元のファイルから読む"
+repo = "ajg-analysis"
+path = "ajg_analysis/ieej.py"
+kind = "過渡安定度"
+model = "古典機・定アドミタンス負荷。Y 法のカード(網・発電機)を読む。並列の回線は 1 回線ずつ開く"
+status = "試作"
+note = "ajg-analysis ieej。定数はリポジトリに無く、出すのは件数の集計だけ。本物のファイルではまだ動かしていない(作り物の例と、書き直した 9 母線・39 母線で確かめた)。docs/IEEJ.md"
 
 [tools."analysis.cct_certified"]
 title = "除去時間の安定・脱調の証明(古典機。丸めの誤差まで含む)"

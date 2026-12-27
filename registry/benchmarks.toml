@@ -6,13 +6,37 @@
 #
 # 2026-11-07 に書いた。電気学会の資料は https://www.iee.jp/assets/pes/pdf/ele_systems/ex_model/ の目次と章で確かめた。
 
+[benchmarks."ieej.west10"]
+title = "電気学会 WEST10 機系統モデル(技術報告 第754号)"
+source = "https://www.iee.jp/pes/ele_systems/base_model/"
+has = "線路事故の安定・脱調の表(Y 法、詳細機)"
+use = "60 Hz 側の過渡安定度の物差し"
+status = "未取得"
+note = "定数は git に入れない。手元に置いた配布データを ajg-analysis ieej が読む(docs/IEEJ.md)"
+
+[benchmarks."ieej.east10"]
+title = "電気学会 EAST10 機系統モデル(技術報告 第754号)"
+source = "https://www.iee.jp/pes/ele_systems/base_model/"
+has = "線路事故の安定・脱調の表(Y 法、詳細機)"
+use = "50 Hz 側の過渡安定度の物差し"
+status = "未取得"
+note = "定数は git に入れない。手元に置いた配布データを ajg-analysis ieej が読む(docs/IEEJ.md)"
+
+[benchmarks."ieej.1machine_inf"]
+title = "電気学会 1 機無限大系モデル(技術報告 第754号 付録 3)"
+source = "https://www.iee.jp/pes/ele_systems/base_model/"
+has = "事故の条件ごとの過渡安定度の計算例(Y 法、詳細機)"
+use = "最初の 1 本。手計算と道具を突き合わせる"
+status = "未取得"
+note = "定数は git に入れない。手元に置いた配布データを ajg-analysis ieej が読む(docs/IEEJ.md)"
+
 [benchmarks."ieej.east10_ov"]
 title = "電気学会 EAST10 機-O/V 系統モデル"
 source = "https://www.iee.jp/assets/pes/pdf/ele_systems/ex_model/0.contents.pdf"
 has = "解析例(最適潮流・電圧安定性)"
 use = "50 Hz 側の物差し。Y法で扱える形のデータが前提の模型"
 status = "未取得"
-note = "電力系統標準モデルの普及・拡充調査専門委員会(2001-10)。前の委員会の EAST10 機系統モデルにデータを足したもの。利用の条件は未確認"
+note = "電力系統標準モデルの普及・拡充調査専門委員会(2001-10)。前の委員会の EAST10 機系統モデルにデータを足したもの。過渡安定度の解析例は目次に無い。定数は git に入れない"
 
 [benchmarks."ieej.west10_ov"]
 title = "電気学会 WEST10 機-O/V 系統モデル"
@@ -20,14 +44,15 @@ source = "https://www.iee.jp/assets/pes/pdf/ele_systems/ex_model/2.3.pdf"
 has = "解析例。2.3.1 に Y法で考慮できるデータの割当"
 use = "60 Hz 側の物差し。Y法の入力に寄せるときの手本"
 status = "未取得"
-note = "利用の条件は未確認"
+note = "過渡安定度の解析例は目次に無い。定数は git に入れない"
 
 [benchmarks."ieej.1machine_v"]
 title = "電気学会 1 機 V 系統モデル(学生・初学者向け)"
 source = "https://www.iee.jp/assets/pes/pdf/ele_systems/ex_model/0.hajimeni.pdf"
-has = "未確認"
-use = "最初の 1 本。手計算と道具を突き合わせる"
+has = "解析例(電圧安定性)"
+use = "電圧安定性の基礎の物差し"
 status = "未取得"
+note = "定数は git に入れない"
 
 [benchmarks."andes.kundur_full"]
 title = "Kundur の 2 エリア 4 機(ANDES の同梱)"

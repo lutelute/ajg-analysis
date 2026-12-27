@@ -8,6 +8,9 @@
     ajg-analysis cct                  臨界故障除去時間(CCT)の、証明済みの切り替わりの表
     ajg-analysis cct --prove 事故 秒...  除去時間の安定・脱調をその場で証明する(事故は wscc9:7:5-7 の形)
     ajg-analysis claims               主な数字と、確かめた道の一覧
+    ajg-analysis ieej                 電気学会の標準モデル: 手元の置き場と、足りないもの(定数はこのリポジトリに無い)
+    ajg-analysis ieej run 系          線路事故の CCT の分布(公開してよい集計だけ。--detail で 1 件ずつを置き場に書く)
+    ajg-analysis ieej sample 場所     同じ形の、作り物の例を書き出す
 
     --json を付けると JSON で出す
 """
@@ -161,6 +164,59 @@ def cmd_claims(a) -> int:
     return 0
 
 
+def cmd_ieej(a) -> int:
+    from pathlib import Path
+
+    from . import ieej as I
+    say = (lambda v, text: print(json.dumps(v, ensure_ascii=False, indent=1) if a.json else text))
+    try:
+        if a.do == "sample":
+            if not a.what:
+                print("✕ 書き出す場所を書く: ajg-analysis ieej sample 場所", file=sys.stderr)
+                return 2
+            files = [str(f) for f in I.write_sample(Path(a.what))]
+            say(files, "\n".join(files) + f"\n動かす: AJG_IEEJ_DIR={a.what} ajg-analysis ieej run sample")
+            return 0
+        root = I.data_dir()
+        where = "AJG_IEEJ_DIR" if root != I.ROOT / "local" / "ieej" else "local/ieej"      # 個人の環境のパスは出さない
+        if a.do == "status":
+            rows = []
+            for n in {**I.CASES, **I.settings(root).get("files", {})}:
+                try:
+                    why = I.missing(n, root)
+                except I.DeckError as e:
+                    why = f"読めない: {e}"
+                rows.append({"case": n, "ready": why is None, "why": why})
+            say({"where": where, "cases": rows}, f"置き場: {where}(定数はこのリポジトリに無い。置き方と前提は docs/IEEJ.md)\n"
+                + _table([["✓" if r["ready"] else "—", r["case"], r["why"] or "動かせる"] for r in rows], ["", "系", "足りないもの"]))
+            return 0
+        if not a.what:
+            print("✕ 系の名前を書く: ajg-analysis ieej run west10p", file=sys.stderr)
+            return 2
+        net, info = I.load(a.what, root)
+        rows = I.sweep(net, a.damp)
+        out = I.summary(net, a.damp, rows)
+        if a.detail:
+            f = root / "out" / f"{a.what}.json"
+            f.parent.mkdir(exist_ok=True)
+            if I.exposed(f):
+                print("✕ 置き場が git の無視の対象になっていないので、1 件ずつの値は書かない", file=sys.stderr)
+                return 1
+            f.write_text(json.dumps({"case": a.what, "damp": a.damp, "power_flow": info, "rows": rows}, ensure_ascii=False, indent=1))
+            print(f"1 件ずつの値を、置き場の out/{f.name} に書いた(公開しない)", file=sys.stderr)
+        text = f"{a.what}: 機 {out['machines']}・線路事故 {out['faults']} 件・減衰 D/M = {a.damp} /s(古典機)\n"
+        if "first_unstable" in out:
+            text += _table([[k, v] for k, v in out["first_unstable"].items()], ["最初に脱調する除去時間", "件数"])
+            text += f"\nそのあと安定に戻る除去時間がある事故: {out['returns']} 件(刻み {I.TC_STEP} 秒で見えたものだけ)"
+        say(out, text + out.get("note", ""))
+        return 0
+    except ImportError as e:
+        print(f"✕ numpy が要る: python3 -m pip install numpy({e})", file=sys.stderr)
+    except (I.DeckError, FileExistsError, RuntimeError) as e:
+        print(f"✕ {e}", file=sys.stderr)
+    return 1
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="ajg-analysis", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -178,13 +234,18 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--prove", metavar="事故", help="wscc9:7:5-7 のように、系:事故の母線:外す線")
     c.add_argument("--damp", default="0.5", help="一様な減衰 D/M(1/s、10 進)")
     sub.add_parser("claims")
+    j = sub.add_parser("ieej")
+    j.add_argument("do", nargs="?", default="status", choices=["status", "run", "sample"])
+    j.add_argument("what", nargs="?", help="run なら系の名前、sample なら書き出す場所")
+    j.add_argument("--damp", type=float, default=0.5, help="一様な減衰 D/M(1/s)")
+    j.add_argument("--detail", action="store_true", help="1 件ずつの値を、置き場の out/ に書く(公開しない)")
     a = ap.parse_args(argv)
     if a.cmd == "cct" and bool(a.prove) != bool(a.times):
         ap.error("証明するときは --prove 事故 と除去時間(秒)の両方を書く")
     if a.cmd == "smoke" and (bad := [c for c in a.cases if c not in smoke.CASES]):
         ap.error(f"smoke の事例は {', '.join(smoke.CASES)} のどれか(違う: {', '.join(bad)})")
     return {"tools": cmd_tools, "benchmarks": cmd_benchmarks, "canon": cmd_canon,
-            "smoke": cmd_smoke, "check": cmd_check, "cct": cmd_cct, "claims": cmd_claims}[a.cmd](a)
+            "smoke": cmd_smoke, "check": cmd_check, "cct": cmd_cct, "claims": cmd_claims, "ieej": cmd_ieej}[a.cmd](a)
 
 
 if __name__ == "__main__":
